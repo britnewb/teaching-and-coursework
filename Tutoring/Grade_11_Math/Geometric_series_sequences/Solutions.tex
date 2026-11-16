@@ -1,0 +1,36 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+
+	\title{Solutions: Deriving the compound interest formula and applying it}
+\maketitle
+\section{Derivation}
+
+Compound interest requires a geometric series. It doesn't matter what period of time is chosen, but all other variables have to be normalized to match the same time period. Let $I_i$ be the interest earned in one year. $P$ is the principal investment, $r$ is the interest rate for that year (If it was given as a monthly rate, it must be converted to an annual rate.) Now let $n$ be the number of times interest is compounded in that year. So if the interest is compounded 4 times per year and the rate is an annual rate, then $n = 4$. If the rate is a monthly rate and the interest is compounded 4 times per year, then $n = \frac{4}{12}$.  
+
+
+\begin{enumerate}
+	\item{$I_1 = P \cdot \frac{r}{n}$}
+	\item{$A = P \left(1+ \frac{r}{n} \right) $}
+	\item{$A_k = P \left( 1 + \frac{r}{n} \right) ^{k} $}
+	\item{$A_{nt} = P \left( 1 + \frac{r}{n} \right) ^{nt} $\\ }
+\end{enumerate}
+
+\section{Calculation}
+
+\begin{enumerate}
+Suppose you have an account with an initial balance of $\$500$. 
+	\item{$\$500 \left( 1+ \frac{0.05}{4} \right) ^{4} = \$525.47 $}
+	\item{$\$500 \left( 1+ \frac{0.0492}{4} \right) ^{4} = \$525.06 $}
+	\item{$\$500 \left( 1+ \frac{0.05}{12} \right) ^{12} = \$525.58 $}
+\end{enumerate}
+		
+
+
+
+
+
+
+
+\end{document}
