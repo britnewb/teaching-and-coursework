@@ -1,0 +1,48 @@
+\documentclass[11pt, letterpaper]{article}
+
+\usepackage{greekctr}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath}
+\usepackage{enumitem}
+
+
+\begin{document}
+
+\title{Vertical spring with mass and an applied force}
+\maketitle
+
+A $2.00\text{ kg}$ block hangs at rest in static equilibrium from a vertical spring of spring constant $k = 160\text{ N/m}$. A student attaches a light cord to the bottom of the block and pulls \textbf{straight downward} with a \textbf{constant applied force} of $F_{\text{app}} = 24.0\text{ N}$ over a downward distance of $d = 0.250\text{ m}$, at which exact instant the cord is released (or snaps).
+
+\vspace{1em}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em, itemsep=1.5em]
+
+    % PART 1
+    \item \textbf{Instantaneous Acceleration Upon Release}
+    \begin{enumerate}[label=\textbf{(\alph*)}, ref=(\alph*), leftmargin=2em, itemsep=1.2em]
+        \renewcommand{\labelenumii}{\textbf{(\greek{enumii})}}
+        
+        \item \textbf{Free-Body Diagram:} Draw a free-body diagram of the block at the exact instant the cord is released (when the block is $0.250\text{ m}$ below its initial static equilibrium position). Indicate the direction of each force vector.
+
+        \item \textbf{Net Force and Acceleration:} Write out the equation for the net force in the vertical ($y$) direction ($\Sigma F_y = ma_y$). Solve for both the \textbf{magnitude} and \textbf{direction} of the block's acceleration at the exact instant the cord is released.
+    \end{enumerate}
+
+    % PART 2
+    \item \textbf{Maximum Rebound Height Above Equilibrium}
+    \begin{enumerate}[label=\textbf{(\alph*)}, ref=(\alph*), leftmargin=2em, itemsep=1.2em]
+        \renewcommand{\labelenumii}{\textbf{(\greek{enumii})}}
+
+        \item \textbf{Choosing Initial ($i$) and Final ($f$) Positions:} Before writing any equations, identify the two positions ($y_i$ and $y_f$) you will use as your initial and final states for the Work-Energy Theorem, and provide a brief written justification for why your choice is strategic.
+        
+        \noindent \textit{Hint:} Remember that one of your endpoints must be the highest point above equilibrium that we are solving for. When choosing your other endpoint, look for a point in the motion where key quantities—such as kinetic energy ($v = 0$) or position ($y = 0$)—conveniently equal zero.
+
+        \item \textbf{Work-Energy Calculation:} Apply the Work-Energy Theorem between the initial and final positions you chose in part ($\alpha$):
+        \[
+            \Delta K + \Delta U_g + \Delta U_s = W_{\text{nc}}
+        \]
+        Here, treat the constant downward applied force ($F_{\text{app}}$) acting over the distance $d = 0.250\text{ m}$ as a \textbf{non-conservative work} input ($W_{\text{nc}}$) that adds mechanical energy to the block--spring--Earth system (similar to how friction removes mechanical energy, except $F_{\text{app}}$ adds energy along the direction of displacement). Using this relationship, solve numerically for the maximum height $y_{\text{top}}$ the block rises \textbf{above} its initial static equilibrium position.
+    \end{enumerate}
+
+\end{enumerate}
+
+\end{document}

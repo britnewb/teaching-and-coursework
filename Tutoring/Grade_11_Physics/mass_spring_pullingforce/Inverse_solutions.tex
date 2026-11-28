@@ -1,0 +1,90 @@
+\documentclass[11pt, letterpaper]{article}
+
+\usepackage{greekctr}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath}
+\usepackage{enumitem}
+
+\begin{document}
+
+\title{Solution Set: Vertical spring held from above and lifted upward}
+\author{}
+\date{}
+\maketitle
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em, itemsep=1.5em]
+
+    % PART 1
+    \item \textbf{Spring Stretch and Upward Acceleration During the Lift}
+    \begin{enumerate}[label=\textbf{(\alph*)}, ref=(\alph*), leftmargin=2em, itemsep=1.0em]
+        \renewcommand{\labelenumii}{\textbf{(\greek{enumii})}}
+        
+        \item \textbf{Free-Body Diagram:}
+        \[
+            F_s = 24.0\text{ N (upward)}, \qquad F_g = mg = 19.6\text{ N (downward)}
+        \]
+
+        \item \textbf{Net Force, Acceleration, and Spring Stretch:}
+        \[
+            \Sigma F_y = F_s - mg = ma_y \implies a_y = \frac{24.0 - (2.00)(9.80)}{2.00} = \mathbf{2.20\text{ m/s}^2 \text{ upward}}
+        \]
+        \[
+            \Delta y_{\text{eq}} = \frac{mg}{k} = \frac{19.6}{160} = 0.1225\text{ m}, \qquad \Delta y_{\text{lift}} = \frac{F_s}{k} = \frac{24.0}{160} = \mathbf{0.150\text{ m}}
+        \]
+        \[
+            \Delta(\Delta y) = 0.150 - 0.1225 = \mathbf{0.0275\text{ m}} \ (2.75\text{ cm additional stretch})
+        \]
+    \end{enumerate}
+
+    % PART 2
+    \item \textbf{Reaching the New Equilibrium Position After Your Hand Stops}
+    \begin{enumerate}[label=\textbf{(\alph*)}, ref=(\alph*), leftmargin=2em, itemsep=1.0em]
+        \renewcommand{\labelenumii}{\textbf{(\greek{enumii})}}
+
+        \item \textbf{Initial and Final Positions:}
+        \[
+            y_i = 0\text{ m} \quad (v_i = 0,\ \Delta y_i = 0.1225\text{ m}), \qquad y_f = +0.250\text{ m} \quad (v_f = v_{\text{eq}},\ \Delta y_f = 0.1225\text{ m})
+        \]
+
+        \item \textbf{Speed at the New Equilibrium Position:}
+        \[
+            W_{\text{nc}} = F_{\text{app}}\,d = (24.0)(0.250) = 6.00\text{ J}
+        \]
+        \[
+            \Delta K + \Delta U_g + \Delta U_s = W_{\text{nc}} \implies \frac{1}{2}mv_{\text{eq}}^2 + mg(y_f - y_i) + 0 = 6.00\text{ J}
+        \]
+        \[
+            \frac{1}{2}(2.00)v_{\text{eq}}^2 + (2.00)(9.80)(0.250) = 6.00 \implies v_{\text{eq}} = \sqrt{1.10} \approx \mathbf{1.05\text{ m/s}}
+        \]
+
+        \item \textbf{Estimated Time to Reach Equilibrium:}
+        \[
+            v_{\text{avg}} = \frac{v_i + v_{\text{eq}}}{2} = \frac{0 + 1.049}{2} = 0.524\text{ m/s}
+        \]
+        \[
+            \Delta t = \frac{\Delta y}{v_{\text{avg}}} = \frac{0.250}{0.524} \approx \mathbf{0.477\text{ s}}
+        \]
+    \end{enumerate}
+
+    % PART 3
+    \item \textbf{Maximum Height Reached Above the Original Equilibrium Position}
+    \begin{enumerate}[label=\textbf{(\alph*)}, ref=(\alph*), leftmargin=2em, itemsep=1.0em]
+        \renewcommand{\labelenumii}{\textbf{(\greek{enumii})}}
+
+        \item \textbf{Initial and Final Positions:}
+        \[
+            y_i = 0\text{ m} \quad (v_i = 0), \qquad y_f = y_{\text{top}} \quad (v_f = 0)
+        \]
+
+        \item \textbf{Maximum Height Calculation:}
+        \[
+            \Delta K + (\Delta U_g + \Delta U_s) = W_{\text{nc}} \implies 0 + mg(0.250) + \frac{1}{2}k(y_{\text{top}} - 0.250)^2 = 6.00\text{ J}
+        \]
+        \[
+            4.90 + \frac{1}{2}(160)(y_{\text{top}} - 0.250)^2 = 6.00 \implies y_{\text{top}} = 0.250 + \sqrt{\frac{1.10}{80.0}} \approx \mathbf{0.367\text{ m}} \ (36.7\text{ cm})
+        \]
+    \end{enumerate}
+
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,80 @@
+% =========================================================================
+% ANSWER KEY & SOLUTIONS
+% =========================================================================
+\documentclass[11pt, letterpaper]{article}
+
+\usepackage{greekctr}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath}
+\usepackage{enumitem}
+
+
+\begin{document}
+
+\title{Solutions: Vertical spring with mass and an applied force}
+\maketitle
+
+\newpage
+\section*{Answer Key \& Solutions}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em, itemsep=1.5em]
+
+    % SOLUTION 1
+    \item \textbf{Instantaneous Acceleration Upon Release}
+    \begin{enumerate}[label=\textbf{(\alph*)}, ref=(\alph*), leftmargin=2em, itemsep=1.2em]
+        \renewcommand{\labelenumii}{\textbf{(\greek{enumii})}}
+        
+        \item \textbf{Free-Body Diagram:} At the exact instant the cord is released, $F_{\text{app}}$ is no longer acting on the block. Only two forces act on the block: the upward spring force $\vec{F}_s$ (larger magnitude) and the downward gravitational force $\vec{F}_g$ (smaller magnitude).
+
+
+        \item \textbf{Net Force and Acceleration:} Taking upward as the $+y$ direction:
+        \[
+            \Sigma F_y = F_s - F_g = ma_y
+        \]
+        First, find the initial static equilibrium stretch $\Delta y_{\text{eq}}$ from the spring's unstretched length:
+        \[
+            \Delta y_{\text{eq}} = \frac{mg}{k} = \frac{(2.00\text{ kg})(9.80\text{ m/s}^2)}{160\text{ N/m}} = 0.1225\text{ m}
+        \]
+        At the instant of release ($d = 0.250\text{ m}$ below equilibrium), the total spring stretch is $\Delta y_{\text{total}} = 0.1225\text{ m} + 0.250\text{ m} = 0.3725\text{ m}$:
+        \begin{align*}
+            F_s - mg &= ma_y \\
+            k(\Delta y_{\text{eq}} + d) - mg &= ma_y \\
+            (160\text{ N/m})(0.3725\text{ m}) - (2.00\text{ kg})(9.80\text{ m/s}^2) &= (2.00\text{ kg})a_y \\
+            59.6\text{ N} - 19.6\text{ N} &= (2.00\text{ kg})a_y \\
+            40.0\text{ N} &= (2.00\text{ kg})a_y \implies a_y = \mathbf{20.0\text{ m/s}^2 \text{ upward}}
+        \end{align*}
+        \textit{(Note: Since $k\Delta y_{\text{eq}} = mg$, this simplifies directly to $a_y = \frac{kd}{m} = \frac{(160)(0.250)}{2.00} = 20.0\text{ m/s}^2$ upward.)}
+    \end{enumerate}
+
+    % SOLUTION 2
+    \item \textbf{Maximum Rebound Height Above Equilibrium}
+    \begin{enumerate}[label=\textbf{(\alph*)}, ref=(\alph*), leftmargin=2em, itemsep=1.2em]
+        \renewcommand{\labelenumii}{\textbf{(\greek{enumii})}}
+
+        \item \textbf{Choosing Initial ($i$) and Final ($f$) Positions:}
+        \begin{itemize}[leftmargin=1.5em]
+            \item \textbf{Initial Position ($i$):} The static equilibrium position ($y_i = 0$) just before the downward pull begins, where the block is at rest ($v_i = 0$).
+            \item \textbf{Final Position ($f$):} The highest rebound point above equilibrium ($y_f = +y_{\text{top}}$), where the block momentarily comes to rest ($v_f = 0$).
+            \item \textbf{Rationalization:} Selecting these two endpoints eliminates kinetic energy entirely ($\Delta K = 0 - 0 = 0$) because the block is stationary at both points. We do not need to solve for the block's speed when the cord snaps or its lowest turning point, because $W_{\text{nc}} = F_{\text{app}} d$ accounts for all external energy added to the system during the $0.250\text{ m}$ pull.
+        \end{itemize}
+
+        \item \textbf{Work-Energy Calculation:} Setting $y = 0$ at the static equilibrium position (with $+y$ upward), the gravitational and initial spring tension terms cancel out, leaving $\Delta U_g + \Delta U_s = \frac{1}{2}ky_f^2 - \frac{1}{2}ky_i^2$.
+        
+        First, compute the non-conservative work done by the constant downward pull over the downward displacement $d = 0.250\text{ m}$ (force and displacement are in the same direction, so $\cos 0^\circ = 1$):
+        \[
+            W_{\text{nc}} = F_{\text{app}} \, d = (24.0\text{ N})(0.250\text{ m}) = 6.00\text{ J}
+        \]
+        Now apply the Work-Energy Theorem between $y_i = 0$ ($v_i = 0$) and $y_f = y_{\text{top}}$ ($v_f = 0$):
+        \begin{align*}
+            \Delta K + (\Delta U_g + \Delta U_s) &= W_{\text{nc}} \\
+            0 + \left(\frac{1}{2}ky_{\text{top}}^2 - 0\right) &= 6.00\text{ J} \\
+            \frac{1}{2}(160\text{ N/m})y_{\text{top}}^2 &= 6.00\text{ J} \\
+            80.0\,y_{\text{top}}^2 &= 6.00 \\
+            y_{\text{top}} &= \sqrt{\frac{6.00}{80.0}} = \sqrt{0.0750} \approx \mathbf{0.274\text{ m}} \text{ (or } 27.4\text{ cm)}
+        \end{align*}
+        \textit{(Verification via unstretched length $s$: With $s_i = 0.1225\text{ m}$ and $s_f = 0.1225 - y_{\text{top}}$, solving $-mg(s_f - s_i) + \frac{1}{2}k(s_f^2 - s_i^2) = 6.00\text{ J}$ yields $s_f = -0.1514\text{ m}$ [compressed], so $y_{\text{top}} = 0.1225 - (-0.1514) = 0.274\text{ m}$.)}
+    \end{enumerate}
+
+\end{enumerate}
+
+\end{document}

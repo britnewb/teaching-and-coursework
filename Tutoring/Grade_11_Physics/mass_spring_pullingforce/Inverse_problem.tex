@@ -1,0 +1,162 @@
+\documentclass[11pt, letterpaper]{article}
+
+\usepackage{greekctr}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+
+\title{Vertical spring held from above and lifted upward}
+\author{}
+\date{}
+\maketitle
+
+\noindent You hold the top end of a light vertical spring ($k = 160\text{ N/m}$) in your hand while a $2.00\text{ kg}$ wooden block hangs at rest in static equilibrium from its bottom end. You then lift your hand \textbf{straight upward} over a vertical distance of $d = 0.250\text{ m}$ by applying a \textbf{constant upward force} of $F_{\text{app}} = 24.0\text{ N}$ to the top of the spring, causing the spring and block to accelerate upward together without oscillating during the lift. At the exact instant your hand has moved upward by $0.250\text{ m}$, you abruptly stop moving your hand and hold the top of the spring fixed in place. Assume $g = 9.80\text{ m/s}^2$ and negligible air resistance.
+
+\vspace{1em}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em, itemsep=1.5em]
+
+    % PART 1
+    \item \textbf{Spring Stretch and Upward Acceleration During the Lift}
+    \begin{enumerate}[label=\textbf{(\alph*)}, ref=(\alph*), leftmargin=2em, itemsep=1.2em]
+        \renewcommand{\labelenumii}{\textbf{(\greek{enumii})}}
+        
+        \item \textbf{Free-Body Diagram:} Draw a free-body diagram of the $2.00\text{ kg}$ wooden block while your hand is lifting the spring upward with $F_{\text{app}} = 24.0\text{ N}$. Clearly label all force vectors and indicate their relative magnitudes.
+
+        \item \textbf{Net Force, Acceleration, and Spring Stretch:} Because the spring is light, the upward tension force it exerts on the block equals your applied pulling force ($F_s = F_{\text{app}} = 24.0\text{ N}$). Write out the net force equation in the vertical ($y$) direction ($\Sigma F_y = ma_y$) to find:
+        \begin{itemize}[leftmargin=1.5em]
+            \item the \textbf{magnitude} and \textbf{direction} of the block's acceleration during the lift, and
+            \item the total extension $\Delta y_{\text{lift}}$ of the spring during the lift (compared to its initial static equilibrium stretch $\Delta y_{\text{eq}}$).
+        \end{itemize}
+    \end{enumerate}
+
+    % PART 2
+    \item \textbf{Reaching the New Equilibrium Position After Your Hand Stops}
+    \begin{enumerate}[label=\textbf{(\alph*)}, ref=(\alph*), leftmargin=2em, itemsep=1.2em]
+        \renewcommand{\labelenumii}{\textbf{(\greek{enumii})}}
+
+        \item \textbf{Choosing Initial ($i$) and Final ($f$) Positions:} Once your hand stops at $d = 0.250\text{ m}$ higher than where it started, the wooden block continues moving upward toward its \textbf{new static equilibrium position}. Identify a strategic pair of initial ($y_i$) and final ($y_f$) positions to find the speed of the block as it passes through this new equilibrium position for the first time, and briefly explain why your choice is useful.
+
+        \item \textbf{Speed at the New Equilibrium Position:} Using the Work-Energy Theorem ($\Delta K + \Delta U_g + \Delta U_s = W_{\text{nc}}$), where $W_{\text{nc}} = F_{\text{app}}\,d$ represents the non-conservative work done by your upward pull over $d = 0.250\text{ m}$, calculate the upward speed $v_{\text{eq}}$ of the block as it first passes through the new static equilibrium position.
+
+        \item \textbf{Estimated Time to Reach Equilibrium:} Using your speed $v_{\text{eq}}$ from part ($\beta$) and a crude constant-acceleration average velocity estimate ($v_{\text{avg}} = \frac{v_i + v_f}{2} = \frac{\Delta y}{\Delta t}$), estimate the total time $\Delta t$ it takes for the block to travel from its original resting position to its first pass through the new equilibrium position.
+    \end{enumerate}
+
+    % PART 3
+    \item \textbf{Maximum Height Reached Above the Original Equilibrium Position}
+    \begin{enumerate}[label=\textbf{(\alph*)}, ref=(\alph*), leftmargin=2em, itemsep=1.2em]
+        \renewcommand{\labelenumii}{\textbf{(\greek{enumii})}}
+
+        \item \textbf{Choosing Endpoints for the Peak Height:} Identify the initial ($i$) and final ($f$) states you will use in the Work-Energy Theorem to find the highest point the block reaches after your hand stops, and explain which quantities conveniently equal zero at these endpoints.
+
+        \item \textbf{Maximum Height Calculation:} Apply the Work-Energy Theorem ($\Delta K + \Delta U_g + \Delta U_s = W_{\text{nc}}$) to calculate the maximum height $y_{\text{top}}$ the block rises \textbf{above} its original static equilibrium position.
+    \end{enumerate}
+
+\end{enumerate}
+
+% =========================================================================
+% ANSWER KEY & SOLUTIONS
+% =========================================================================
+\newpage
+\section*{Answer Key \& Solutions}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em, itemsep=1.5em]
+
+    % SOLUTION 1
+    \item \textbf{Spring Stretch and Upward Acceleration During the Lift}
+    \begin{enumerate}[label=\textbf{(\alph*)}, ref=(\alph*), leftmargin=2em, itemsep=1.2em]
+        \renewcommand{\labelenumii}{\textbf{(\greek{enumii})}}
+        
+        \item \textbf{Free-Body Diagram:} Two vertical forces act on the wooden block during the lift: the upward spring tension $\vec{F}_s$ ($24.0\text{ N}$, larger) and the downward gravitational force $\vec{F}_g$ ($19.6\text{ N}$, smaller).
+
+        \begin{center}
+        \begin{tikzpicture}[>=Stealth, thick]
+            \draw[->, gray] (-2.2, -0.5) -- (-2.2, 0.7) node[above] {$+y$};
+            \draw[fill=gray!15] (-0.6,-0.5) rectangle (0.6,0.5) node[pos=.5] {$m$};
+            \draw[->, ultra thick, blue!75!black] (0,0.5) -- (0,2.1) node[midway, right=4pt] {$\vec{F}_s = 24.0\text{ N}$};
+            \draw[->, ultra thick, red!75!black] (0,-0.5) -- (0,-1.6) node[midway, right=4pt] {$\vec{F}_g = m\vec{g} = 19.6\text{ N}$};
+        \end{tikzpicture}
+        \end{center}
+
+        \item \textbf{Net Force, Acceleration, and Spring Stretch:}
+        Taking upward as the $+y$ direction:
+        \begin{align*}
+            \Sigma F_y = F_s - F_g &= ma_y \\
+            24.0\text{ N} - (2.00\text{ kg})(9.80\text{ m/s}^2) &= (2.00\text{ kg})a_y \\
+            24.0\text{ N} - 19.6\text{ N} &= (2.00\text{ kg})a_y \\
+            4.40\text{ N} &= (2.00\text{ kg})a_y \implies a_y = \mathbf{2.20\text{ m/s}^2 \text{ upward}}
+        \end{align*}
+        Comparing the spring extension before and during the lift:
+        \[
+            \Delta y_{\text{eq}} = \frac{mg}{k} = \frac{19.6\text{ N}}{160\text{ N/m}} = 0.1225\text{ m}, \qquad \Delta y_{\text{lift}} = \frac{F_s}{k} = \frac{24.0\text{ N}}{160\text{ N/m}} = \mathbf{0.150\text{ m}}
+        \]
+        The spring stretches an additional $0.150\text{ m} - 0.1225\text{ m} = 0.0275\text{ m}$ ($2.75\text{ cm}$) during the upward acceleration.
+    \end{enumerate}
+
+    % SOLUTION 2
+    \item \textbf{Reaching the New Equilibrium Position After Your Hand Stops}
+    \begin{enumerate}[label=\textbf{(\alph*)}, ref=(\alph*), leftmargin=2em, itemsep=1.2em]
+        \renewcommand{\labelenumii}{\textbf{(\greek{enumii})}}
+
+        \item \textbf{Choosing Initial ($i$) and Final ($f$) Positions:}
+        \begin{itemize}[leftmargin=1.5em]
+            \item \textbf{Initial Position ($i$):} The original static equilibrium position ($y_i = 0$) just before the lift begins, where the block starts from rest ($v_i = 0$) and the spring stretch is $\Delta y_i = 0.1225\text{ m}$.
+            \item \textbf{Final Position ($f$):} The \textbf{new static equilibrium position} ($y_f = +0.250\text{ m}$ above the starting height, since your hand raised the top of the spring by $0.250\text{ m}$), where the spring stretch returns to $\Delta y_f = 0.1225\text{ m}$ and the block moves upward at speed $v_f = v_{\text{eq}}$.
+            \item \textbf{Rationalization:} Because the spring has the \emph{exact same stretch} ($\Delta y_i = \Delta y_f = 0.1225\text{ m}$) at both the old and new equilibrium positions, $\Delta U_s = 0$, and starting from rest ($v_i = 0$) sets $K_i = 0$.
+        \end{itemize}
+
+        \item \textbf{Speed at the New Equilibrium Position:}
+        The non-conservative work added by your hand pulling upward with $F_{\text{app}} = 24.0\text{ N}$ over $d = 0.250\text{ m}$ is:
+        \[
+            W_{\text{nc}} = F_{\text{app}}\,d = (24.0\text{ N})(0.250\text{ m}) = 6.00\text{ J}
+        \]
+        Apply the Work-Energy Theorem between $y_i = 0$ and $y_f = +0.250\text{ m}$ (with $\Delta U_s = 0$ since the initial and final spring stretches are equal):
+        \begin{align*}
+            \Delta K + \Delta U_g + \Delta U_s &= W_{\text{nc}} \\
+            \left(\frac{1}{2}mv_{\text{eq}}^2 - 0\right) + mg(y_f - y_i) + 0 &= 6.00\text{ J} \\
+            \frac{1}{2}(2.00\text{ kg})v_{\text{eq}}^2 + (2.00\text{ kg})(9.80\text{ m/s}^2)(0.250\text{ m}) &= 6.00\text{ J} \\
+            1.00\,v_{\text{eq}}^2 + 4.90\text{ J} &= 6.00\text{ J} \\
+            v_{\text{eq}}^2 = 1.10 \implies v_{\text{eq}} = \sqrt{1.10} &\approx \mathbf{1.05\text{ m/s}}
+        \end{align*}
+
+        \item \textbf{Estimated Time to Reach Equilibrium:}
+        Using the crude average velocity estimate over the upward displacement $\Delta y = 0.250\text{ m}$ from rest ($v_i = 0$) to $v_{\text{eq}} \approx 1.049\text{ m/s}$:
+        \[
+            v_{\text{avg}} = \frac{v_i + v_{\text{eq}}}{2} = \frac{0 + 1.049\text{ m/s}}{2} = 0.524\text{ m/s}
+        \]
+        \[
+            \Delta t = \frac{\Delta y}{v_{\text{avg}}} = \frac{0.250\text{ m}}{0.524\text{ m/s}} \approx \mathbf{0.477\text{ s}}
+        \]
+    \end{enumerate}
+
+    % SOLUTION 3
+    \item \textbf{Maximum Height Reached Above the Original Equilibrium Position}
+    \begin{enumerate}[label=\textbf{(\alph*)}, ref=(\alph*), leftmargin=2em, itemsep=1.2em]
+        \renewcommand{\labelenumii}{\textbf{(\greek{enumii})}}
+
+        \item \textbf{Choosing Endpoints for the Peak Height:}
+        \begin{itemize}[leftmargin=1.5em]
+            \item \textbf{Initial State ($i$):} The original static equilibrium position ($y_i = 0$, $v_i = 0$) before the lift starts.
+            \item \textbf{Final State ($f$):} The highest point reached by the block ($y_f = y_{\text{top}}$ above the original equilibrium position), where the block momentarily comes to rest ($v_f = 0$).
+            \item \textbf{Why this works:} Kinetic energy is zero at both endpoints ($\Delta K = 0$), and $W_{\text{nc}} = 6.00\text{ J}$ accounts for all external work done during the $0.250\text{ m}$ lift.
+        \end{itemize}
+
+        \item \textbf{Maximum Height Calculation:}
+        Relative to the \textbf{new} equilibrium position (located at $y = +0.250\text{ m}$ above the original equilibrium), the block rises a distance $\Delta h = y_{\text{top}} - 0.250\text{ m}$ above that new equilibrium, where combined gravitational and elastic potential energy changes by $\frac{1}{2}k(\Delta h)^2$:
+        \begin{align*}
+            \Delta K + (\Delta U_g + \Delta U_s) &= W_{\text{nc}} \\
+            0 + \left[mg(0.250\text{ m}) + \frac{1}{2}k(y_{\text{top}} - 0.250\text{ m})^2\right] &= 6.00\text{ J} \\
+            4.90\text{ J} + \frac{1}{2}(160\text{ N/m})(y_{\text{top}} - 0.250\text{ m})^2 &= 6.00\text{ J} \\
+            80.0(y_{\text{top}} - 0.250\text{ m})^2 &= 1.10 \\
+            (y_{\text{top}} - 0.250\text{ m})^2 &= \frac{1.10}{80.0} = 0.01375 \\
+            y_{\text{top}} - 0.250\text{ m} &= \sqrt{0.01375} \approx 0.117\text{ m} \implies y_{\text{top}} = 0.250 + 0.117 = \mathbf{0.367\text{ m}} \text{ (or } 36.7\text{ cm)}
+        \end{align*}
+    \end{enumerate}
+
+\end{enumerate}
+
+\end{document}
