@@ -1,0 +1,173 @@
+\documentclass[a4paper]{article}
+\usepackage[left=2cm,top=1cm,right=3cm,includehead,nofoot]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[round]{natbib}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{mathtools}
+\begin{document}
+\pagestyle{headings}
+\markright{Britta Hansen 995260667}
+\title{Matching Conditions in General Relativity}
+\author{Britta Hansen}
+\date{2013-03-16}
+\maketitle
+\doublespacing
+\DeclareGraphicsExtensions{.png, .jpg}
+\newcommand{\vectornorm}[1]{\left|\left|#1\right|\right|}
+
+
+After having considered several spacetime metrics in our first semester course, an obvious problem arises: these rather complex metrics only described vacuous or highly symmetrical universes. Clearly our universe is neither such thing, so how can we paste together multiple metrics to describe a universe with stars and voids? Amazingly, even the most obvious extension to a 2-star universe is an unsolved problem. Herein we consider the conditions for matching 2 metrics on either side of a space-time hypersurface, and the consequences thereof.
+$\\ \\$
+\tableofcontents
+
+
+
+
+\section{Mathematical preliminaries}
+
+
+In order to discuss matching conditions, we will make use of the first and second fundamental forms. These forms require first an understanding of the Gau{\ss} map and the Weingarten map.
+
+\subsection{The Gau{\ss} map}
+Let $\textbf{f}\colon U \mapsto \Sigma$ be a parametrization of our hypersurface $\Sigma$ and let q be a point in $\Sigma$.
+The Gau{\ss} map assigns to each point q in $\Sigma$ a unit normal, which can in turn be viewed as a unit normal in a sphere:
+$\\N(q) \colon \textbf{f} \left(U\right) \mapsto \mathbb{S}^3\\ \\$ Where $\mathbb{S}^3$ is the unit 3-sphere.
+\begin{align}
+N(q) \coloneqq \frac{\frac{\partial \textbf{f}}{\partial u_1} \times \frac{\partial \textbf{f}}{\partial u_2}}{\vectornorm{\frac{\partial \textbf{f}}{\partial u_1} \times \frac{\partial \textbf{f}}{\partial u_2}}}
+\end{align}
+Consider the following image:$\\ \\$
+\includegraphics[scale=0.5, natwidth = 731, natheight=227]{Gaussmap}$\\ $\tiny{Image credit: Wikipedia}$\\ \\$\normalsize 
+From here it is clear that if we parametrize the curve on the left, we define a speed at which the image of the unit normals oscillate within the sphere on the right. Thus, parametrizing the curve (which is the intersection of a plane with our surface $\Sigma$) defines an ODE $\dot{\theta}$ which describes the rate of change of the angle swept out by the vectors in the sphere. The higher the curvature of our curve, the faster the angle will change. Now consider that we could do this for every planar intersection of our hypersurface at the point q. What does this tell us about the curvature of the surface at that point?
+
+\subsection{The Weingarten map}
+
+The Gau{\ss} map is differentiable. It's differential is called the Weignarten map, or sometimes the Shape operator. It measures how the normal vector in the sphere, N, pulls away from $N_p$ in a neighbourhood of p. For a curve, the measure yields a number, called the curvature of the curve. For a surface, the measure yields a linear map. The determinant and trace of this map also define curvatures of the surface. For more info on these curvatures, see section 1.4.
+
+
+
+\subsection{First and second fundamental forms}
+
+
+
+The first fundamental form of 2 tangent vectors X and Y at the point p is simply the Euclidean inner product of them in the tangent space:\begin{align}
+I_p\left(X,Y\right) = \langle X,Y \rangle_p
+\end{align}
+
+The second fundamental form is the inner product of the Weingarten map and the vector:\begin{align}
+II_p\left(X,Y\right) = \langle LX,Y \rangle_p
+\end{align}
+
+If $\textbf{f}$ is the same parametrization of $\Sigma$ used in our derivation of the Gau{\ss} map, and $u^i$ are again the coordinates on our hypersurface, then the second fundamental form is equivalent to:\begin{align}
+II_p = \langle N_p,\frac{\partial^2 f}{\partial u^i \partial u^j} \rangle
+\end{align}
+
+
+
+\subsection{Normal, gaussian, and principle curvatures}
+
+
+This section is supplementary, and not at all required to understand the matching conditions. However, these additional curvature operators are rather illuminating of the true nature of curvature.
+$\\ \\$
+The second fundamental form is also called the normal curvature. The normal curvature does not depend on the curve, but is completely determined by the surface.\citep[p.~68-75]{k06} 
+$\\ \\$
+The eigenvalues of the Weingarten map are called the principle curvatures $\kappa _1\text{, } \kappa _2$. The principle curvatures are the extrema of the normal curvature. Their eigenvectors are the directions of maximum and minimum curvature. (see the below figure) The determinant of the Weingarten map (and thus, the product of its eignevalues) is the Gau{\ss}ian curvature. \begin{align} K = Det(L) = \kappa _1 \kappa _2\end{align} Half the sum of the eigenvalues (half the trace of the map) is the mean curvature.\begin{align}H = Tr(L) = \frac{1}{2} (\kappa _1 + \kappa _2 )\end{align} We can now classify points on $\Sigma$ by their curvature. A point p on the surface is called:
+\begin{align*}
+\text{Elliptic if \ \ \ \ \ \ \ \ \ } K(p) &> 0\\
+\text{Hyperbolic if \ \ \ \ \ \ \ } K(p) &< 0\\
+\text{Parabolic if \ \ \ \ \ \ \ \ } K(p) &= 0 \text{ and }H(p) \neq 0\\
+\text{Umbilic if \ \ \ \ \ \ \ \ \ \ } \kappa _1 &= \kappa _2\\
+\end{align*}For example: the points of a cylindre are parabolic points, and all points on a sphere are umbilical. In fact, the only surfaces composed entirely of umbilical points are planes and spheres.$\\ \\$
+\includegraphics[scale=0.25, natwidth=1280, natheight=929]{principles}$\\$
+\tiny{http://geology.gsapubs.org/content/35/6/519/F1.expansion.html}
+\normalsize
+
+
+\section{The 3 matching conditions}
+
+
+Consider an orientable 3-hypersurface, $\Sigma$ in space-time which exhibits a jump-discontinuity in the matter-density field. This could be, for instance, the edge of a star, or the boundary of a galaxy. Since the gravitational potential is given by the metric $g_{ab}$, this problem of describing a smooth transition from one side of hypersurface to the other requires that the metric change smoothly across the hypersurface. Unfortunately, there are 2 factors which determine the smoothness of the metric: the physical distribution of matter and energy, and the coordinate system.
+$\\ \\$
+We demand that the hypersurface in question is not a null surface, since by definition a null surface has its tangent vectors equal to its normal vectors and as we'll see this means we can't use the same methods for examining these surfaces. For instance, we'll require use of the Gau{\ss} map for our matching conditions, but we should recall from its definition that it is not-defined if the tangent vectors are also normal vectors. Also, for null surfaces metric discontinuities can occur in a vaccuum, such as gravitational shock waves. \citep[p.~160]{s82} 
+$\\ \\$
+Recall the equation relating the connection (the Christoffel symbols) with the partial derivatives of metric: \begin{align}\Gamma^a_{bc} = \frac{1}{2}g^{ad}\left\{g_{bd|c} + g_{dc|b} - g_{bc|d}\right\}\end{align} If the metric has a jump discontinuity then the connection looks like a delta-distribution (derivative of the Heaviside function). In this case the Riemann curvature tensor will have products of delta distributions, which is unphysical: 
+\begin{align}R^s_{ijk} = \Gamma^l_{ik}\Gamma^s_{jl} - \Gamma^l_{jk}\Gamma^s_{il} + \frac{\partial}{\partial x_j}\Gamma^s_{ik} - \frac{\partial}{\partial x_i}\Gamma^s_{jk}\end{align}Thus we're restricted to situations in which $\Gamma^a_{bc}$ has at worst a jump discontinuity.
+$\\ \\$
+If the stress-energy tensor is discontinuous, it's possible that the Riemann curvature tensor be discontinuous too due to the Einstein Field Equations:
+\begin{align}R_{\mu \nu} - \frac{1}{2}g_{\mu \nu}R + g_{\mu \nu}\Lambda = \frac{8\pi G}{c^4}T_{\mu \nu}\end{align} The physical meaning of the metrics being equal on the boundary is just that the surface has the same energy (or ``internal geometry") no matter which side you view it from.
+
+
+\subsection{Darmois conditions (D)}
+
+
+$V \text{ and } \overline{V}$ will be 2 regions of spacetime separated by our 3-hypersurface $\Sigma$. Coordinates and metrics will be given by ($x^{a}$,$g_{ab}$) and ($\overline{x^{a}}$,$\overline{g_{ab}}$) respectively.
+Let $h^a$ and $\overline{h^a}$ be $C^3$ functions such that $x^a = h^a\left(u^1,u^2,u^3\right)$ in V and $\Sigma$ is covered by the same domain of ($u^1,u^2,u^3$) in both representations. We want the functions $h$ and $\overline{h}$ to be of class $C^3$ so that the tangent derivatives are continuous.
+$\\ \\$
+Then $V$ and $\overline{V}$ match across $\Sigma$ if the first and second fundamental forms of $\Sigma$ as functions of $u^\alpha$ via $g_{ab}$ and $\overline{g_{ab}}$ are identical.
+These conditions don't require the same coordinate system to be used on either side of the hypersurface, so they're rather powerful in this sense. 
+
+
+
+\subsection{Lichnerowicz conditions (L)}
+
+
+A coordinate system is called ``admissible'' if the metric components $g_{ab}$ and their partial derivatives are continuous across $\Sigma$. If an admissible coordinate system exists, then $V$ and $\overline{V}$ match across $\Sigma$. 
+$\\ \\$
+The first difference to note between the Darmois conditions and the Lichnerowicz conditions is that with L, we must use the same coordinate system on either side of the hypersurface. It was proven that the L and D conditions are equivalent, in the sense that L conditions automatically satisfy D, and if D holds then there exists a coordinate system in which L will hold.\citep{bv81} The trouble with L is that it can be very difficult to find the admissible coordinate system. It's much easier just to know that they exist.
+
+
+
+\subsection{O'Brien and Synge conditions (O\&S)}
+
+
+
+If $\Sigma$ is given by $x^\alpha$ = constant, then the conditions are given by
+ $g_{ab}, \frac{\partial g_{ab}}{\partial x^\alpha}, T^{\alpha}_k\\$ being continuous across the boundary.
+O\&S conditions are stronger: if they are satisfied so are Darmois and Lichnerowicz conditions, but the converse is false. These conditions are stronger than they need to be because they rule out physically realizable situations. The superfluous condition is the last: the continuity of the stress-energy tensor. Consider a spherical soap bubble, or balloon, or even a star. In these cases the pressure in the interior is higher than the pressure in the exterior (Otherwise the balloon wouldn't pop when we prick it), so at least one of the components of the stress-energy tensor is discontinuous across $\Sigma$, so the O\&S conditions aren't satisfied. However, we know that we can model these cases in real life: in class we matched the Schwarzschild interior and exterior solutions for just this purpose. Therefore, the O\&S conditions are stronger than they ought to be.
+
+
+
+\section{Discussion}
+
+
+
+The analysis of binary black holes is unsolved, since we have no analytical solution to 2 Schwarzschild objects, nor 2 Kasner objects. Instead, pertubative methods are used to approximate the boundary conditions. This may be expanded upon at a later date.
+$\\ \\$
+The Swiss Cheese model (Schwarzschild matched with FLRW) describes the boundary between the 2 regions, but doesn't tell us where the boundary should be placed, and thus which parts are affected by the universal expansion.
+$\\ \\$
+Recall that in normal coordinates, the components of the metric are constants, and thus the partial derivatives of the metric are necessarily continuous. In this coordinate system, referring to the Einstein Field equations (9), $T^4_i$ is necessarily continuous. Thus, in normal coordinates O\&S are necessarily equivalent to L. However, we can't define normal coordinates for a null hypersurface! So once again we cannot speak of the null case with meaning.
+
+
+\section{An example: cheese slices}
+
+
+Here we will match the FLRW and Kasner regions, along a hypersurface defined by a plane. This section will follow the paper \cite{dls93}.
+$\\ \\$
+Suppose our hypersurface is given by the level set of some twice differentiable function f:\begin{align}f(x^a(u^\beta)) = 0\end{align} Where $x^a$ are the coordinates in V. We require f to be of class $C^2$ so that the normals are continuous\begin{align}n_i = \frac{f_{,i}}{\sqrt{g^{ab}f_{,a}f_{,b}}}\end{align} We will also parametrize $\Sigma$ using the coordinates $u^\alpha$ where $\alpha \in \{1,2,3\}$ such that $x^i = h^i(u^1,u^2,u^3)$. But we will choose the coordinates $u^\alpha$ such that $\Sigma$ is covered by them in both representations. ie $\overline{x^i} = \overline{h^i}(u^1,u^2,u^3)$
+$\\ \\$
+From here on, the objects noted with an overline ($\overline{g_{ab}}$) denote those of the Kasner side of of our hypersurface, and those without are from the FLRW side. 
+$\\ \\$
+Now to write the metrics. Here is FLRW in cylindrical coordinates: \begin{align}ds^2 = dt^2 - R^2(t)\left(\frac{dr^2}{1 - kr^2} + r^2d\phi ^2 + (1 - kr^2)dz^2\right)\end{align} The Kasner metric for cylindrical symmetry is: \begin{align}d\overline{s}^2 = dT^2 - T^{2\lambda}(d\rho ^2 + \rho ^2d\Phi ^2) - T^{2\lambda _3}dZ^2\end{align} Where $\lambda = \lambda _1 + \lambda _2$, but due to cylindrical symmetry, $\lambda _1 = \lambda _2$. For a scale factor $R(t) = t^\frac{2}{3}$ we choose $\lambda _1 = \frac{2}{3}$ and $\lambda _2 = \frac{-1}{3}$.
+$\\ \\$
+First fundamental form is
+\begin{align}I_{\alpha \beta} = \langle \frac{\partial x^a}{\partial u^{\alpha}},\frac{\partial x^b}{\partial u^{\beta}} \rangle = g_{ab} \frac{\partial x^a}{\partial u^{\alpha}} \frac{\partial x^b}{\partial u^{\beta}}\end{align}
+where $u^{\alpha} \in \{u^1,u^2,u^3\}$ are the coordinates on $\Sigma$.
+$\\ \\$
+Second fundamental form is
+\begin{align}II_{\alpha \beta} = \langle dN_p(\frac{\partial x^a}{\partial u^{\alpha}}),\frac{\partial x^b}{\partial u^{\beta}}\rangle = -n_{a;b} \frac{\partial x^a}{\partial u^{\alpha}} \frac{\partial x^b}{\partial u^{\beta}}\end{align} But $n_{a;b} = n_{a,b} - \Gamma ^k_{ab}n_k$ So $II_{\alpha \beta}$ becomes \begin{align}II_{\alpha \beta} = (\Gamma ^k _{ij}n_k - n_{i,j})\frac{\partial x^i}{\partial u^\alpha}\frac{\partial x^j}{\partial u^\beta}\end{align} On $\Sigma$, we identify the coordinates by \begin{align*}u^1 = u,\ \ u^2 = v,\ \ u^3 = w\end{align*} Now we consider the hypersurface to be represented by the level set \begin{align}\{f(x^i) = z - z_0 = 0\}\end{align}, where $z_0$ is a constant in the sense that $\Sigma$ is comoving in the FLRW frame.
+$\\ \\$
+Now to explicitly define the coordinates which parametrize the surface. In FLRW this gives us \begin{align*}x^1 &= t = u\ \ \ \ \ \ \ \  x^3 = \phi = w\\x^2 &= r = v\ \ \ \ \ \ \ \ x^4 = z\end{align*} And for Kasner we have \begin{align*}\overline{x^1} &= T(u)\ \ \ \ \ \ \ \ \overline{x^3} = \Phi = w\\ \overline{x^2} &= \rho(u,v)\ \ \ \ \ \ \ \ \overline{x^4} = z(u)\end{align*} Finally, we can begin matching! First, we must match the first fundamental form. Using equation (14) for both cosmologies gives us 4 equations - one for each coordinate of the metrics \begin{align}1 &= \left(\frac{dT}{du}\right)^2 - T^{2\lambda} \left(\frac{\partial \rho}{\partial u}\right)^2 - T^{2\lambda _3}\left(\frac{\partial z}{\partial u}\right)^2\\ \left(\frac{\partial \rho}{\partial v}\right)^2 &= \frac{\rho ^2}{v^2(1 - kv^2}\\ R^2v^2 &= T^{2\lambda }\rho ^2 \\ 0 &= T^{2\lambda}\frac{\partial\rho}{\partial u}\frac{\partial \rho}{\partial v}\end{align} This last equation tells us that one of the 3 terms must be zero, but if either $T$ or $\frac{\partial \rho}{\partial v}$ are zero, then we can see by equations (19) and (20) that R must be zero. However, the scale factor must not be zero! Therefore the term in (21) which is zero is $\frac{\partial \rho}{\partial u}$. This allows us to simplify (18):\begin{align}1 &= \left(\frac{dT}{du}\right)^2 - T^{2\lambda _3}\left(\frac{\partial z}{\partial u}\right)^2\end{align} We can now also solve the ODE given by equation (19), which yields \begin{align}\rho (u,v) = \pm \frac{Cv}{1 + \sqrt{1 - kv^2}} \end{align} where $C$ is a constant.
+$\\ \\$
+This seems to be as far as we can go with equating the first fundamental forms; now let's equate the seconds. We must first calculate the unit normals. Recalling equation (17), the normal in FLRW becomes \begin{align}n_i = \delta ^4_in_4\end{align} So the normal has only a component in the z-direction. From this same equation we get that $\frac{\partial x^4}{\partial u^\alpha} = \frac{\partial z_0}{\partial u^\alpha} = 0\ \forall\ \alpha$. Thus $II_{\alpha \beta} = 0\ \forall\ \alpha,\ \forall\ \beta$.
+$\\ \\$
+ It's harder to calculate the unit normal in the Kasner cosmology because we don't know the explicit form of $\overline{f}$. Note that the FLRW normal is spacelike \begin{align}n^in_i = -1\end{align} Thus we also want the unit normal in the Kasner frame to be spacelike, so we restrict \begin{align*}\overline{n^i}\overline{n_i} = -1\end{align*} By differentiating equation (17) we get \begin{align}\frac{\partial\overline{f}}{\partial u^\alpha} &= \frac{\partial \overline{f}}{\partial \overline{x^i}}\frac{\partial \overline{x^i}}{\partial u^\alpha}\\ &= 0 \\ \Rightarrow \overline{n_i}\frac{\partial \overline{x^i}}{\partial u^\alpha} &= 0 \end{align} We now have 2 equations for $\overline{n_i}$ and 2 unknowns. Solving yields \begin{align}\overline{n_i} = \left(\pm T^{\lambda_3}\frac{dZ}{du}; 0 ; 0 ; \mp T^{\lambda_3}\frac{dT}{du}\right)\end{align} Differentiating equation (28) gives \begin{align}\overline{n_i}\frac{\partial ^2 \overline{x^i}}{\partial u^\alpha \partial u^\beta} = - \overline{n_{i,j}}\frac{\partial\overline{x^j}}{\partial u^\beta}\frac{\partial\overline{x^j}}{\partial u^\alpha}\end{align} This can now give us the second fundamental form, by substituting into equation (16) \begin{align}\overline{II}_{\alpha \beta} = \overline{\Gamma ^p_{ij}}\overline{n_p}\frac{\partial\overline{x^i}}{\partial u^\alpha}\frac{\partial \overline{x^j}}{\partial u^\beta} + \overline{n_i}\frac{\partial ^2 \overline{x^i}}{\partial u^\beta \partial u^\alpha}\end{align} In the cylindrically symmetric Kasner cosmology, there are only 4 non-zero Christoffel symbols, those being $\overline{\Gamma^1_{22}}$, $\overline{\Gamma^1_{33}}$, $\overline{\Gamma^1_{44}}$, and $\overline{\Gamma^4_{14}}$. So it's only the diagonal terms of $\overline{II_{\alpha \beta}}$ that aren't trivially 0. These terms are \begin{align}\overline{II_{11}} &= \overline{\Gamma ^1_{44}}\overline{n_1}\left(\frac{dZ}{du}\right)^2 + \overline{\Gamma ^4 _{14}} \overline{n_4} \frac{dT}{du}\frac{dZ}{du} + \overline{n_1}\frac{d^2T}{du^2} + \overline{n_4}\frac{d^2Z}{du^2} = 0\\ \overline{II_{22}} &= \overline{\Gamma ^1_{22}}\overline{n_1}\left(\frac{d\rho}{dv}\right)^2 = 0\\ \overline{II_{33}} &= \overline{\Gamma ^1_{33}}\overline{n_1} = 0\end{align}Since we know that $\overline{\Gamma ^1_{33}} \neq 0$ equation (34) tells us that $\overline{n_1} = 0$. Equation (29) tells us that either $T^{\lambda_3}$ or $\frac{dZ}{du}$ must be zero. So, we return to equation (22) with this in mind and find that in fact it is $\frac{dZ}{du}$ that is zero. Finally, this gives us $dT = \pm du = \pm dt$ and now the first and second fundamental forms are equal! We're done! 
+$\\ \\$
+In summary, the procedure was as follows: parametrize the hypersurface so that we can differentiate the coordinates with respect to these parametres. Find the first fundamental forms and set them equal, simplifying as you go. Next calculate the unit normal vectors on either side, as well as the Christoffel symbols. Compute the second fundamental forms from these and set them equal. From these equations, determine the parametres on the system that allow for this matching to occur.
+
+\nocite{*}
+\newpage
+\bibliographystyle{plainnat}
+\bibliography{bibliography}
+\end{document}

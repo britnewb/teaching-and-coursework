@@ -1,0 +1,37 @@
+\begin{thebibliography}{6}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Brown et~al.(2007)Brown, Sarangi, Schlaer, and Weltman]{bssw07}
+A.~Brown, S.~Sarangi, B.~Schlaer, and A.~Weltman.
+\newblock A wrinkle in {Coleman De Luccia}.
+\newblock \emph{Physical Review Letters}, 99:161601, 2007.
+
+\bibitem[Coleman(1977)]{c77}
+Sidney Coleman.
+\newblock Fate of the false vacuum: semiclassical theory.
+\newblock \emph{Physical Review D}, 15:10:\penalty0 2929--2934, 1977.
+
+\bibitem[Coleman and {De Luccia}(1980)]{cd80}
+Sidney Coleman and Frank {De Luccia}.
+\newblock Gravitational effects on and of vacuum decay.
+\newblock \emph{Physical Review D}, 21:12:\penalty0 3305--3315, 1980.
+
+\bibitem[Dunne(2009)]{d09}
+Gerald Dunne.
+\newblock Functional {D}eterminants in {Q}uantum {F}ield {T}heory, 2009.
+
+\bibitem[Makeenko(2002)]{m02}
+Yuri Makeenko.
+\newblock \emph{Methods of Contemporary Gauge Theory}.
+\newblock Cambridge University Press, 2002.
+
+\bibitem[Rajaraman(1982)]{r82}
+R.~Rajaraman.
+\newblock \emph{Solitons and Instantons}.
+\newblock Elsevier Science B.V., Amsterdam, 1982.
+
+\end{thebibliography}

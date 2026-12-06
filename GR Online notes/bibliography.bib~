@@ -1,0 +1,37 @@
+@phdthesis{o01,
+       author = {Oliwa, C.},
+       year = {2001},
+       title = {Some Mathematical Problems in Inhomogeneous Cosmology},
+       school = {University of Toronto}
+     }  
+
+@book{s82,
+       author = {Stephani, H.},
+       year = {1982},
+       title = {General Relativity},
+       publisher = {Cambridge University Press}
+     }  
+
+@book{emm12,
+       author = {Ellis, G. and Maartens, R. and MacCallum, M.},
+       year = {2012},
+       title = {Relativistic Cosmology},
+       publisher = {Cambridge University Press}
+     }  
+
+@book{k06,
+       author = {K{\"u}hnel, W.},
+       year = {2006},
+       title = {Differential Geometry: Curves - Surfaces - Manifolds},
+       publisher = {American Mathematical Society}
+     }  
+
+@article{bv81,
+	author = {Bonnor, W. and Vickers, P.},
+	year = {1981},
+	title = {Junction Conditions in General Relativity},
+	volume = {13:1},
+	pages = {29-36},
+	journal = {General Relativity and Gravitation}
+	}
+

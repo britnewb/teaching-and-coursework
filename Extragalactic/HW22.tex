@@ -1,0 +1,93 @@
+\documentclass[a4paper]{article}
+\usepackage[left=2cm,top=1cm,right=3cm,includehead,nofoot]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[round]{natbib}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\begin{document}
+\pagestyle{headings}
+\markright{Britta Hansen 995260667}
+\title{AST2040 HW1}
+\author{Britta Hansen}
+\date{2013-03-18}
+\maketitle
+\DeclareGraphicsExtensions{.png}
+\normalsize
+1. Supposing reionization began 200 thousand years after the Big Bang then according to Ned Wright's Cosmology Calculator \cite{w06} this corresponds to a redshift of about 1300. Given in the question is the current matter density of $\rho _m (0) = 0.3\rho _c$ where $\rho _c (0)$ is the current critical density.
+\begin{align*}
+\rho _c (z) = \frac{3H(z)^2}{8\pi G}
+\end{align*}For a pressureless dust model of the universe, the matter density scales as 
+\begin{align*}
+\rho _m(z) = \rho _m(0)(1 + z)^3
+\end{align*} And the vacuum density is constant in time:
+\begin{align*}
+\rho _{\Lambda} (z) &= \rho _{\Lambda}(0)\\
+&= 0.7\rho _c (0)
+\end{align*}From the Friedmann equations for a flat universe, the Hubble constant evolves with redshift as:
+\begin{align*}
+H(z) = H(0) \sqrt{(1+z)^3\Omega _m (0) + \Omega _{\Lambda} (0)}
+\end{align*} The scattering cross section for Thompson scattering, irrespective of wavelength or redshift, is:
+\begin{align*}
+\sigma _T = 6.65\times 10^{-29} m^2
+\end{align*} The number density of hydrogen (since it's hydrogen that's interacting and present here) is just
+\begin{align*}
+n(z) = \frac{\rho _m (z)}{m_H}
+\end{align*} And finally the length of the mean free path is given by
+\begin{align*}
+l(z) = \frac{1}{n(z)\sigma _T}
+\end{align*} Plugging in all of these numbers gives us the length of the mean free path now and at redshift 18:
+\begin{align*}
+H(18) &= 1.0435\times 10^{-16} s^{-1}\\
+l(0) &= 8.8634\times 10^{27} m\\
+l(18) &= 6.278\times 10^{20} m
+\end{align*} So the mean free path was seven orders of magnitude shorter during the beginning of reionization. 
+
+2. According to the image you sent me via email, the formula for cross-section of bound-bound transitions was given by 
+\begin{align}
+\sigma(z,\nu _o) = \frac{e^2\pi}{cm_e}(0.416)\phi((1+z)\nu _o)
+\end{align} where $\nu _o$ is the observed frequency of the photon. 
+\begin{align*}
+\nu _o = \frac{\nu _e}{1+z_e}
+\end{align*}Relates the observed frequency to the emitted frequency $\nu _e$. Also, we can relate the frequency to the wavelength by $\lambda = c\nu ^{-1}$. Now we can approximate the normalized line profile function by a Gau{\ss}ian distribution. A Gau{\ss}ian generally looks like
+\begin{align*}
+G(x) = ae^{-\frac{(x - b)^2}{c^2}}
+\end{align*} Where $a,b,\text{ and }c$ are constants representing the height, offset, and width of the curve respectively. According to Carrol and Ostlie's discussion on Doppler broadening \citep[~p.269]{co07} (assuming thermal equilibrium and that the mass of the atom is basically just the mass of a proton) the atoms in a gas move randomly with the most-probable speed $\sqrt{\frac{2kT}{m_p}}$. It is then concluded that \\ \\``the width of a spectral line due to Doppler broadening should be approximately
+\begin{align*}
+\delta \lambda = \frac{2\lambda}{c}\sqrt{\frac{2kT}{m_p}}\text{."}
+\end{align*} So this will be the width of our Gau{\ss}ian and will replace the variable $c$ above. Recalling the general anti-derivative of a Gau{\ss}ian:
+\begin{align*}
+\int_{-\infty}^{\infty} ae^{-\frac{(x - b)^2}{c^2}}\ dx= ac\sqrt{2\pi}
+\end{align*} we can now determine $a$ by normalizing this integral to 1:
+\begin{align*}
+1 &= \int_{-\infty}^{\infty} ae^{-\frac{(x - b)^2c^2m_p}{\nu _e^28kT}}\ dx\\
+&= a\frac{2\nu _e}{c}\sqrt{\frac{2\pi kT}{m_p}}\\
+\implies a &= \frac{c}{2\nu _e}\sqrt{\frac{m_p}{2kT\pi}}
+\end{align*} Finally, we need the offset of the spectral line, $b$. According to the original paper by \cite{gp65}, the profile function is centered on the frequency of Lyman-$\alpha$. I will use this value but this certainly seems like I'm just putting this in for the sake of getting the answer I want. I'm sure somewhere there's good reason to choose this value as the centre of the profile function, so assuming this is true, we now have an explicit equation for $\phi$:
+\begin{align*}
+\phi(\nu) = \frac{c}{2\nu _e}\sqrt{\frac{m_p}{2kT\pi}}e^{-\frac{(\nu - \nu _\alpha)^2c^2m_p}{\nu _e^28kT}}
+\end{align*}Now we can use the formula for the optical depth:
+\begin{align}
+\tau (\nu,z)=\int_0^s \sigma(z,\nu)n(z)ds
+\end{align}Where ds is the line of sight. Unfortunately, due to the FLRW metric not being static, ds changes with redshift. Here is the FLRW metric for zero curvature:
+\begin{align*}
+ds^2 &= -d\tau ^2 + a(\tau)^2dr^2\\
+\implies \frac{ds}{d\tau} &= a\frac{dr}{d\tau}\\
+\text{Substituting into (2): } \tau (\nu,z)&=\int_0^{\tau} \sigma(z,\nu)\frac{\rho(z)}{m_p}a(\tau)dr\\
+\text{also }dr&=\frac{dz}{H(z)}\\
+\therefore \tau (\nu,z_e) &= \int_0^{z_e}\frac{\sigma(z,\nu)\rho(z)}{H(z)(1+z)m_p}dz
+\end{align*} Now we can choose a specific width by choosing the temperature of the universe at this redshift. Supposing the universe is hot ($10^6K$) at this time and thus the width is ``large", the width is specifically $1.04\times 10^{-10}m$ for the Lyman-$\alpha$ frequency of $2.47\times10^{15}s^{-1}$. But this width is less than 3 orders of magnitude smaller than the Lyman-$\alpha$ wavelength, so it's width is insignificant and thus the line-point function is essentially a delta-distribution centered at the Lyman-$\alpha$ frequency.
+\begin{align*}
+\tau (\nu,z_e) &= \int_0^{z_e}\frac{\sigma(z,\nu)\rho(z)}{H(z)(1+z)m_p}dz\\
+&= \frac{e^2\pi\rho(z_e)(0.416)}{H(z_e)(1+z_e)m_pcm_e}\\
+&= \frac{e^2\pi\rho _m(0)(1 + z_e)^3(0.416)}{H(z_e)(1+z_e)m_pcm_e}\\
+&= \frac{e^2\pi\rho _m(0)(1 + z_e)^2(0.416)}{H(0) \sqrt{(1+z_e)^3\Omega _m (0) + \Omega _{\Lambda} (0)}m_pcm_e}
+\end{align*} Thus, as redshift increases, so does the optical depth.
+
+``What do the observed limits on the Gunn-Peterson effect tell us about the neutral fraction of Hydrogen in the IGM at z<6?" \\
+
+Lyman-$\alpha$ absorption lines are only produced by neutral hydrogen, so if we see a steady increase in Lyman-$\alpha$ absorption with redshift, there must be an increasing fraction of neutral to ionized Hydrogen with increasing redshift. 
+\newpage
+\bibliographystyle{plainnat}
+\bibliography{bibliography}
+\end{document}

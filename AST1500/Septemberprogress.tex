@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage[left=2cm,top=1cm,right=2cm,nohead,nofoot]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{setspace}
+\begin{document}
+\title{AST1500: September Progress Report}
+\author{Britta Hansen}
+\maketitle
+
+In the last month I have been focusing on two things: calculating determinants for known potentials using the Gel'fand-Yaglom formalism, and preparing my final report.\\
+\\
+The two example determinants I have been trying to calculate are for the Sine-Gordon system, and the double-well potential. I have used the Gel'fand-Yaglom technique to reduce the problem of solving the determinant to a matter of calculating a limit. However, it would seem that there is a misunderstanding in the use of this method. The problem is as follows, where $Det'(\hat{M})$ means the determinant of $\hat{M}$ with the zero mode removed.\\
+\\
+We are looking for the ratio
+\begin{align}
+\frac{Det'(\hat{M})}{Det(\hat{M}_{free})}
+\end{align} We know what the determinant of $\hat{M}_{free}$ is, but it's difficult to calculate $Det'(\hat{M})$. In order to overcome this difficulty, we use the identity
+\begin{align}
+\frac{Det(\hat{M} + k^2)}{Det(\hat{M}_{free} + k^2)} &= k^2\frac{Det'(\hat{M})}{Det(\hat{M}_{free})}
+\end{align} which holds in the limit as $k^2 \to 0$. So instead we only need to calculate the determinants on the left hand side of equation (2), and for this we can use Gel'fand-Yaglom. \\
+\\Let's use the double-well potential as an example. In doing so we get a left hand side of
+\begin{align*}
+\frac{Det(\hat{M} + k^2)}{Det(\hat{M}_{free} + k^2)} &= \frac{m\sin(\pi k)}{10 \pi \sin(mk)}
+\end{align*} Clearly if we take the limit as $k^2 \to 0$ of this we'll get a ratio of determinants of $\frac{m}{10\pi}$. But we're looking for the quantity (1), which using equation (2) means we must first divide by $k^2$. Thus, the ratio of determinants diverges, which we know is incorrect since the double-well potential is a solved problem.\\
+\\
+This leads us to believe we are applying the identity (2) incorrectly, though it is not clear how else to apply it. In the next month we hope to understand why these calculations are proceeding incorrectly, and hopefully we'll have time to apply them to an unsolved potential.
+
+\end{document}

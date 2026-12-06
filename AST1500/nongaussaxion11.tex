@@ -1,0 +1,971 @@
+%%%%%%%%%%%latex file%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\usepackage{amsmath}
+\documentstyle[12pt,epsf,epsfig]{article}
+\setlength{\oddsidemargin}{0.1cm} %
+\setlength{\textwidth}{16.5cm} \setlength{\topmargin}{-1.25 cm}
+\setlength{\textheight}{23cm}%
+\def\be{\begin{equation}}
+\def\ee{\end{equation}}
+\def\ba{\begin{eqnarray}}
+\def\ea{\end{eqnarray}}
+\def\la{~\mbox{\raisebox{-.6ex}{$\stackrel{<}{\sim}$}}~}
+\def\ga{~\mbox{\raisebox{-.6ex}{$\stackrel{>}{\sim}$}}~}
+\def\bq{\begin{quote}}
+\def\eq{\end{quote}}
+\def\PL{{ \it Phys. Lett.} }
+\def\PRL{{\it Phys. Rev. Lett.} }
+\def\NP{{\it Nucl. Phys.} }
+\def\PR{{\it Phys. Rev.} }
+\def\MPL{{\it Mod. Phys. Lett.} }
+\def\IJMP{{\it Int. J. Mod .Phys.} }
+\font\tinynk=cmr6 at 10truept
+\newcommand{\bfx}{{\bf x}}
+\newcommand{\bfy}{{\bf y}}
+\newcommand{\bfr}{{\bf r}}
+\newcommand{\bfk}{{\bf k}}
+\newcommand{\bkp}{{\bf k'}}
+\newcommand{\order}{{\cal O}}
+\newcommand{\beq}{\begin{equation}}
+\newcommand{\eeq}{\end{equation}}
+\newcommand{\beqa}{\begin{eqnarray}}
+\newcommand{\eeqa}{\end{eqnarray}}
+\newcommand{\mpl}{M_{Pl}}
+\newcommand{\lmk}{\left(}
+\newcommand{\rmk}{\right)}
+\newcommand{\lkk}{\left[}
+\newcommand{\rkk}{\right]}
+\newcommand{\lnk}{\left\{}
+\newcommand{\rnk}{\right\}}
+\newcommand{\Rbar}{\bar{R}}
+\newcommand{\gbar}{\bar{g}}
+\newcommand{\labell}[1]{\label{#1}\qquad_{#1}} %{\label{#1}} %
+\newcommand{\labels}[1]{\vskip-2ex$_{#1}$\label{#1}} %{\label{#1}} %
+%\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\def\la{~\mbox{\raisebox{-.6ex}{$\stackrel{<}{\sim}$}}~}
+\def\ga{~\mbox{\raisebox{-.6ex}{$\stackrel{>}{\sim}$}}~}
+
+\def\ltap{\ \raise.3ex\hbox{$<$\kern-.75em\lower1ex\hbox{$\sim$}}\ }
+\def\gtap{\ \raise.3ex\hbox{$>$\kern-.75em\lower1ex\hbox{$\sim$}}\ }
+\def\gl{\ \raise.5ex\hbox{$>$}\kern-.8em\lower.5ex\hbox{$<$}\ }
+\def\roughly#1{\raise.3ex\hbox{$#1$\kern-.75em\lower1ex\hbox{$\sim$}}}
+
+\newcommand{\onefigure}[2]{\begin{figure}[htb]
+\begin{center}\leavevmode\epsfbox{#1.eps}\end{center}
+\caption{#2\label{#1}}
+\end{figure}}
+
+\def\G{{\mathcal G}}
+\def\veff{V_{\mbox{\scriptsize{\,eff}}}}
+\def\ggb{G^{\mbox{\scriptsize{\,(GB)}}}}
+
+
+\begin{document}
+
+%
+\begin{titlepage}
+\vfill
+\begin{flushright}
+%\today
+\end{flushright}
+
+\vfill
+%\vskip 1.0cm
+\begin{center}
+\baselineskip=16pt
+{\Large\bf Non-Gaussianities and chiral gravitational waves}\\
+\vskip 0.5cm
+{\Large\bf in natural steep inflation}
+\vskip 1.0cm
+{\large {\sl }}
+\vskip 10.mm
+\vspace*{1.5cm} {\large Mohamed M. Anber$^{\dagger}$\footnote{\tt
+manber@physics.utoronto.ca} and
+Lorenzo Sorbo$^{*,}$\footnote{\tt sorbo@physics.umass.edu}}\\
+\vspace{.5cm} {\em $^{\dagger}$ Department of Physics,
+University of Toronto\\
+Toronto, ON, M5S1A7, Canada}\\
+\vspace{.15cm} {\em $^{*}$ Department of Physics,
+University of Massachusetts\\
+ Amherst, MA 01003, USA}\\
+
+\vspace{6pt}
+\end{center}
+\vskip 0.5in
+\par
+\begin{center}
+{\bf ABSTRACT}
+\end{center}
+
+In~\cite{Anber:2009ua}, we have shown that it is possible to realize natural inflation on a steep potential ($V(\phi)\sim \cos(\phi/f)$ with $f\ll M_P$) if we allow the inflaton to interact with gauge fields through the coupling $\phi\,F_{\mu\nu}\,\tilde{F}^{\mu\nu}$. In the present work we study the nongaussianities and the spectrum of tensor modes generated in the scenario. The nongaussianities turn out to be compatible with the current observation and might be marginally detected by Planck. The tensor modes ...
+
+\begin{quote}
+
+
+\vfill
+% \hrule width 5.cm
+\vskip 2.mm
+\end{quote}
+\end{titlepage}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+An axionic field $\phi$ with 
+%
+\begin{equation}\label{cos}
+V(\phi)=\frac{\Lambda^4}{2}\left[\cos\left(\frac{\phi}{f}\right)+1\right]
+\end{equation}
+%
+represents the simplest example of spin-0 degree of freedom with a nontrivial and yet  radiatively stable potential. The technically natural flatness of $V(\phi)$ makes $\phi$ an ideal inflaton candidate. Unfortunately, in all known UV-complete models including potentials of the form~(\ref{cos}), the parameter $f$ is significantly smaller than the reduced Planck mass $M_P=1/\sqrt{8\pi G}$~\cite{Banks:2003sx}. It is actually conjectured~\cite{ArkaniHamed:2006dz} that it is impossible for a UV-complete theory that includes gravity to fulfill the condition $f>M_P$: the potential~(\ref{cos}), while {\em controllably} flat, cannot be {\em arbitrarily} flat. Unfortunately, the condition $f>M_P$ is precisely what~(\ref{cos}) requires to support inflation.
+
+There is by now a substantial literature (see e.g.~\cite{Kim:2004rp,Dimopoulos:2005ac,McAllister:2008hb,Kaloper:2008fb}) that aims at maintaining the properties of radiative stability of the axion-like field while changing the shape of $V(\phi)$ to allow it to support inflation. In~\cite{Anber:2009ua}, we have taken a different approach. Instead of deforming $V(\phi)$, we have coupled $\phi$ to matter. More specifically, we have considered the effect on the dynamics of $\phi$ induced by coupling it to a gauge field $A_\mu$ via
+%
+\begin{equation}\label{coupl}
+{\cal L}_{\phi F\tilde{F}}=\frac{\alpha}{f}\,\phi\,F_{\mu\nu}\,\tilde{F}^{\mu\nu}\,\,,
+\end{equation}
+%
+with $\alpha$ a dimensionless parameter. In the presence of this coupling, the rolling inflaton uses some of its kinetic energy to induce the production of quanta of $A_\mu$. This coupling has thus the effect of slowing down the rolling of $\phi$, so that it is possible to achieve inflation even if $V(\phi)$ is steep (i.e., $f\ll M_P$). 
+
+The analysis of~\cite{Anber:2009ua} shows that it is possible to obtain sufficiently long inflation, irrespectively of the value of $f$, if $\alpha$ is of the order of few hundred. In the simplest version of the model the amplitude of the scalar perturbations is too large to match observations. It is however possible to reduce it to its observed value by considering a modification of the theory where the inflaton couples to ${\cal N}\simeq 10^4$ gauge fields.
+
+Is this model generic? Of course it is not -- both the large value of $\alpha$ and the large number of gauge fields are not generic predictions of UV complete theories. However, no fully working model of inflation is generic. And actually, in the spirit of chaotic inflation, inflation does not {\em need} to be generic: as long as some corner of the parameter space of the theory contains condition for inflation, inflation will happen and the inflating part of the multiverse will overwhelm the remaining sections. In~\cite{Anber:2009ua} we have discussed examples of models where the conditions $\alpha={\cal {O}}(100)$ and ${\cal {N}}={\cal {O}}(10^4)$ can be realized. In this sense, this set-up is as generic as it can get.
+
+The only way of discriminating between models is to study their predictions and match them with observations. In~\cite{Anber:2009ua} we have shown that the spectral index of scalar perturbations is $n=1+(2/\pi\alpha)\,(f\,V''/V')$, and so it is extremely close to $1$. More recently, \cite{Barnaby:2010vf,Barnaby:2011vw} have studied the nongaussianities and~\cite{Sorbo:2011rz} has studied the chiral spectrum of gravitational waves induced by the coupling~(\ref{coupl}). Refs.~\cite{Barnaby:2010vf,Barnaby:2011vw,Sorbo:2011rz}, however, perform their analyses in the regime where the backreaction of $A_\mu$ on the rolling inflaton is negligible, and therefore slow-roll is obtained because $V(\phi)$ (that is otherwise considered arbitrary in ...) is sufficiently flat to guarantee slow roll.
+
+In the present paper we study the nongaussianities and the spectrum of tensor modes in the model proposed in~\cite{Anber:2009ua} . We find that the $f_{NL}$ computed on equilateral configurations takes values in the range $f_{NL}\sim 5\div 10$ depending on the energy scale of inflation. Nongaussianities are therefore well within the current bounds, and might be marginally detected by Planck. Out predictions for the spectrum of tensor modes is...
+
+The paper is organized as follows...
+
+%Matt's concern.
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Generation of the gauge field}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+We consider natural inflation with a pseudoscalar inflaton $\Phi$ coupled to a $U(1)$ gauge field. The Lagrangian density of the system is given by
+%
+\begin{eqnarray}
+{\cal L}=-\left[\frac{1}{2}(\partial\Phi)^2+V(\Phi)+\frac{1}{4}F_{\mu\nu}F^{\mu\nu}+\frac{\alpha}{4f}\Phi F_{\mu\nu}\tilde F^{\mu\nu} \right]\,,
+\end{eqnarray}
+%
+where $V(\Phi)=\Lambda^4\left[1+\cos(\Phi/f) \right]$ with $f \la M_P$. The parameter $\alpha$ is the dimensionless coupling constant between axion and gauge field. Introducing the vector potential $\vec A(\tau,\vec x)$ with $a^2\vec B=\vec \nabla\times \vec A$, $a^2\vec E=-\vec A'$, we obtain the equations of motion
+%
+\begin{eqnarray}
+\nonumber
+\Phi''+2a H\Phi'-\nabla^2 \Phi+a^2\frac{dV(\Phi)}{d\Phi}=\frac{\alpha}{f}a^2 \vec E \cdot \vec B\,,\\
+\label{equations of motion}
+\left(\frac{\partial^2}{\partial \tau^2}-\nabla^2-\alpha\frac{\Phi'}{f}\vec\nabla \times  \right)\vec A=0\,,\quad \vec \nabla\cdot \vec A=0\,,
+\end{eqnarray}
+%
+where $H=a'(\tau)/a^2(\tau)$ and where the prime denotes differentiation with respect to the conformal time $\tau$.
+
+ In order to study the generation of the electromagnetic field induced by the rolling inflaton, we promote the classical field $\vec A(\tau,\vec x)$ to an operator $\vec{\hat A}(\tau, \vec x)$. We decompose $\vec{\hat A}$ into annihilation and creation operators 
+%
+\begin{eqnarray}
+\vec{\hat A}(\tau, \vec x)=\sum_{\lambda=\pm}\int \frac{d^3 k}{\left(2\pi\right)^{3/2}}\left[\vec\epsilon_\lambda(\vec k)A_{\lambda}(\tau,\vec k)\hat a_\lambda(\vec k)e^{i\vec k \cdot \vec x} +{\mbox h.c.} \right]\,,
+\end{eqnarray}
+%
+where the helicity vectors $\vec \epsilon$ are defined in such a way that $\vec k \cdot \vec \epsilon_{\pm}=0$, $\vec k \times \vec \epsilon_{\pm}=\mp i \left|\vec k \right|\vec \epsilon_{\pm}$. Then, $A_{\pm}$ must satisfy the equations $A_{\pm}''+\left(k^2\mp\alpha k\Phi'/f\right)A_{\pm}=0$. 
+
+Since we are looking for inflationary solutions, we assume $a(\tau)\cong -1/(H\tau)$, and $d\Phi/dt\equiv \dot \Phi_0=\mbox{constant}$. Hence, the equation for $A_\pm$ reads
+%
+\begin{eqnarray}
+\frac{d^2 A_\pm (\tau,k)}{d\tau^2}+\left[k^2\pm 2k \frac{\xi}{\tau} \right]A_\pm (\tau,k)=0\,,
+\end{eqnarray}
+%
+where we have defined 
+%
+\begin{eqnarray}
+\xi\equiv\alpha \frac{\dot \Phi}{2fH}\,,
+\end{eqnarray}
+%
+and we will be interested in the case $\xi \ga {\cal O}(1)$. Depending on the sign of $\xi$, one of the two solutions $A_+$ or $A_-$ will develop an instability. We assume that  $\alpha>0$ and $\dot \Phi>0$, so that $V'(\Phi)<0$ so that $\xi>0$.
+
+The solution that reduces to positive frequency for $|\vec k|\tau \rightarrow -\infty$ is
+% 
+\begin{eqnarray} 
+ A_\pm (\tau,k)=\left[iF_0\left(\pm \xi,-k\tau \right)+G_0\left(\pm \xi,-k \tau \right) \right]/\sqrt{2k}\,,
+\end{eqnarray} 
+%
+where $F_0$ and $G_0$ are the regular and irregular Coulomb wave functions. The positive helicity mode $A_+$ is rapidly amplified
+%
+\begin{eqnarray}\label{approximate solution}
+A_+(\tau, \vec k)\cong\frac{1}{\sqrt{2k}}\left(\frac{k}{2\xi aH}\right)^{1/4}e^{\pi\xi-2\sqrt{2\xi k/aH}}\,.
+\end{eqnarray}
+%
+$A_+$ is thus amplified by a factor $e^{\pi \xi}$. On the other hand, the mode $A_-$ is not amplified by the rolling inflaton.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The slow roll solution}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In this section we describe the parameter space that allows the realization of slow roll inflation on a steep potential. To this end, we estimate the backreaction of the gauge field on the inflaton, which is described by the term on the right hand side of the first eq. in (\ref{equations of motion}).  Using the decomposition of $\vec A$ described above we get
+%
+\begin{eqnarray}
+\left\langle \vec E\cdot \vec B\right\rangle=-\frac{1}{a^4}\int \frac{d^3 k}{\left(2\pi\right)^3}\frac{|\vec k|}{2}\frac{\partial}{\partial \tau}\left(|A_+|^2-|A_-|^2 \right)\,.
+\end{eqnarray}
+%
+that can be calculated using the expression (\ref{approximate solution}) and $A_-\cong 0$. Cutting off the integral at $k_c\cong 2\xi Ha(\tau)$, using the approximation $dA_+/d\tau\cong \sqrt{2\xi kaH}A_+$, and assuming $\xi \ga 1$ we find
+%
+\begin{eqnarray}
+\left\langle \vec E\cdot \vec B\right\rangle=-{\cal I}\left(\frac{H}{\xi}\right)^4 e^{2\pi \xi}
+\end{eqnarray}
+%
+where ${\cal I}= 7!/(2^{21}\pi^2)\cong 2.4\times 10^{-4}$.
+
+Then, we plug $\left\langle \vec E\cdot \vec B\right\rangle$ into the first eq. in (\ref{equations of motion}), to obtain the equation of motion of $\Phi$ (now written in the physical time $t$)
+%
+\begin{eqnarray}\label{equation of motion of Phi}
+\frac{d^2 \Phi}{dt^2}+3H\frac{d\Phi}{dt}+V'(\Phi)=-\frac{{\cal I}\alpha}{f}\left(\frac{H}{\xi} \right)^4 e^{2\pi\xi}\,.
+\end{eqnarray}
+%
+Since we are interested in finding inflationary solutions where slow roll is supported by the dissipation into electromagnetic modes, we assume that both $\ddot \Phi$ and $3H\dot \Phi$ are negligible with respect to $V'(\Phi)$. In this case, an approximate solution of eq. (\ref{equation of motion of Phi}) is
+%
+\begin{equation}\label{the main expression for xi}
+\xi \cong \frac{1}{2\pi}\log \left[\frac{9}{{\cal I}\alpha}\frac{M_P^4 f|V'(\Phi)|}{V^2(\Phi)} \right]\,,
+\end{equation}
+%
+where we have assumed $3 M_P^2H^2=\frac{1}{2}\dot \Phi^2+V(\Phi)+\frac{1}{2}\left(\vec E^2+\vec B^2 \right)\cong V(\Phi)$. We will shortly check the regime of validity of these assumptions.
+%
+
+{\em (i) the Hubble parameter.} We first want to be able to approximate $H^2\simeq V(\Phi)/3\,M_P^2$, the same relation that holds in standard slow roll inflation. This requires that both $\langle \vec E^2+\vec B^2 \rangle$ and $\dot\Phi^2$ are negligible with respect to $V(\Phi)$. Using the same approximations used for the calculation of $\langle \vec E\cdot\vec B\rangle$, we obtain
+%
+\begin{equation}
+\label{rhobtotfin}
+\frac{1}{2}\langle \vec E^2+\vec B^2\rangle=\frac{6!\,e^{2\pi\xi}}{2^{19}\,\pi^2}\,\frac{H^4}{\xi^3}\simeq \frac{4}{7}\,\frac{\xi}{\alpha}\,f\,V'(\Phi)\,\,,
+\end{equation}
+%
+where we have used the slow-roll equation ${\cal I}\,\alpha\, \left(H/\xi\right)^4\,e^{2\pi\xi}\simeq f\,V'\left(\Phi\right)$. Since $f\,V'(\Phi)\simeq V(\Phi)$ along most of the potential, eq.~(\ref{rhobtotfin}) shows that for $\alpha\gg \xi$ the energy in the electromagnetic field can be neglected with respect to the energy in the inflaton unless we are close to the bottom of the potential. Indeed, by approximating $V(\Phi)\propto \Phi^2$ near its minimum, we see that when $\Phi\la \xi\,f/\alpha$ the energy in electromagnetic modes cannot be neglected any more and reheating begins.
+
+{\em (ii) acceleration.} We must then make sure that our solution actually corresponds to an inflating Universe. We thus need to compute the slow roll parameter $\epsilon\equiv -\dot{H}/H^2$. Using the equation of motion we obtain
+%
+\begin{equation}\label{epsilon}
+\epsilon \cong \frac{2\xi^2}{\alpha^2}\frac{f^2}{M_P^2}+\frac{8}{7}\frac{\xi}{\alpha}\frac{fV'(\Phi)}{V(\Phi)}\,.
+\end{equation}
+%
+Hence, we see that as long as the conditions in requirement {\em (i)} are satisfied, we have $\epsilon<1$.
+
+
+{\em (iii) neglecting terms in $\ddot\Phi$ and $3\,H\,\dot\Phi$ in the equation for $\Phi$.} In order for the equation for $\Phi$ to reduce to $V'(\Phi)\simeq \alpha\langle \vec E\cdot\vec B\rangle/f$, we must have
+%
+\begin{eqnarray}
+{\mathrm {(a)}}&&\frac{3\,H\,\dot\Phi}{V'}\sim \frac{\xi}{2\,\alpha}\,\frac{f\,V/V'}{M_P^2}\ll 1\,\,,\label{conda}\nonumber\\
+{\mathrm {(b)}}&&\frac{\ddot\Phi}{V'}\sim \frac{2\xi}{3\alpha}\left(-\epsilon\frac{fV/V'}{M_P^2}+\frac{f^2}{\pi M_P^2}\,\frac{VV''/V'{}^2-2}{\alpha}\right)\ll 1.\label{condb}
+\end{eqnarray}
+%
+Since $f\,V/V'={\cal {O}}(f^2)$ and $V\,V''/V'{}^2={\cal {O}}(1)$ unless we are close to an extremum of the potential, then $\alpha\gg \xi\ga 1$ guarantees that both (a) and (b) hold;
+
+{\em (iv) number of efoldings.} The strongest constraint comes by requiring that inflation lasts for long enough. The number of efoldings is given by 
+%
+\begin{equation}\label{3rd constraints}
+N_e\simeq\int_{\Phi_i}^{\Phi_f}\frac{H\,d\Phi}{\dot{\Phi}}=\frac{\alpha}{2f}\int_{\Phi_i}^{\Phi_f}\frac{d\Phi}{\xi}\simeq \frac{\alpha}{2\,\xi}\,\frac{\Phi_f-\Phi_i}{f}\,.
+\end{equation}
+%
+Since the range of variation of $\Phi$ is bounded by $|\Phi_f-\Phi_i|\la\pi\,f$, the above equation implies that $\alpha\ga 2\,\xi\,N_e/\pi$. Hence, for $\xi\simeq 20$ we need $\alpha\simeq 600$ to obtain $45$ efoldings of inflation.
+
+{\em To sum up}, natural inflation with electromagnetic dissipation will last for $N_e$ efoldings if $\alpha\ga 2\, \xi\,N_e/\pi$, where $\xi\sim (2/\pi)\,\log(10\,\alpha^{-1/4}\,M_P/\Lambda)$. There are no limits on $\Lambda$ (apart from the obvious requirement that inflation should end before Big Bang Nucleosynthesis). Reheating will occur when $V'(\Phi_{\mbox{\scriptsize RH}})\simeq (\alpha/\xi )\,V(\Phi_{\mbox{\scriptsize RH}})/f$. 
+For $\alpha>> \xi$, and $f\la M_P$, we can neglect the first term in eq. (\ref{epsilon}). In this case,  condition (a)  in eq. (\ref{condb}) coincides with condition {\em (i)}. Moreover, we find that condition (b) in eq. (\ref{condb}) is satisfied as long as condition (a) is satisfied. Using eq. (\ref{equation of motion of Phi}) (keeping only $V'$, I also did the calculations keeping $3H\dot \Phi$ and got the same results) we can summarize conditions {\em (i)}, {\em (ii)}, and {\em (iii)} in the following inequality
+%
+\begin{eqnarray}
+\frac{8}{21}\frac{{\cal I}}{\xi^3}\left(\frac{H}{M_P}\right)^2\exp(2\pi \xi)<1<\frac{2}{3}\frac{{\cal I}\alpha^2}{\xi^5}\left(\frac{M_P}{f} \right)^2\left(\frac{H}{M_P} \right)^2 \exp(2\pi \xi)\,.
+\end{eqnarray}
+%
+The parameter space for $\alpha \cong 1000$ and $f\cong 0.1 M_P$ is displayed in Figure (\ref{free space parameter}). 
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[ht]
+\centerline{
+\includegraphics[width=.5\textwidth]{free.eps}
+}
+\caption{The allowed parameter space (red region) for $\alpha \cong 1000$, and $f\cong 0.1 M_P$ . The vertical axis is $\log_{10}(H/M_P)$, while the horizontal axis is $\xi$. The green region represents the values  of $\xi$ that respects condition (a) in eq. (\ref{condb}), while the yellow region represents the values of $\xi$ that satisfy $\epsilon <1$. The red area is the intersection between the two regions.  }
+\label{free space parameter}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+ 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Perturbations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Perturbations are usually generated as the quantum fluctuations of the inflaton are amplified by the evolving background. This is different from our scenario, where inhomogeneities in $\Phi$ are sourced by those in the electromagnetic field. 
+ 
+The curvature perturbation $\zeta$ on a uniform energy density final hypersurface is related to the perturbation of the number of efoldings by $\zeta=\delta _N\equiv N(x)-\tilde N$, where $\tilde N$ is the number of efoldings in the homogeneous background. If we write the perturbed value of the inflaton field as $\Phi=\Phi_0(\tau)+\phi(\tau,\vec x)$, then $\zeta =H\phi/\dot \Phi$. The perturbation $\phi$ obeys the equation
+%
+\begin{eqnarray}
+\phi''+2aH\phi'+\left(-\nabla^2+a^2 V''\right)\phi=-\frac{\alpha}{f}\delta[\vec E\cdot\vec B]\,,
+\end{eqnarray}
+%
+where the fluctuation $\delta[\vec E\cdot\vec B]$ receives a contribution from the intrinsic inhomogeneities in  $\vec E\cdot \vec B$ (that would be present for $\phi=0$), and a second component from that fact that $\left\langle \vec E\cdot\vec B \right\rangle$ depends on $\dot\Phi$
+%
+\begin{eqnarray}
+\delta[\vec E\cdot\vec B]=\left[\vec E\cdot \vec B-\left\langle \vec E\cdot \vec B \right\rangle  \right]_{\phi=0}+\frac{\partial \left\langle \vec E\cdot \vec B \right\rangle  }{\partial \dot\Phi}\dot \phi\,.
+\end{eqnarray}
+%
+We denote the term between brackets by $\delta_{\vec E\cdot \vec B}$, and the second term gives $\pi \alpha V'\dot\phi/(fH)$ upon using the background equation $\alpha \left\langle \vec E \cdot \vec B\right\rangle/f \cong V'$. The  Fourier transform  of the perturbation $\phi$ will then obey the equation
+%
+\begin{eqnarray}
+\phi''(\vec k)-\frac{2}{\tau}\left(1-\frac{\pi\alpha V'}{2fH^2}\right)\phi'(\vec k)+\left(k^2+\frac{V''}{H^2\tau^2}\right)\phi(\vec k)=-\frac{\alpha}{f}a^2\int \frac{d^3x}{\left(2\pi\right)^{3/2}}e^{-i\vec k\cdot \vec x}\delta_{\vec E\cdot\vec B}(\tau,\vec x)\,.
+\end{eqnarray}
+%
+For steep potential inflation we have $\pi\alpha V'/(fH^2)\sim \alpha M_P^2/f^2>>1$. Moreover, we are interested in the super-horizon wavelengths $k<<a\sqrt{V''}$. Hence, the solution of this equation can be written as
+%
+\begin{eqnarray}
+\phi(\vec k,\tau)=-\frac{\alpha}{f}\int_{-\infty}^\tau d\tau_1 G(\tau,\tau_1)a^2(\tau_1)J(\tau_1,\vec k)\,,
+\end{eqnarray}
+%
+where
+%
+\begin{equation}
+J(\tau,\vec k)=\int \frac{d^3x}{\left(2\pi\right)^{3/2}}e^{-i\vec k\cdot \vec x}\delta_{\vec E\cdot\vec B}(\tau,\vec x)\,.
+\end{equation}
+%
+The retarded Green's function $G(\tau,\tau')$ satisfies the equation
+%
+\begin{equation}
+\frac{\partial G(\tau,\tau')}{\partial\tau^2}-\frac{1}{\tau}\frac{\pi\alpha V'(\Phi_0)}{fH^2}\frac{\partial G(\tau,\tau')}{\partial\tau}+\frac{V''(\Phi_0)}{H^2\tau^2}G(\tau,\tau')=\delta(\tau,\tau')\,,
+\end{equation}
+%
+with boundary conditions $G(\tau',\tau')=0$, and $\partial G(\tau',\tau')/\partial\tau=1$. The solution of $G(\tau,\tau')$ reads
+%
+\begin{eqnarray}
+&&G(\tau,\,\tau')=\frac{\tau'}{\nu_+-\nu_-}\left[\left(\frac{\tau}{\tau'}\right)^{\nu_+}-\left(\frac{\tau}{\tau'}\right)^{\nu_-}\right]\,\Theta(\tau-\tau'),\nonumber\\
+&&\nu_\pm= \frac{\pi\,\alpha\,V'}{2\,f\,H^2}\left(1\pm\sqrt{1-\frac{4}{\pi^2\alpha^2}\frac{V''\,H^2\,f^2}{V'^2}}\right)\,.
+\label{nupm}
+\end{eqnarray}
+%
+The second term under the square root scales as $(f/\alpha M_p)^2$ and is much smaller than one. As consequence we have  $ \nu_+ \cong\pi\alpha V'/(fH^2) \propto\alpha M_P^2/f^2>>1$, and $\nu_-\cong V''f/(\pi\alpha V')\propto 1/\alpha<<1$.
+
+The $n$-point function of $\phi$ is given by 
+%
+\begin{eqnarray}
+\nonumber
+\left\langle \phi(\vec k_1,\tau) \phi(\vec k_2,\tau) ... \phi(\vec k_n,\tau)  \right\rangle&=&\left(-\frac{\alpha}{f}\right)^n\int\int...\int d\tau_1 d\tau_2...d\tau_n a^2(\tau_1)a^2(\tau_2)...a^2(\tau_n)G(\tau,\tau_1)\\
+\nonumber
+&&\times G(\tau,\tau_2)...G(\tau,\tau_n)\left\langle J(\vec k_1,\tau_1) J(\vec k_1,\tau_1) ... J(\vec k_n,\tau_n)  \right\rangle\,.
+\end{eqnarray}
+%
+Generalizing the results of Marco and Neil we write
+%
+\begin{eqnarray}
+\nonumber
+\left\langle J(\vec k_1,\tau_1) J(\vec k_2,\tau_2) ... J(\vec k_n,\tau_n)  \right\rangle&=& \left(\frac{1}{n} \right)\times\frac{\delta(\vec k_1+\vec k_2+...+\vec k_n)}{a(\tau_1)^4a(\tau_2)^4...a(\tau_n)^4}\int \frac{d^3 q}{\left(2\pi\right)^{3n/2}}\left[\epsilon (\vec q)\cdot  \vec \epsilon^*(\vec q-\vec k_1)\right.\\
+\nonumber
+&&\left.\times{\cal A}(\tau_1,|\vec q|, |\vec q-\vec k_1|) \right]\left[\epsilon (\vec q-\vec k_1)\cdot  \vec \epsilon^*(\vec q-\vec k_1-\vec k_2)\right.\\
+\nonumber
+&&\left.\times{\cal A}(\tau_2,|\vec q-\vec k_1|, |\vec q-\vec k_1-\vec k_2|) \right]\times...\\
+&&\times \left[\epsilon (\vec q-\vec k_n)\cdot  \vec \epsilon^*(\vec q){\cal A}(\tau_n,|\vec q-\vec k_n|, |\vec q|)  \right]\,,
+\end{eqnarray}
+%
+where 
+%
+\begin{equation}
+{\cal A}(\tau, |\vec k_1|, |\vec k_2|)=|\vec k_2|\frac{A_+(\tau, |\vec k_1|)}{d\tau}A_+(\tau,|\vec k_2|)+|\vec k_1|\frac{A_+(\tau, |\vec k_2|)}{d\tau}A_+(\tau,|\vec k_1|)\,,
+\end{equation}
+%
+and $1/n$ is a combinatorial factor ({\bf still I want to check this factor!}).  Combining everything we get
+%
+\begin{eqnarray}
+\nonumber
+\left\langle \phi(\vec k_1,\tau) \phi(\vec k_2,\tau) ... \phi(\vec k_n,\tau)  \right\rangle&=&\left(\frac{1}{n} \right)\times \left(-\frac{\alpha}{f}\right)^n \delta(\vec k_1+\vec k_2+...+\vec k_n)\\
+\nonumber
+&&\int \frac{d^3 q}{\left(2\pi\right)^{3n/2}}\left[\epsilon (\vec q)\cdot  \vec \epsilon^*(\vec q-\vec k_1)\right.\\
+\nonumber
+&&\left.\times{\cal I}(\tau,|\vec q|, |\vec q-\vec k_1|) \right]\left[\epsilon (\vec q-\vec k_1)\cdot  \vec \epsilon^*(\vec q-\vec k_1-\vec k_2)\right.\\
+\nonumber
+&&\left.\times{\cal I}(\tau,|\vec q-\vec k_1|, |\vec q-\vec k_1-\vec k_2|) \right]\times...\\
+\label{grand correlation function}
+&&\times \left[\epsilon (\vec q-\vec k_n)\cdot  \vec \epsilon^*(\vec q){\cal I}(\tau,|\vec q-\vec k_n|, |\vec q|)  \right]\,,
+\end{eqnarray}
+%
+and
+%
+\begin{eqnarray}
+{\cal I}(\tau,|\vec k_1|, |\vec k_2|)=\int_{-\infty}^\tau d \tau' \frac{G(\tau,\tau')}{a^2(\tau')}{\cal A}(\tau',|\vec k_1|, |\vec k_2|)\,.
+\end{eqnarray}
+%
+The  correlation function (\ref{grand correlation function}) can be represented graphically as in Figure \ref{correlation diagrams}.
+
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[ht]
+\centerline{
+\includegraphics[width=.5\textwidth]{simplediagram.eps}
+}
+\caption{Graphical representation of the correlation (\ref {grand correlation function}). The vertex (a) denotes the quantity $\vec\epsilon(\vec q)\cdot\vec\epsilon^*(\vec q-\vec k){\cal I}(\tau, |\vec q|, |\vec q-\vec k|)$ as a function of the momenta $\vec q$ and  $\vec q-\vec k$. Diagrams (b), and (c) are the two-point and three-point functions. Dashed lines are the scalar perturbations $\phi(\vec k)$.}
+\label{correlation diagrams}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+Next, we compute ${\cal I}(\tau,|\vec k_1|, |\vec k_2|)$. Since we are interested in the spectrum at $k<<aH$, we neglect   
+the term $(\tau/\tau')^{\nu_+}$ in the expression of the Green's function
+%
+\begin{eqnarray}
+\frac{G(\tau,\tau')}{a^2(\tau')} \cong-\frac{\tau'}{\nu_+}\left(\frac{\tau}{\tau'}\right)^{\nu_-}H^2\tau'^2\,.
+\end{eqnarray}
+%
+Using the expressions for $A_+$ and $A_+'$ we obtain
+%
+\begin{eqnarray}
+{\cal I}(\tau,|\vec k_1|,|\vec k_2| )\cong -\frac{7!H^2 e^{2\pi\xi}}{2^{12}\xi^4\nu_+}\frac{|\vec k_1 |^{1/4}|\vec k_2 |^{1/4}}{\left(|\vec k_1 |^{1/2}+|\vec k_2 |^{1/2}\right)^7}\left\{|\tau|^{\nu_-}\left(|\vec k_1 |^{1/2}+|\vec k_2 |^{1/2}\right)^{2\nu_-} \right\}\,.
+\end{eqnarray}
+%
+The quantity between curly brackets has a mild dependence on $\tau$, therefore we shall neglect its contribution to ${\cal I}$. Hence, we can set ${\cal I}(\tau,|\vec k_1|,|\vec k_2| )={\cal I}(|\vec k_1|,|\vec k_2| )$. 
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{The two-point function}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The two-point function is 
+%
+\begin{eqnarray}
+\left\langle \phi(\vec k_1) \phi(\vec k_2) \right\rangle&=&\left(\frac{1}{2} \right)\times \left(\frac{\alpha}{f}\right)^2 \delta(\vec k_1+\vec k_2)\int \frac{d^3 q}{\left(2\pi\right)^{3}}\left[\epsilon (\vec q)\cdot  \vec \epsilon^*(\vec q-\vec k_1)
+{\cal I}(|\vec q|, |\vec q-\vec k_1|) \right]\nonumber\\
+&&\times \left[\epsilon (\vec q-\vec k_1)\cdot  \vec \epsilon^*(\vec q){\cal I}(|\vec q-\vec k_1|, |\vec q|)  \right]\,.
+\end{eqnarray}
+%
+Using the expression
+%
+\begin{eqnarray}
+\left|\vec \epsilon (\vec q)\cdot \vec \epsilon^*(\vec k-\vec q)  \right|^2=\frac{1}{4}\left[1+\frac{\vec q\cdot (\vec q-\vec k)}{|\vec q||\vec q-\vec k|} \right]^2,
+\end{eqnarray}
+%
+and putting everything together we find
+%
+\begin{eqnarray}
+\nonumber
+\left\langle \phi(\vec k_1) \phi(\vec k_2) \right\rangle&=&\left(\frac{1}{2} \right)\times  \frac{(7!)^2\alpha^2H^4 e^{4\pi \xi}}{2^{26}f^2\xi^8\nu_+^2} \delta(\vec k_1+\vec k_2)\int \frac{d^3 q}{\left(2\pi\right)^{3}}\left[1+\frac{\vec q\cdot (\vec q-\vec k)}{|\vec q||\vec q-\vec k|} \right]^2\\
+&&\times \frac{|\vec q |^{1/2}|\vec q-\vec k_1 |^{1/2}}{\left(|\vec q |^{1/2}+|\vec q-\vec k_1 |^{1/2}\right)^{14}}\,.
+\end{eqnarray}
+%
+Using spherical coordinates, one can easily evaluate the integral numerically using {\em Mathematica}.
+\footnote{To express everything in {\em Mathematica} in terms of dimensionless quantities we use the trick $q\rightarrow x$, and $k\rightarrow 1 $. Then, we perform the numerical three dimensional integrals in $x$, $\theta$, and $\phi$. The true dependence on $k$ is restored by simple dimensional analysis.}
+Finally, the result reads
+%
+\begin{eqnarray}
+\left\langle \phi(\vec k_1) \phi(\vec k_2) \right\rangle=\gamma\,{\cal N}\, \frac{\alpha^2H^4 e^{4\pi \xi}}{f^2\xi^8\nu_+^2k_1^3} \delta(\vec k_1+\vec k_2)\,
+\end{eqnarray}
+%
+where $\gamma \cong5\times 10^{-6}$, and where we have introduced the parameter ${\cal N}$, corresponding to the number of gauge fields in the system. This is two times bigger than the number we obtained in our previous paper! 
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{The three-point function}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The three-point function is given by
+%
+%
+\begin{eqnarray}
+\nonumber
+\left\langle \phi(\vec k_1) \phi(\vec k_2)\phi(\vec k_3) \right\rangle&=&\left(\frac{1}{3} \right)\times \left(\frac{\alpha}{f}\right)^3 \delta(\vec k_1+\vec k_2+\vec k_3)\\
+\nonumber
+&&\times\int \frac{d^3 q}{\left(2\pi\right)^{9/2}}\left[\epsilon (\vec q)\cdot  \vec \epsilon^*(\vec q-\vec k_1)
+{\cal I}(|\vec q|, |\vec q-\vec k_1|) \right]\\
+\nonumber
+&&\quad\times \left[\epsilon (\vec q-\vec k_1)\cdot  \vec \epsilon^*(\vec q+\vec k_3){\cal I}(|\vec q-\vec k_1|, |\vec q+\vec k_3|)  \right]\\
+&&\quad\times \left[\epsilon (\vec q+\vec k_3)\cdot  \vec \epsilon^*(\vec q){\cal I}(|\vec q+\vec k_3|, |\vec q|)  \right]\,.
+\end{eqnarray}
+%
+We write the vector $\vec q$ in terms of its components as
+%
+\begin{eqnarray}
+\vec q=q\left(\sin\theta_q\cos\phi_q,\sin\theta_q\sin\phi_q,\cos\theta_q\right)\,.
+\end{eqnarray}
+%
+Then, the polarization vectors $\vec\epsilon(\vec q)$ read
+%
+\begin{eqnarray}
+\vec\epsilon(\vec q)=\frac{1}{\sqrt{2}}\left(\cos\theta_q\cos\phi_q-i\sin\phi_q,\cos\theta_q\sin\phi_q+i\cos\phi_q,-\sin\theta_q\right)\,.
+\end{eqnarray}
+%
+Thus, the polarization vector $\vec \epsilon(\vec q\pm\vec k)$ are given by
+%
+\begin{eqnarray}
+\vec\epsilon(\vec q\pm\vec k)=\frac{1}{\sqrt{2}}\left(\cos\theta_{q\pm k}\cos\phi_{q \pm k}-i\sin\phi_{q \pm k},\cos\theta_{q \pm k}\sin\phi_{q \pm k}+i\cos\phi_{q \pm k},-\sin\theta_{q \pm k}\right)\,.
+\end{eqnarray}
+%
+The angles $\theta_{q \pm k}$, and $\phi_{q \pm k}$ can be evaluated as follows. Given the Cartesian components of the vector $\vec k$, we have
+%
+\begin{eqnarray}\label{first definition}
+\vec q \pm \vec k=\left(q\sin\theta_q\cos\phi_q \pm k_x,q\sin\theta_q\sin\phi_q
+ \pm k_y,q\cos\theta_q \pm k_z\right)\,.
+\end{eqnarray}
+%
+However, we can write 
+%
+\begin{eqnarray}\label{second definition}
+\vec q\pm\vec k=|\vec q \pm\vec k|\left(\sin\theta_{q\pm k}\cos\phi_{q\pm k},\sin\theta_{q \pm k}\sin\phi_{q \pm k},\cos\theta_{q \pm k}\right)\,.
+\end{eqnarray}
+%
+Comparing (\ref{first definition}), and (\ref{second definition}) we find
+%
+\begin{eqnarray}
+\nonumber
+\cos\theta_{q\pm k}&=&\frac{q\cos\theta_q \pm k_z}{|\vec q\pm \vec k|}\\
+\nonumber
+\sin\theta_{q\pm k}&=&\frac{\sqrt{\left(q\sin\theta_q\cos\phi_q\pm k_x\right)^2+\left(q\sin\theta_q\sin\phi_q \pm k_y\right)^2}}{|\vec q\pm \vec k|}\\
+\nonumber
+\cos\phi_{q\pm k}&=&\frac{q\sin\theta_q\cos\phi_q\pm k_x}{\sqrt{\left(q\sin\theta_q\cos\phi_q\pm k_x\right)^2+\left(q\sin\theta_q\sin\phi_q\pm k_y\right)^2}}\\
+\sin\phi_{q\pm k}&=&\frac{q\sin\theta_q\sin\phi_q\pm k_y}{\sqrt{\left(q\sin\theta_q\cos\phi_qv k_x\right)^2+\left(q\sin\theta_q\sin\phi_q \pm k_y\right)^2}}\,,
+\end{eqnarray}
+%
+and 
+\begin{eqnarray}
+|\vec q\pm\vec k|=\sqrt{\left(q\sin\theta_q\cos\phi_q\pm k_x\right)^2+\left(q\sin\theta_q\sin\phi_q\pm k_y\right)^2+\left(q\cos\theta_q\pm k_z\right)^2}\,.
+\end{eqnarray}
+%
+
+The correlator depends on the size and shape of the triangle formed by the vectors $k_1$, $k_2$, and $k_3$. We denote
+%
+\begin{eqnarray}
+|\vec k_1|=k\,, \quad |\vec k_2|=x_2k\,,\quad |\vec k_3|=x_3k\,.
+\end{eqnarray}
+%
+Further, we can set
+%
+\begin{eqnarray}
+\nonumber
+k_1&=&k(0,0,1)\\
+\nonumber
+k_3&=&-\frac{k}{2x_3}(1-x_2^2+x_3^2,\sqrt{-(1-x_2+x_3)(1+x_3-x_2)(1-x_2-x_3)(1+x_2+x_3)},0)\,.\\
+\end{eqnarray}
+%
+Using the equilateral configuration $x_2=x_3=1$, and plugging the above expressions in {\em Mathematica} we easily find 
+%
+\begin{eqnarray}
+\left\langle \phi(\vec k_1) \phi(\vec k_2)\phi(\vec k_3) \right\rangle=\eta\,{\cal {N}}\,\frac{\alpha^3H^6e^{6\pi\xi}}{f^3\xi^{12}\nu_+^{3}k^6}\delta(\vec k_1+\vec k_2+\vec k_3)\,,
+\end{eqnarray}
+%
+where $\eta \cong 4\times 10^{-10}$.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Computation of $f_{NL}$}%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Given the equations above it is straightfoward to derive the expression for the power spectrum and the value of $f_{NL}$ for equilateral configurations in our system. The metric perturbation $\zeta(\vec k)$ given by $\zeta(\vec k)=H\,\phi(\vec k)/\dot\Phi_0$. The scalar power spectrum can be read off from 
+%
+\begin{equation}
+\langle \zeta(\vec k_1)\,\zeta(\vec k_1)\rangle={\cal P}_\zeta\,\frac{(2\,\pi)^2\,\delta(\vec k_1+\vec k_2)}{k_1^3},
+\end{equation}
+%
+yielding
+%
+\begin{equation}
+{\cal P}_\zeta=\frac{\gamma}{2^4\,\pi^2}\,\frac{{\cal N}}{\xi^2}\,\left(\frac{\alpha^2\,H^2}{f^2}\,\frac{e^{2\,\pi\,\xi}}{\nu_+\,\xi^4}\right)^2
+\end{equation}
+%
+Also, we can use the background dynamical equation to determine $\nu_+$:
+%
+\begin{equation}
+\nu_+=\frac{\pi\,\alpha}{f\,H^2}\,V'={\cal N}\,\pi\,{\cal I}\,\frac{\alpha^2\,H^2}{f^2}\,\frac{e^{2\,\pi\,\xi}}{\xi^4}\,\,,
+\end{equation}
+%
+where ${\cal I}\simeq 2.4\times 10^{-4}$. We thus obtain the amplitude of the power spectrum
+%
+\begin{equation}
+{\cal P}_\zeta=\frac{\gamma}{(2\,\pi)^4\,{\cal{I}}^2}\,\frac{1}{\xi^2\,{\cal N}}\simeq \frac{0.06}{\xi^2\,{\cal N}}\,,
+\end{equation}
+%
+that must equal $\sim 2.5\times 10^{-9}$ to match observations.
+
+Next, we can calculate $f_{NL}^{\mathrm {equil}}$. To do so with start from the formula (3.36) of Marco and Neil's paper:
+%
+\begin{equation}
+\langle \zeta(\vec k_1)\,\zeta(\vec k_2)\,\zeta(\vec k_3)\rangle=\frac{3}{10}\,\left(2\pi\right)^{5/2}\,f_{NL}\,{\cal {P}}^2_\zeta\delta(\vec k_1+\vec k_2+\vec k_3)\,\frac{\sum_i\,k_i^3}{\Pi_i\,k_i^3}\,\,,
+\end{equation}
+%
+that, using the formulae above, in the equilateral limit $k_1=k_2=k_3=k$, yields 
+%
+\begin{equation}
+\langle \zeta(\vec k_1)\,\zeta(\vec k_2)\,\zeta(\vec k_3)\rangle=\frac{\eta}{2^3}\,\frac{\cal N}{\xi^3}\,\left(\frac{\alpha^2\,H^2}{f^2}\,\frac{e^{2\,\pi\,\xi}}{\nu_+\,\xi^4}\right)^3\,\frac{\delta(\vec k_1+\vec k_2+\vec k_3)}{k^6}=\frac{\eta}{(2\pi)^3\,{\cal I}^3}\,\frac{1}{{\cal N}^2\,{\xi^3}}\,\frac{\delta(\vec k_1+\vec k_2+\vec k_3)}{k^6}\,,
+\end{equation}
+%
+and finally
+%
+\begin{equation}
+f_{NL}^{\mathrm {equil}}=\frac{10}{9}\,(2\pi)^{5/2}\,\frac{{\cal I}\,\eta}{\gamma^2}\,\xi\simeq 0.4\,\xi
+\end{equation}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Gravitational waves}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The generation of gravitational radiation was considered before in the paper by Lorenzo. The correlation functions of the left and right-handed tensors are
+%
+\begin{eqnarray}
+\nonumber
+\left\langle h_L(\vec k)h_L(\vec k') \right\rangle &\cong& 8.6\times 10^{-7}{\cal N}\frac{H^4}{M_p^4}\frac{e^{4\pi\xi}}{\xi^6}\frac{\delta(\vec k+\vec k')}{k^3}\,,\\
+\left\langle h_R(\vec k)h_R(\vec k') \right\rangle &\cong& 1.8\times 10^{-9}{\cal N}\frac{H^4}{M_p^4}\frac{e^{4\pi\xi}}{\xi^6}\frac{\delta(\vec k+\vec k')}{k^3}\,.
+\end{eqnarray}
+%
+Taking into account the parity-symmetric component of gravitons we obtain the power spectra
+%
+\begin{eqnarray}
+\nonumber
+{\cal P}^{t,L}=\frac{H^2}{\pi^2 M_p^2}\left(1+8.6\times 10^{-7}{\cal N}\frac{H^2}{M_P^2}\frac{e^{4\pi\xi}}{\xi^6}\right)\,,\\
+{\cal P}^{t,R}=\frac{H^2}{\pi^2 M_p^2}\left(1+1.8\times 10^{-9}{\cal N}\frac{H^2}{M_P^2}\frac{e^{4\pi\xi}}{\xi^6}\right)\,,
+\end{eqnarray}
+%
+from which we obtain the chairality parameter $\Delta\chi=\left({\cal P}^{t,L}-{\cal P}^{t,R}\right)/\left({\cal P}^{t,L}+{\cal P}^{t,R}\right)$
+%
+\begin{eqnarray}
+\Delta\chi=\frac{4.3\times 10^{-7}{\cal N}\frac{e^{4\pi\xi}}{\xi^6}\frac{H^2}{M_P^2}}{1+4.3\times 10^{-7}{\cal N}\frac{e^{4\pi\xi}}{\xi^6}\frac{H^2}{M_P^2}}\,.
+\end{eqnarray}
+%
+
+The tensor to scalar ratio $r=\left({\cal P}^{t,L}+{\cal P}^{t,R}\right)/{\cal P}^{\zeta}$ reads
+%
+\begin{eqnarray}
+r=\frac{H^2}{\pi^2M_P^2}\frac{2+8.6\times 10^{-7}{\cal N}\frac{H^2}{M_P^2}\frac{e^{4\pi\xi}}{\xi^6}}{{\cal P}^{\zeta}}\,.
+\end{eqnarray}
+%
+Remembering that ${\cal P}^{\zeta}\cong 0.06/({\cal N}\xi^2)\cong 2.5\times 10^{-9}$, we can trade ${\cal N}$ for $\xi$ in $\Delta\chi$ and $r$. Observations restrict $r\leq 0.23$, and future experiments can detect $\Delta\chi$ as low as $0.3$. The range of parameter space that respects current observations of $r$, and yet can generate a detectable parity violation is shown in figure (\ref{space parameter}). 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[ht]
+\centerline{
+\includegraphics[width=.5\textwidth]{parameterspace2.eps}
+}
+\caption{The allowed parameter space (red region) that respects the current observations on $r<0.24$ (yellow region) , and in the same time can lead to detectable parity violation effects in future experiments, $\Delta \chi>0.3$ (green region). The horizontal axis is $\xi$, while the vertical axis is $H/M_P$. }
+\label{space parameter}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Gravitational waves II}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In this section we work out a more accurate description of the gravitational waves. The energy momentum tensor is given by
+%
+\begin{eqnarray}
+T_{ij}(x)=a^2(\tau)\left[-\left(E_iE_j+B_iB_j\right)(x)+b\left(\delta_{ij}+h_{ij}\right)\left(E_kE_k+B_kB_k\right)(x) \right]\,,
+\end{eqnarray}
+%
+where $b$ is some numerical factor. The electric and magnetic fields are
+%
+\begin{eqnarray}
+\nonumber
+E_i(x)=-\frac{1}{a^2}\frac{\partial}{\partial\tau}A_i(x)\,,\\
+B_i(x)=(\nabla\times A)_i\,,
+\end{eqnarray}
+%
+and 
+%
+\begin{eqnarray}
+A_i(x)=\int \frac{d^3k}{\left(2\pi\right)^{3/2}}e^{i\vec k\cdot \vec x}A_i(\tau,\vec k)\,.
+\end{eqnarray}
+%
+
+The equation of motion of the transverse-traceless gravitational perturbations $h_{ij}$ reads
+%
+\begin{eqnarray}
+\label{GW EOM}
+h_{ij}''(x)+2\frac{a'}{a}h_{ij}'(x)-\nabla h_{ij}(x)=\frac{2}{M_P^2}\Pi_{ij}^{lm}T_{lm}(x)\,,
+\end{eqnarray}
+%
+where $\Pi_{ij}^{lm}$ is the transverse-traceless projection operator. Now, it is natural to break the energy-momentum tensor into two parts: 
+%
+\begin{eqnarray}
+\nonumber
+T_{ij}&=&T_{ij}^{(1)}+T_{ij}^{(2)}\,,\\
+\nonumber
+T_{ij}^{(1)}&=&-a^2(\tau)\left[\left(E_iE_j+B_iB_j\right)\right]\\
+T_{ij}^{(2)}&=&ba^2(\tau)\left[\left(\delta_{ij}+h_{ij}\right)\left(E_kE_k+B_kB_k\right)\right]=ba^2(\tau)\left(\delta_{ij}+h_{ij}\right)T^t\,.
+\end{eqnarray}
+%
+The first part was worked out in \cite{Sorbo:2011rz}. Now, we turn into the second part $T_{ij}^{(2)}$. The Kronecker delta does not contribute since we have $\delta_{ij}\Pi_{ij}^{lm}=0$. Taking the Fourier transform of Eq. \ref{GW EOM} we obtain for $\Pi_{ij}^{lm} h_{lm}(x)T^t(x)$
+%
+\begin{eqnarray}
+\nonumber
+\Pi_{ij}^{lm} h_{lm}(x)T^t(x)&=&\Pi_{ij}^{lm}\int \frac{d^3qd^3k}{\left(2\pi\right)^3}e^{i\vec k\cdot \vec x}h_{lm}(\tau,\vec q)T^t(\tau,\vec k-\vec q)\\
+&=&\int \frac{d^3qd^3k}{\left(2\pi\right)^3}e^{i\vec k\cdot \vec x} \Pi_{ij}^{lm}(k)h_{lm}(\tau,\vec q)T^t(\tau,\vec k-\vec q)\,.
+\end{eqnarray}
+%
+On the other hand we can use the expressions of the electric and magnetic fields in terms of the vector potential to obtain
+%
+\begin{eqnarray}
+\nonumber
+T^t(\tau,\vec k-\vec q)&=&\frac{1}{a^4(\tau)}\int \frac{d3q'}{\left(2\pi\right)^{3/2}}\left[\hat A'_l(\tau,\vec q')\hat A'_l(\tau,\vec k-\vec q-\vec q')\right.\\
+&&\left.-\epsilon_{lab}q'_a\hat A_b(\vec q')\epsilon_{lcd}\left(k_c-q_c-q_c'\right)\hat A_d(\tau, \vec k-\vec q-\vec q') \right]\,,
+\end{eqnarray}
+%
+where the hat denotes quantum operators:
+%
+\begin{eqnarray}
+\hat A_l(\tau,\vec q)=\sum_\lambda \epsilon_\lambda^l A_\lambda(\tau,\vec q)a_\lambda(\vec q)+\epsilon_\lambda^{*l}A_\lambda^*(\tau,-\vec q)a_\lambda^\dagger (-\vec q)\,,
+\end{eqnarray}
+%
+and the creation and annihilation operators satisfy $[a_\lambda(\vec k),a^\dagger_{\lambda'}(\vec k')]=c\delta(\vec k-\vec k')\delta_{\lambda\lambda'}$, and $c$ is some constant (may be 1, I have to check).
+Then, one can easily calculate the expectation value of $T^t$ 
+%
+\begin{eqnarray}
+\nonumber
+\langle T^t(\tau,\vec k-\vec q)\rangle&=&\frac{c\delta(\vec k-\vec q)}{a^4(\tau)}\langle \vec E^2+\vec B^2\rangle\\
+\nonumber
+&=&\frac{c\delta(\vec k-\vec q)}{a^4(\tau)}\int \frac{d^3 q'}{\left(2\pi\right)^{3/2}}\left[\epsilon_+^l(\vec q')\epsilon_+^{*l}(\vec q')\left(\frac{\partial A_+(\tau,\vec q')}{\partial\tau}\right)^2\right.\\
+\nonumber
+&&\left.\quad\quad\quad\quad\quad\quad +\left(\vec q'\times \epsilon_+(\vec q')\right)_l\left(\vec q'\times \epsilon_+^*(\vec q')\right)_lA_+^2(\tau,\vec q')\right]\\
+\nonumber
+&=&\frac{c\delta(\vec k-\vec q)}{a^4(\tau)}\int \frac{d^3 q'}{\left(2\pi\right)^{3/2}}\left(\frac{\partial A_+(\tau,\vec q')}{\partial\tau}\right)^2 +|\vec q'|^2A_+^2(\tau,\vec q')\\
+&\approx&c\delta(\vec k-\vec q)\frac{6!e^{2\pi\xi}}{2^{19}\pi^2}\frac{H^4}{\xi^3}\,. 
+\end{eqnarray}
+%
+
+Then, the equation of motion of $h_{ij}$ reads
+%
+\begin{eqnarray}
+\nonumber
+\left(\frac{\partial^2}{\partial \tau^2}+2\frac{a'}{a}\frac{\partial}{\partial \tau}+k^2  \right)h_{ij}(\tau, \vec k)&=&\frac{2}{M_P^2}\Pi_{ij}^{lm}(\vec k)T_{lm}^{(1)}(\tau,\vec k)\\
+&+&\frac{2ba^2(\tau)}{M_P^2}\int \frac{d^3 q}{\left(2\pi\right)^{3/2}}\Pi^{lm}_{ij}\left(\vec k \right)h_{lm}\left(\tau, \vec q\right)T^t\left(\tau,\vec k-\vec q\right)\,.
+\end{eqnarray}
+%
+Taking the expectation value of the above equation we find
+%
+\begin{eqnarray}
+\nonumber
+\left(\frac{\partial^2}{\partial \tau^2}+2\frac{a'}{a}\frac{\partial}{\partial \tau}+k^2  \right)\langle h_{ij}(\tau, \vec k)\rangle&=&\frac{2}{M_P^2}\Pi_{ij}^{lm}(\vec k)\langle T_{lm}^{(1)}(\tau,\vec k)\rangle\\
+\nonumber
+&+&\frac{2ba^2(\tau)}{M_P^2}\int \frac{d^3 q}{\left(2\pi\right)^{3/2}}\Pi^{lm}_{ij}\left(\vec k \right)\langle h_{lm} \left(\tau, \vec q\right)\rangle\langle T^t\left(\tau,\vec k-\vec q\right)\rangle\,\\
+\nonumber
+&=&\frac{2}{M_P^2}\Pi_{ij}^{lm}(\vec k)\langle T_{lm}^{(1)}(\tau,\vec k)\rangle\\
+\nonumber
+&+&a^2(\tau)\frac{2b}{M_P^2}\frac{6!e^{2\pi\xi}}{2^{19}\pi^2}\frac{H^4}{\xi^3}\Pi^{lm}_{ij}\left(\vec k \right)c{\left(2\pi\right)^{-3/2}}\langle h_{lm} \left(\tau, \vec k\right)\rangle\,\\\label{MAIN EQ for hij}
+\end{eqnarray}
+%
+The expression for $\langle T_{lm}^{(1)}(\tau,\vec k)\rangle$ is given by
+%
+\begin{eqnarray}
+\nonumber
+\langle T_{lm}^{(1)}(\tau,\vec k)\rangle&=&-\frac{1}{a^2(\tau)}\int \frac{d^3 q}{\left(2\pi\right)^{3/2}}\langle  \hat A'_l(\tau,\vec q)\hat A'_m(\tau,\vec k-\vec q)\rangle-\epsilon_{lab} q_a\epsilon_{mcd}(k_c-q_c)\langle\hat A_b(\tau,\vec q)\hat A_d(\tau,\vec k-\vec q) \rangle \\
+\nonumber
+&=&-\frac{c\delta(\vec k)}{a^2(\tau)}\int \frac{d^3 q}{\left(2\pi\right)^{3/2}}\epsilon_+^l(\vec q)\epsilon_+^{*m}(\vec q)\left(\frac{\partial A_+(\tau,\vec q)}{\partial\tau}\right)^2 +\left(\vec q\times \epsilon_+(\vec q)\right)_l\left(\vec q\times \epsilon_+^*(\vec q)\right)_mA_+^2(\tau,\vec q)\\
+\nonumber
+&=&-\frac{c\delta(\vec k)}{a^2(\tau)}\int \frac{d^3 q}{\left(2\pi\right)^{3/2}}\epsilon_+^l(\vec q)\epsilon_+^{*m}(\vec q)\left[\left(\frac{\partial A_+(\tau,\vec q)}{\partial\tau}\right)^2 +|\vec q|^2A_+^2(\tau,\vec q)\right]\,.\\
+\end{eqnarray}
+%
+Using the expression for $\epsilon_{\pm}(\vec q)$
+%
+\begin{eqnarray}
+\vec\epsilon_\pm(\vec q)=\frac{1}{\sqrt{2}}\left(\cos\theta_q\cos\phi_q\mp i\sin\phi_q,\cos\theta_q\sin\phi_q\pm i\cos\phi_q,-\sin\theta_q\right)\,,
+\end{eqnarray}
+%
+we find
+%
+\begin{eqnarray}
+\nonumber
+\langle T_{lm}^{(1)}(\tau,\vec k)\rangle&=&-\frac{c\delta(\vec k)}{a^2(\tau)}\int \frac{d^3 q}{\left(2\pi\right)^{3/2}}\epsilon_+^l(\vec q)\epsilon_+^{*m}(\vec q)\left[\left(\frac{\partial A_+(\tau,\vec q)}{\partial\tau}\right)^2 +|\vec q|^2A_+^2(\tau,\vec q)\right]\\
+\nonumber
+&=&-\frac{c\delta(\vec k)\delta_{lm}}{3a^2(\tau)}\int \frac{d^3 q}{\left(2\pi\right)^{3/2}}\left[\left(\frac{\partial A_+(\tau,\vec q)}{\partial\tau}\right)^2 +|\vec q|^2A_+^2(\tau,\vec q)\right]\\
+&=&-\frac{c\delta(\vec k)\delta_{lm}}{3}\frac{6!e^{2\pi\xi}}{2^{19}\pi^2}\frac{H^4}{\xi^3}a^2(\tau)\,.
+\end{eqnarray}
+%
+
+Applying the projection operator $\Pi_{\pm}^{ij}(\vec k)$ to Eq. \ref{MAIN EQ for hij} we obtain
+%
+\begin{eqnarray}
+\left(\frac{\partial^2}{\partial \tau^2}+2\frac{a'}{a}\frac{\partial}{\partial \tau}+k^2-\frac{1}{\tau^2}\frac{2b}{M_P^2}\frac{6!e^{2\pi\xi}}{2^{19}\pi^2}\frac{H^2}{\xi^3}c{\left(2\pi\right)^{-3/2}} \right)\langle h_{\pm}(\tau, \vec k)\rangle=0 \,.
+\end{eqnarray}
+
+
+
+
+
+\begin{thebibliography}{100}
+
+
+\bibitem{Anber:2009ua}
+  M.~M.~Anber, L.~Sorbo,
+  %``Naturally inflating on steep potentials through electromagnetic dissipation,''
+  Phys.\ Rev.\  {\bf D81}, 043534 (2010).
+  [arXiv:0908.4089 [hep-th]].
+
+
+\bibitem{Freese:1990rb}
+  K.~Freese, J.~A.~Frieman and A.~V.~Olinto,
+  %``Natural inflation with pseudo - Nambu-Goldstone bosons,''
+  Phys.\ Rev.\ Lett.\  {\bf 65}, 3233 (1990).
+  %%CITATION = PRLTA,65,3233;%%
+
+\bibitem{Banks:2003sx}
+  T.~Banks, M.~Dine, P.~J.~Fox and E.~Gorbatov,
+  %``On the possibility of large axion decay constants,''
+  JCAP {\bf 0306}, 001 (2003)
+  [arXiv:hep-th/0303252].
+  %%CITATION = JCAPA,0306,001;%%
+  
+\bibitem{ArkaniHamed:2006dz}
+  N.~Arkani-Hamed, L.~Motl, A.~Nicolis and C.~Vafa,
+  %``The string landscape, black holes and gravity as the weakest force,''
+  JHEP {\bf 0706}, 060 (2007)
+  [arXiv:hep-th/0601001].
+  %%CITATION = JHEPA,0706,060;%%
+
+
+\bibitem{Arvanitaki:2009fg}
+  A.~Arvanitaki, S.~Dimopoulos, S.~Dubovsky, N.~Kaloper and J.~March-Russell,
+  %``String Axiverse,''
+  arXiv:0905.4720 [hep-th].
+  %%CITATION = ARXIV:0905.4720;%%
+
+%\bibitem{Kim:2004rp}
+ %J.~E.~Kim, H.~P.~Nilles and M.~Peloso,
+  %``Completing natural inflation,''
+  %JCAP {\bf 0501}, 005 (2005)
+  %[arXiv:hep-ph/0409138].
+  %%CITATION = JCAPA,0501,005;%%
+
+%\bibitem{Dimopoulos:2005ac}
+  %S.~Dimopoulos, S.~Kachru, J.~McGreevy and J.~G.~Wacker,
+  %``N-flation,''
+  %JCAP {\bf 0808}, 003 (2008)
+  %[arXiv:hep-th/0507205].
+  %%CITATION = JCAPA,0808,003;%%
+
+
+
+\bibitem{McAllister:2008hb}
+  L.~McAllister, E.~Silverstein and A.~Westphal,
+  %``Gravity Waves and Linear Inflation from Axion Monodromy,''
+  arXiv:0808.0706 [hep-th].
+  %%CITATION = ARXIV:0808.0706;%%
+
+\bibitem{Kaloper:2008fb}
+  N.~Kaloper and L.~Sorbo,
+  %``A Natural Framework for Chaotic Inflation,''
+  Phys.\ Rev.\ Lett.\  {\bf 102}, 121301 (2009)
+  [arXiv:0811.1989 [hep-th]].
+  %%CITATION = PRLTA,102,121301;%%
+
+\bibitem{Watanabe:2009ct}
+  M.~a.~Watanabe, S.~Kanno and J.~Soda,
+  %``Inflationary Universe with Anisotropic Hair,''
+  Phys.\ Rev.\ Lett.\  {\bf 102}, 191302 (2009)
+  [arXiv:0902.2833 [hep-th]].
+  %%CITATION = PRLTA,102,191302;%%
+
+
+\bibitem{Green:2009ds}
+  D.~Green, B.~Horn, L.~Senatore and E.~Silverstein,
+  %``Trapped Inflation,''
+  arXiv:0902.1006 [hep-th].
+  %%CITATION = ARXIV:0902.1006;%%
+
+\bibitem{Barnaby:2009mc}
+  N.~Barnaby, Z.~Huang, L.~Kofman and D.~Pogosyan,
+  %``Cosmological Fluctuations from Infra-Red Cascading During Inflation,''
+  arXiv:0902.0615 [hep-th].
+  %%CITATION = ARXIV:0902.0615;%%
+
+\bibitem{Rosenhaus:2009cs}
+  V.~Rosenhaus and W.~Taylor,
+  %``Diversity in the Tail of the Intersecting Brane Landscape,''
+  arXiv:0905.1951 [hep-th].
+  %%CITATION = ARXIV:0905.1951;%%
+
+\bibitem{Choi:1985bz}
+ K.~Choi and J.~E.~Kim,
+  %``Compactification And Axions In E(8) X E(8)-Prime Superstring Models,''
+ Phys.\ Lett.\  B {\bf 165}, 71 (1985).
+  %%CITATION = PHLTA,B165,71;%%
+ 
+\bibitem{Berera:1995ie}
+  A.~Berera,
+  %``Warm Inflation,''
+  Phys.\ Rev.\ Lett.\  {\bf 75}, 3218 (1995)
+  [arXiv:astro-ph/9509049].
+  %%CITATION = PRLTA,75,3218;%%
+
+\bibitem{Kofman:2004yc}
+  L.~Kofman, A.~D.~Linde, X.~Liu, A.~Maloney, L.~McAllister and E.~Silverstein,
+  %``Beauty is attractive: Moduli trapping at enhanced symmetry points,''
+  JHEP {\bf 0405}, 030 (2004)
+  [arXiv:hep-th/0403001].
+  %%CITATION = JHEPA,0405,030;%%
+  
+\bibitem{Anber:2006xt}
+  M.~M.~Anber and L.~Sorbo,
+  %``N-flationary magnetic fields,''
+  JCAP {\bf 0610}, 018 (2006)
+  [arXiv:astro-ph/0606534].
+  %%CITATION = JCAPA,0610,018;%%
+
+%\cite{Lue:1998mq}
+\bibitem{Lue:1998mq}
+  A.~Lue, L.~M.~Wang and M.~Kamionkowski,
+  %``Cosmological signature of new parity-violating interactions,''
+  Phys.\ Rev.\ Lett.\  {\bf 83}, 1506 (1999)
+  [arXiv:astro-ph/9812088].
+  %%CITATION = PRLTA,83,1506;%%
+
+
+%\cite{Sorbo:2011rz}
+\bibitem{Sorbo:2011rz}
+  L.~Sorbo,
+  %``Parity violation in the Cosmic Microwave Background from a pseudoscalar
+  %inflaton,''
+  arXiv:1101.1525 [astro-ph.CO].
+  %%CITATION = ARXIV:1101.1525;%%
+
+
+%\cite{Barnaby:2011vw}
+\bibitem{Barnaby:2011vw}
+  N.~Barnaby, R.~Namba and M.~Peloso,
+  %``Phenomenology of a Pseudo-Scalar Inflaton: Naturally Large
+  %Nongaussianity,''
+  arXiv:1102.4333 [astro-ph.CO].
+  %%CITATION = ARXIV:1102.4333;%%
+
+%\cite{Barnaby:2010vf}
+\bibitem{Barnaby:2010vf}
+  N.~Barnaby and M.~Peloso,
+  %``Large Nongaussianity in Axion Inflation,''
+  arXiv:1011.1500 [hep-ph].
+  %%CITATION = ARXIV:1011.1500;%%
+
+
+
+\end{thebibliography}
+
+
+
+\end{document}
+

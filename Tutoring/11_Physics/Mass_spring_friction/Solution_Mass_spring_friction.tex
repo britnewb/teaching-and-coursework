@@ -1,0 +1,58 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+
+\title{Solutions: Work--Energy Principle: Horizontal Spring with Kinetic Friction}
+\maketitle
+
+\begin{enumerate}
+	\item{Initial elastic potential energy:
+	\[
+	U_{s,i} = \frac{1}{2} k x_i^2 = \frac{1}{2}(180\text{ N/m})(0.15\text{ m})^2 = 2.025\text{ J}
+	\]}
+	\item{Kinetic friction force and work done by friction:
+	\[
+	f_k = \mu_k m g = (0.20)(2.50\text{ kg})(9.8\text{ m/s}^2) = 4.900\text{ N}
+	\]
+	\[
+	W_f = -f_k d = -(4.900\text{ N})(0.15\text{ m}) = -0.735\text{ J}
+	\]}
+	\item{Speed at equilibrium ($K_i = 0\text{ J}$, $U_{s,f} = 0\text{ J}$):
+	\[
+	W_{\text{nc}} = \Delta K + \Delta U_s = \frac{1}{2}m v^2 - U_{s,i}
+	\]
+	\[
+	-0.735\text{ J} = \frac{1}{2}(2.50\text{ kg})v^2 - 2.025\text{ J}
+	\]
+	\[
+	v = \sqrt{\frac{1.290\text{ J}}{1.250\text{ kg}}} = 1.016\text{ m/s}
+	\]}
+\end{enumerate}
+
+\section{Extension: Beyond Equilibrium}
+
+\begin{enumerate}
+	\item{Total work done by kinetic friction ($x_f < 0$, so $|x_f| = -x_f$):
+	\[
+	W_{f,\text{total}} = -f_k(x_i + |x_f|) = -(4.900\text{ N})(0.15\text{ m} - x_f) = -0.735\text{ J} + (4.900\text{ N})x_f
+	\]}
+	\item{Turning point coordinate ($K_i = 0\text{ J}$, $K_f = 0\text{ J}$):
+	\[
+	W_{\text{nc}} = \Delta K + \Delta U_s = \frac{1}{2}k x_f^2 - U_{s,i}
+	\]
+	\[
+	-0.735\text{ J} + (4.900\text{ N})x_f = \frac{1}{2}(180\text{ N/m})x_f^2 - 2.025\text{ J}
+	\]
+	\[
+	(90.000\text{ N/m})x_f^2 - (4.900\text{ N})x_f - 1.290\text{ J} = 0 \implies x_f = -0.096\text{ m}
+	\]}
+	\item{Comparison:
+	\[
+	|x_f| < x_i \quad (0.096\text{ m} < 0.150\text{ m})
+	\]
+	Kinetic friction dissipates mechanical energy into heat (and sound). Without friction, mechanical energy is conserved and $|x_f| = x_i = 0.150\text{ m}$.}
+\end{enumerate}
+
+\end{document}

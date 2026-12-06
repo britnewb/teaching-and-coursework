@@ -1,0 +1,109 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Byrde and Sawley(1999)]{bs99}
+O.~Byrde and M.~Sawley.
+\newblock Parallel computation and analysis of the flow in a static mixer.
+\newblock \emph{Computers and Fluids}, 28:1:\penalty0 1--18, 1999.
+
+\bibitem[Carati et~al.(1995)Carati, Ghosal, and Moin]{cgm95}
+Daniele Carati, Sandip Ghosal, and Parviz Moin.
+\newblock On the representation of backscatter in dynamic localization models.
+\newblock \emph{Physics of Fluids}, 7:\penalty0 606--618, 1995.
+
+\bibitem[Chapallaz et~al.(1992)Chapallaz, Eichenberger, and Fischer]{cef92}
+Jean Chapallaz, Peter Eichenberger, and Gerhard Fischer.
+\newblock \emph{Manual on pumps used as turbines}.
+\newblock Deutsches Zentrum fur Entwicklungstechnologien GATE, 1992.
+
+\bibitem[Chaté et~al.(1999)Chaté, Villermaux, and Chomaz]{vcc99}
+H.~Chaté, E.~Villermaux, and J.M. Chomaz.
+\newblock Why mixing?
+\newblock In H.~Chaté, E.~Villermaux, and J.M. Chomaz, editors, \emph{Mixing:
+  Chaos and Turbulence}, pages 1--8. Kluwer Academic Press, New York, 1999.
+
+\bibitem[{de Vries}(1993)]{v93}
+Jan {de Vries}.
+\newblock \emph{Elements of topological dynamics}.
+\newblock Kluwer Academic Publishers, 1993.
+
+\bibitem[Dimotakis and Catrakis(1999)]{dc99}
+Paul Dimotakis and Haris Catrakis.
+\newblock Turbulence, fractals, and mixing.
+\newblock In H.~Chaté, E.~Villermaux, and J.M. Chomaz, editors, \emph{Mixing:
+  Chaos and Turbulence}, pages 59--143. Kluwer Academic Press, New York, 1999.
+
+\bibitem[Galaktionov et~al.(2003)Galaktionov, Anderson, Peters, and
+  Meijer]{getal03}
+O.S. Galaktionov, P.D. Anderson, G.W.M. Peters, and H.E.H Meijer.
+\newblock Analysis and optimization of {Kenics} static mixers.
+\newblock \emph{International Polymer Processing}, 18, 2003.
+
+\bibitem[Heavers and Colucci(2009)]{hc09}
+Richard Heavers and Liza Colucci.
+\newblock Sugar fingers and double-diffusive convection.
+\newblock \emph{Journal of Chemical Education}, 86:11:\penalty0 1326--1330,
+  2009.
+
+\bibitem[Hinch(1999)]{h99}
+E.J. Hinch.
+\newblock Mixing: Turbulence and chaos - an introduction.
+\newblock In H.~Chaté, E.~Villermaux, and J.M. Chomaz, editors, \emph{Mixing:
+  Chaos and Turbulence}, pages 37--56. Kluwer Academic Press, New York, 1999.
+
+\bibitem[Khakhar et~al.(1987)Khakhar, Franjione, and Ottino]{kfo87}
+D.~Khakhar, J.~Franjione, and J.~Ottino.
+\newblock A case study of chaotic mixing in deterministic flows: the
+  partitioned-pipe mixer.
+\newblock \emph{Chemical {E}ngineering {S}cience}, 42:12:\penalty0 2909--2926,
+  1987.
+
+\bibitem[Kirby(2010)]{k010}
+Brian Kirby.
+\newblock \emph{Micro- and Nanoscale Fluid Mechanics}.
+\newblock Cambridge University Press, 2010.
+
+\bibitem[Liu and Guo(2013)]{lg013}
+Gaojie Liu and Zhaoli Guo.
+\newblock Effects of {Prandtl} number on mixing process in miscible
+  {Rayleigh-Taylor} instability: A lattice {B}oltzmann study.
+\newblock \emph{International Journal of Numerical Methods for Heat \& Fluid
+  Flow}, 23:1, 2013.
+
+\bibitem[Miller(1991)]{m91}
+Paul~Lewis Miller.
+\newblock \emph{Mixing in high Schmidt number turbulent jets}.
+\newblock PhD thesis, California Institute of Technology, 1991.
+
+\bibitem[Munkres(2000)]{m00}
+James Munkres.
+\newblock \emph{Topology}.
+\newblock Prentice Hall, second edition, 2000.
+
+\bibitem[Oseledec(1968)]{o68}
+V.I. Oseledec.
+\newblock A multiplicative ergodic theorem: {L}yapunov characteristic numbers
+  for dynamical systems.
+\newblock \emph{Transactions of the Moscow Mathematical Society}, 19:197, 1968.
+
+\bibitem[Ottino(1981)]{o81}
+Julio~M. Ottino.
+\newblock \emph{The Kinematics of Mixing: Stretching, Chaos, and Transport}.
+\newblock Cambridge University Press, Oxford, 1981.
+
+\bibitem[Tabor and Klapper(1995)]{tk95}
+M.~Tabor and I.~Klapper.
+\newblock Stretching and alignment in chaotic and turbulent flows.
+\newblock In H.~Aref and M.~{El Naschie}, editors, \emph{Chaos applied to fluid
+  mixing}, pages 287--311. Pergamon Press, 1995.
+
+\bibitem[Wayne(2008)]{w08}
+E.~Wayne.
+\newblock An introduction to {KAM} theory, January 2008.
+\newblock URL \url{http://math.bu.edu/people/cew/preprints/introkam.pdf}.
+
+\end{thebibliography}

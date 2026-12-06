@@ -1,0 +1,25 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Dimotakis and Catrakis(1999)]{dc99}
+Paul Dimotakis and Haris Catrakis.
+\newblock Turbulence, fractals, and mixing.
+\newblock In H.~Chaté, E.~Villemaux, and J.M. Chomaz, editors, \emph{Mixing:
+  Chaos and Turbulence}, pages 59--143. Kluwer Academic Press, New York, 1999.
+
+\bibitem[Hinch(1999)]{h99}
+E.J. Hinch.
+\newblock Mixing: Turbulence and chaos - an introduction.
+\newblock In H.~Chaté, E.~Villemaux, and J.M. Chomaz, editors, \emph{Mixing:
+  Chaos and Turbulence}, pages 37--56. Kluwer Academic Press, New York, 1999.
+
+\bibitem[Ottino(1981)]{o81}
+J.M. Ottino.
+\newblock \emph{The Kinematics of Mixing: Stretching, Chaos, and Transport}.
+\newblock Cambridge University Press, Oxford, 1981.
+
+\end{thebibliography}

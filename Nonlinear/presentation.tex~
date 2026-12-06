@@ -1,0 +1,144 @@
+%%to compile without ps: latex2pdf file.tex
+%%with ps: latex file.tex; dcips file.dvi; ps2pdf file.ps
+
+\documentclass[]{beamer}
+%%% BEGIN PREAMBLE
+%\mode<presentation>
+\usepackage{graphicx}
+\usepackage{movie15} 
+\usepackage{hyperref}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\input{BEAMERoptions.tex}
+
+\definecolor{lightblue}{rgb}{0.8,0.8,1.0}
+\definecolor{lightgreen}{rgb}{0.4,1.0,0.4}
+\definecolor{purple}{rgb}{0.5,0.1,0.5}
+\setbeamercolor{boxcolor}{fg=white,bg=purple}
+\DeclareGraphicsExtensions{.jpg, .png}
+\title{Turbulence as an accelerant of homogenization}
+\author[Britta Hansen]{\bf Britta Hansen}
+\date{April 26, 2013} % delete this line to display the current date
+
+\setbeamertemplate{footline}{\hfill\insertframenumber/\inserttotalframenumber}
+\newcommand{\vecnorm}[1]{\left|\left|#1\right|\right|}
+%%% BEGIN DOCUMENT
+\begin{document}
+
+% create title slide
+\begin{frame}
+\titlepage
+\end{frame}
+
+%Slide 0
+\begin{frame}
+\frametitle{Applications of mixing}
+\begin{itemize}
+\item Building stronger polymers
+\item Dispersing chimney fumes
+\item Disposal of toxic chemicals
+\end{itemize}
+\end{frame}
+
+%Slide 1
+\begin{frame}
+\frametitle{Definitions}
+\textbf{Turbulence} is a fluid flow in which the trajectories are chaotic.\\
+\vspace{0.5cm}
+A system is \textbf{mixed} if any fluid element contains particles of either 2 substances.
+\end{frame}
+
+%Slide 2
+\begin{frame}
+\frametitle{Why not diffusion?}
+The diffusion equation is
+\begin{align*}
+\frac{\partial c}{\partial t} = D\frac{\partial^2 c}{\partial x^2}.
+\end{align*} The general solution is
+\begin{align*}
+c(x,t) \propto erf\left(\frac{x}{\sqrt{Dt}}\right),
+\end{align*} The distance over which the substance has diffused after time t is:
+\begin{align}
+\delta \propto \sqrt{Dt}.
+\end{align}
+\end{frame}
+
+%Slide
+\begin{frame}
+\frametitle{diffusion of sugar in coffee}
+$D_{sugar} = 0.5\times10^{-5}\text{ cm}^2\text{s}^{-1}$\\
+Coffee gets cold in about 30 minutes, or 1800 seconds\\
+\vspace{0.5cm}
+$\therefore \delta = 0.095\text{ cm}$\\
+Volume of sugar-water: $1.55\text{ cm}^3$\\
+Volume of water in cup: $141\text{ cm}^3$, only 1.1\% of which is occupied by sugar water!\\
+\vspace{1cm}
+\tiny{Diffusivity from Heavers and Colucci, 2009}
+\end{frame}
+
+
+
+%Slide 6
+\begin{frame}
+\frametitle{Factors }
+\begin{itemize}
+\item Stretching
+\vspace{0.5cm}
+\item Folding
+\vspace{0.5cm}
+\item Cutting
+\end{itemize}
+\end{frame}
+
+%Slide 6
+\begin{frame}
+\frametitle{Liapunov exponents}
+Stretching is quantified by the Liapunov exponents:
+\vspace{1cm}
+$\sigma _i (\vec{X})= \lim_{\substack{t \to \infty\\ \vecnorm{d\vec{X}} \to 0}}\left(\frac{1}{t}\ln\left[\frac{\vecnorm{d\vec{x}}}{\vecnorm{d\vec{X}}}\right]\right)$
+\end{frame}
+
+
+%Slide 6
+\begin{frame}
+\frametitle{The horseshoe map}
+\includegraphics[scale=0.15,natwidth=2075,natheight=836]{horseshoe}\\ \tiny{Fig. 5.8.7 of Ottino, 1981}
+\end{frame}
+
+
+%Slide 6
+\begin{frame}
+\frametitle{Laminar pipe flow}
+\includegraphics[scale=0.30,natwidth=1024,natheight=554]{laminarpipe}\\ \tiny{Fig. A4 of Chapallaz, Eichenberger, and Fischer, 1992}
+\end{frame}
+
+
+%Slide 5
+\begin{frame}
+\frametitle{Partitioned pipe mixer}
+\includegraphics[scale=0.35, natwidth=885, natheight=444]{partpipemixer}\\ \tiny{Fig. 6 of Byrde and Sawley, 1999}
+\end{frame}
+
+
+%Slide 6
+\begin{frame}
+\frametitle{}
+\includegraphics[scale = 0.20, natwidth = 1458, natheight = 472]{poincarebetas}\\ \tiny{Fig. 5 of Khakhar, Franjione, and Ottino, 1987}
+\end{frame}
+
+%Slide 2
+\begin{frame}
+\frametitle{Kenics static mixer}
+\includegraphics[scale=0.45, natwidth=587, natheight=519]{Kenics}\\ \tiny{Fig. 1 of Galaktionov et al., 2003}
+\end{frame}
+
+
+
+%Slide 6
+\begin{frame}
+\frametitle{}
+\end{frame}
+
+\end{document}

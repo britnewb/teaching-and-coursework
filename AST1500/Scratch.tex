@@ -1,0 +1,78 @@
+\documentclass{article}
+\usepackage[left=2cm,top=2cm,right=2cm,bottom=2cm, nohead,nofoot]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{setspace}
+\usepackage{mathrsfs}
+\usepackage[makeroom]{cancel}
+
+\begin{document}
+
+
+\section{Double well}
+
+\begin{align}
+Det(\hat{M} + k^2) &= \frac{\Gamma(\sqrt{k^2 + 4})\Gamma(\sqrt{k^2 + 4} + 1)}{\Gamma(\sqrt{k^2 + 4} - 2)\Gamma(\sqrt{k^2 + 4} + 3)}
+\end{align}
+let $z=\sqrt{k^2 + 4}$. then 
+\begin{align}
+Det(\hat{M} + k^2) &= \frac{\Gamma(z)\Gamma(z + 1)}{\Gamma(z - 2)\Gamma(z + 3)}
+\end{align} and $z \to 2 \text{ as } k^2 \to 0$. Using the identity 
+\begin{align}
+\Gamma(z+1) = \Gamma(z)z
+\end{align} to simplify (2) gives:
+\begin{align}
+Det(\hat{M} + k^2) &= \frac{(z -1)(z-2)}{(z + 1)(z+2)}
+\end{align} Using (5) from the Double-Well document:
+\begin{align}
+u_{free}(x) = \frac{1}{\sqrt{k^2 - m^2}}\text{sinh}(x\sqrt{k^2 - m^2})
+\end{align}
+Now plugging this in for the ratio of the determinants with zero mode removed:
+\begin{align*}
+\frac{Det'(\hat{M})}{Det(\hat{M}_{free})} &= \lim_{k \to 0}\frac{\sqrt{k^2 - m^2}(z -1)(z-2)}{(z + 1)(z+2) k^2 \text{sinh}(L\sqrt{k^2 - m^2})}
+\end{align*} Changing this to a limit in z:
+\begin{align*}
+	&= \lim_{z \to 2}\frac{\sqrt{z^2 - m^2 - 4}(z -1)(z-2)}{(z + 1)(z+2)(z^2 - 4) \text{sinh}(L\sqrt{z^2 - m^2 - 4})}\\
+	&= \lim_{z \to 2}\frac{\sqrt{z^2 - m^2 - 4}(z -1)\cancel{(z-2)}}{(z + 1)(z+2)^2\cancel{(z-2)}\text{sinh}(L\sqrt{z^2 - m^2 - 4})}\\
+	&= \lim_{z \to 2}\frac{\sqrt{z^2 - m^2 - 4}(z -1)}{(z + 1)(z+2)^2 \text{sinh}(L\sqrt{z^2 - m^2 - 4})}\\
+	&= \frac{\sqrt{-m^2}}{(3)(4)^2 \text{sinh}(L\sqrt{- m^2})}\\
+	&= \frac{im}{(3)16 \text{sinh}(Lim)}\\
+	&= \frac{im}{48i\sin(Lm)}\\
+	&= \frac{m}{48\sin(Lm)}
+\end{align*}
+
+\section{Sine Gordon}
+
+
+\begin{align}
+Det(\hat{M} + k^2) &= \frac{\Gamma(\sqrt{k^2 + 1})\Gamma(\sqrt{k^2 + 1} + 1)}{\Gamma(\sqrt{k^2 + 1} + 2)\Gamma(\sqrt{k^2 + 1} - 1)}
+\end{align}
+let $z=\sqrt{k^2 + 1}$. then 
+\begin{align}
+Det(\hat{M} + k^2) &= \frac{\Gamma(z)\Gamma(z + 1)}{\Gamma(z + 2)\Gamma(z -1)}
+\end{align} and $z \to 1 \text{ as } k^2 \to 0$. Using the identity 
+\begin{align}
+\Gamma(z+1) = \Gamma(z)z
+\end{align} to simplify (7) gives:
+\begin{align}
+Det(\hat{M} + k^2) &= \frac{z -1}{z+1}
+\end{align} Using (8) from the Sine-Gordon document:
+\begin{align}
+u_{free}(x) = \frac{1}{\sqrt{1 + k^2}}\text{sinh}(\sqrt{1 + k^2}x)
+\end{align}
+Now plugging this in for the ratio of the determinants with zero mode removed:
+\begin{align*}
+\frac{Det'(\hat{M})}{Det(\hat{M}_{free})} &= \lim_{k \to 0}\frac{\sqrt{k^2 +1}(z -1)}{(z + 1)k^2 \text{sinh}(L\sqrt{k^2 +1})}
+\end{align*} Changing this to a limit in z:
+\begin{align*}
+	&= \lim_{z \to 1}\frac{z(z -1)}{(z + 1)(z^2 - 1) \text{sinh}(Lz)}\\
+	&= \lim_{z \to 1}\frac{z}{(z + 1)^2 \text{sinh}(Lz)}\\
+	&= \frac{1}{4\text{ sinh}(L)}
+\end{align*}
+
+
+\end{document}
+
+\begin{align}
+asdf
+\end{align}

@@ -1,0 +1,36 @@
+@book{r82,
+       author = {Rajaraman, R.},
+       year = {1982},
+       title = {Solitons and Instantons},
+       publisher = {Elsevier Science B.V.},
+       address = {Amsterdam}
+}  
+
+
+@article{c77,
+	author = {Coleman, Sidney},
+	year = {1977},
+	title = {Fate of the false vacuum: semiclassical theory},
+	pages = {2929-2934},
+	volume = {15:10},
+	journal = {Physical Review D}
+	} 
+
+
+@misc{w08,
+	author = {Wayne, E.},
+	year = {2008},
+	title = {An Introduction to {KAM} theory},
+	url = "http://math.bu.edu/people/cew/preprints/introkam.pdf",
+	month = {January}
+}
+
+
+@misc{d09,
+       author = {Dunne, Gerald},
+       year = {2009},
+       title = {Functional {D}eterminants in {Q}uantum {F}ield {T}heory},
+       institution = {University of Connecticut},
+       department = {Department of Physics}
+     }  
+

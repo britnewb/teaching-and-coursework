@@ -1,0 +1,29 @@
+\documentclass[a4paper]{article}
+\usepackage[left=2cm,top=1cm,right=3cm,includehead,nofoot]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{changepage}
+\usepackage[round]{natbib}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\begin{document}
+\pagestyle{headings}
+\markright{Britta Hansen 995260667}
+\title{Turbulence as an accelerant of the homogenization process}
+\author{Britta Hansen}
+\date{2013-03-04}
+\maketitle
+\doublespacing
+Little is understood of turbulent flows despite their presence in innumerable real processes, including atmospheric circulation, smoke rising in air, and the flow of air past cars or aeroplanes.\citep[p.~9]{o81} It is difficult or even impossible to solve most turbulent flows due to the nonlinearity of the Navier-Stokes equations which govern the fluid motion. Turbulent dynamical systems always have chaotic trajectories, and such systems are highly sensitive to initial and boundary conditions. As such, theories of turbulence are largely statistical.
+$\\ \\$
+Turbulence is very important for the mixing of fluids. Although molecular diffusion causes fluids to mix, the timescale of diffusion is often very large. A lump of sugar in a cup of coffee would take over a day to diffuse to the length scale of one centimetre.\citep[p.~37]{h99} Thus, stirring the coffee is necessary to mix the 2 substances within a reasonable amount of time (say, before the coffee gets cold). But how does stirring help? As will be explored in this project, stirring causes eddies and turbulence to arise, and it is the presence of this turbulence which accelerates the mixing process. It is this aspect of turbulence, called chaotic advection, which will be the focus of my term project.
+$\\ \\$
+There are many factors affecting the homogenization of fluids, including stratification, chemical reactions, and molecular diffusion. A question naturally arises from the previous example of coffee and sugar: how do the timescales of these competing phenomena compare with the timescale of chaotic advection? As is common in fluid mechanics, dimensionless numbers can help us to determine the threshold at which a certain phenomenon may occur and I intend to investigate some of these numbers to help identify when it is that turbulence overcomes these other effects, such as molecular diffusion. For instance, consider the Reynolds number $R = \frac{vL}{\nu}$, where $v$ is the fluid velocity, $L$ is the characteristic length scale, and $\nu$ is the kinematic viscosity. It has been shown repeatedly that high Reynolds number is a necessary condition to sustain turbulence.\citep[p.~61]{dc99} Other dimensionless numbers, such as the Strouhal number - which dictates whether viscosity dominates the fluid flow and vortex shedding is present - will be considered and their relation to the presence of turbulence.
+$\\ \\$
+Once the basic process of chaotic advection and the mechanism by which it accelerates homogenization are understood, I will then explore how the intrinsic properties of the fluids in question affect turbulence and advection. These properties may or may not include the viscosity and the Prandtl number $P_r = \frac{\nu}{\alpha}$ where $\alpha$ is the thermal diffusivity, which measures whether momentum is diffusing faster than heat. Also in consideration is whether or not the fluids in question are missive. For ease, I intend to study only incompressible fluids, for which $\nabla \cdot v = 0$, thereby greatly simplifying the Navier-Stokes equations for such a flow.
+$\\ \\$
+Finally, time permitting, I may venture some more qualitative questions: Do there exist real life scenarios in which turbulence won't accelerate homogenization, or at least not on a reasonable timescale? Since turbulent flows is such a large subject, many facets of chaotic advection could be considered, so I intend to give an exposition of the subject rather than a detailed analysis of any one facet in order to understand the big picture at hand.
+\newpage
+\bibliographystyle{plainnat}
+\bibliography{bibliography}
+\end{document}

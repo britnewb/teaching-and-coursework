@@ -1,0 +1,509 @@
+\documentclass{article}
+\usepackage[left=2cm,top=2.5cm,right=2cm,bottom=2.5cm, nohead,nofoot]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{setspace}
+\usepackage{mathrsfs}
+\usepackage[round]{natbib}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{mathtools}
+\usepackage{hyperref}	%for linking table of contents
+\usepackage[makeroom]{cancel}
+\usepackage{color}
+
+\begin{document}
+\title{AST1500 Final report}
+\author{{\bf Britta Hansen} \\ \small {Supervisors:}\\ \small {Mohamed Anber and Charles Dyer}}
+\maketitle
+\DeclareGraphicsExtensions{.jpg, .png}
+
+
+
+
+
+
+\section{Abstract}
+
+
+
+
+A false vacuum is a local minimum of the potential energy which is not a global minimum. Classically a false vacuum cannot decay into a true vacuum, but quantum effects allow for this tunneling process to occur. The early universe was hot with a high energy density, but as it cooled it's possible that it settled into a false vacuum. If so, the vacuum will eventually decay into a true vacuum. The probability of this and similar occurrences are what we are investigating.
+
+
+
+
+
+\section{Motivation}
+
+
+
+
+\begin{figure}
+\centerline{\includegraphics[scale=0.5,natwidth=408,natheight=258]{aDW}}
+\caption{ An asymmetric double well potential} 
+\end{figure}
+
+
+A vacuum is a minimum of the potential energy. We call a local minimum which is not a global minimum is a {\bf false vacuum}. A {\bf true vacuum} is a global minimum. 
+The point -a in Figure 1 is a false vacuum, while point b is a true vacuum. Note that here the potential is parametrized by a scalar field.\\
+\\
+In the early universe, the energy density was very high and so we were nowhere near a vacuum of any sorts - neither true nor false. But as the universe cooled and expanded, the potential energy decreased, and it's possible that it settled into a false vacuum, rather than a true vacuum. If the universe were inifitely old it would certainly be found in a true vacuum, since the probability of decay is non-zero. However, we believe the age of the universe is finite, beginning with the big bang.\\
+\\
+An analogous picture of vacuum decay lies in statistical mechanics: consider a volume of liquid. If we were to heat up the liquid, we would be giving the system kinetic energy, and thus be decreasing the potential energy. Thermodynamic fluctuations cause small bubbles of vapour phase to appear and disappear within the fluid. With enough energy input, it eventually becomes energetically favourable for one of these vapour bubbles to expand and consume the liquid phase. This phase transition is the act of moving from one vacuum to another: liquid phase to vapour phase. This is exactly the same matter as vacuum decay in cosmology, but for our purposes we'll be looking at quantum fluctuations, rather than thermodynamic fluctuations.\\
+\\
+Observing figure 1, we note that if a particle (which is just a solution to the equations of motion) were to begin at point -a, classically it could never tunnel through the barrier and find itself at point b. However we know that due to quantum effects the probability of tunneling is nonzero. We would like to calculate this probability for a given potential.
+
+
+
+
+
+
+\section{Project formalism}
+
+
+
+
+Throughout this paper, we will keep one particular problem in mind: the symmetric double-well potential. This is a one-dimensional problem, and so it's easier to treat it with one-dimensional quantum mechanics rather than field theory. We now formally change the field $\phi$ to a one dimensional path $q(t)$.
+
+
+
+
+
+\subsection{Path integral formulation}
+
+
+
+
+
+
+Classically, there is only one path that a particle can take to travel from point -a to b: the path which minimizes the action. However in quantum field theory, all paths contribute additively to the tunneling probability, even those which are ridiculous by classical standards.\\
+\\
+Let the particle begin at time $\frac{-T}{2}$ at position $-a = q(\frac{-T}{2})$ and end in total time T at position $b = q(\frac{T}{2})$. \\
+\\
+To move to the path integral formulation of quantum mechanics, first we'll partition the time interval T into N pieces of equal length. Let $t_0 = \frac{-T}{2}$ and $t_N = \frac{T}{2}$. Partitioning: $t_n = t + n\epsilon $ where $ T - t= N\epsilon$. See figure 2.  \\
+\begin{figure}
+\centerline{\includegraphics[scale=0.5,natwidth=640,natheight=400]{times}}
+\caption{Partitioning the time interval T} 
+\end{figure}\\
+Moving from Schr\"{o}dinger picture to Heisenberg picture:
+\begin{align*}
+<q_b,t_b|q_{-a},t_{-a}> &= <q_b|e^{-iH(\frac{T}{2} - \frac{-T}{2})}|q_{-a}>\\
+	&= \left<q(\frac{T}{2})\bigg|e^{-iHT}\bigg|q(\frac{-T}{2})\right>\\
+	&= <b|e^{-iHT}|-a>
+\end{align*} Here $\left<b|\text{ and }|-a\right>$ are eigenstates of the position operator $\hat{q}(t)$. \\
+\\
+For each grid point $n = 1, 2, \dots N-1$ we can insert a complete set of basis states $|q_n,t_n>$:
+\begin{align*}
+\left<q(\frac{T}{2})\bigg|e^{-iHT}\bigg|q(\frac{-T}{2})\right> &= \int dq_{N-1} \dots \int dq_{1}<q't'|q_{N-1},t_{N-1}>\dots<q_1,t_1|q,t>
+\end{align*} where $<q_{n+1}t_{n+1}|q_{n},t_{n}> = <q_{n+1}|e^{-iH(p,q)\epsilon}|q_{n}> $. $\epsilon$ small means we can Taylor expand the exponential. Then we can take the limit as $\epsilon \to 0$, which is equivalent to $N \to \infty$. This gives:
+\begin{figure}
+\centerline{\includegraphics[scale=0.5,natwidth=300,natheight=400]{paths}}
+\caption{Varying the paths from -a to b} 
+\end{figure}
+
+
+Each path contributes the same magnitude, but a different phase. Using this formulation, the tunneling width per unit volume is given by:
+\begin{align}\label{0}
+\frac{\Gamma}{V} &= \left<b\bigg|e^{-\frac{iHT}{\hbar}}\bigg|-a\right>\\
+		&= \int e^{\frac{iS}{\hbar}} D(q(t))\label{1}
+\end{align} In equation \ref{1} $S$ is the action, and $D(q(t))$ indicates that the integral is over all paths $q$ parametrized by $t$. The reason we're looking ``per unit volume'' is explained in section 3.6.
+
+
+
+
+\subsection{Wick rotation}
+
+
+
+
+
+We need to be able to calculate this probability for a given potential, and thus simplifications are required in dealing with this functional integral. First we note that the exponential term in equation \ref{0} exhibits unbounded oscillations as $T \to \pm\infty$.
+To deal with this we will move to imaginary time by taking $t \mapsto i\tau$. This is called a {\bf Wick rotation}. It is merely an analytic continuation of Minkowski space into Euclidean space, and it is equivalent to rotating counter-clockwise by $\frac{\pi}{2}$ in the complex plane. It is as though the particle is taking imaginary time while it is tunneling. \\
+\\Now we have
+\begin{align}\label{3}
+\left<b\big|e^{-\frac{iHT}{\hbar}}\big|-a\right> &= \int e^{\frac{-S_E}{\hbar}} D_E(q(t))
+\end{align} Where the subscript $E$ indicates that the action and measure are now in Euclidean space. Note that our unbounded oscillations are now exponential decay. This is more manageable for calculations.\\
+\\
+From now on, all calculations will occur in Euclidean space, with imaginary time parametrized by $\tau$.\\
+\\
+From quantum mechanics, we know that the solution to the double-well potential is non-perturbative: if we perform perturbation theory about one of the minima, we'll never see the second minimum. These non-perturbative solutions with finite Euclidean action are called {\bf instantons}, and these are the solutions we are interested in. A possible instanton Euclidean action is shown in figure 4. 
+\begin{figure}
+\centerline{\includegraphics[scale=0.5,natwidth=640,natheight=400]{instaction}}
+\caption{Possible action of an instanton} 
+\end{figure}
+It is so-called because it is localized in time, as though a particle came into existence for merely an instant and then vanished. Figure 5 is the path of a possible instanton, called a {\bf kink}. This is the classical solution to the double-well potential, as we'll see.
+
+
+\begin{figure}
+\centerline{\includegraphics[scale=0.5,natwidth=640,natheight=400]{kink}}
+\caption{A kink instanton} 
+\end{figure}
+
+
+
+\subsection{Stationary phase approximation (SPA)}
+
+
+
+
+Since the classical paths extremize the action, we may venture that the major contribution to the tunneling probability will come from nearby the classical path. Taylor expanding the action about the classical path gives:
+\begin{align}\label{11}
+S[q] = S[q_{cl}] + \frac{1}{2}\int y(t)\hat{O} y(t) dt + \dots
+\end{align} where $y(t) = q(t) - q_{cl}(t)$ and $\hat{O} = -\frac{\partial^2}{\partial t^2} - \frac{\partial^2V}{\partial q^2}\big|_{q_{cl}}$. This is called the {\bf stationary phase approximation} or SPA, since the classical paths are stationary points of the action.\\
+\\
+The operator $\hat{O}$ is called the {\bf fluctuation operator}, since what we are looking at are the effects of the quantum fluctuations on top of the instanton solution. We will discard the higher order terms of \ref{11}.\\
+\\
+We first recall that a functional integral may be thought of as an infinite product of ordinary integrals:
+\begin{align*}
+\left<b\big|e^{-\frac{iHT}{\hbar}}\big|-a\right> &= \lim_{\frac{N \to \infty}{\epsilon \to 0}} B_N(T)\int dq_1 \dots \int dq_{N-1} e^{-\frac{1}{\hbar} \Sigma _{i=1}^N \left(\frac{(q_i - q_{i-1})^2}{2\epsilon} - V\epsilon\frac{q_i + q_{i-1}}{2} \right)}
+\end{align*}
+Next we apply the stationary phase approximation to the action:\\
+\begin{align*}
+		&\simeq \lim_{N \to \infty} B(T)e^{-S[q_{cl}]}\int dy_1 \dots \int dy_N \ e^{-\frac{1}{2} \int y\hat{O}y dt}
+\end{align*} $B(T)$ is a measure factor from the integral, and all constants will be put herein. 
+Integrating by parts gives the final result:
+\begin{align}\label{10}
+\left<b\big|e^{-\frac{iHT}{\hbar}}\big|-a\right> &\simeq \frac{B'(T)e^{-S[q_{cl}]}}{\sqrt{\text{Det}(\hat{O})}}
+\end{align} This is because, for a Gaussian in 1 dimension...
+\begin{align*}
+\int_{-\infty}^{\infty} e^{-ax^2} dx = \frac{\sqrt{\pi}}{\sqrt{a}} 
+\end{align*} ... and the generalization of this result to operators is:
+\begin{align}\label{12}
+\int_{-\infty}^{\infty}dx_1\dots\int_{-\infty}^{\infty}dx_N e^{-x\hat{A}x} dx = \frac{\pi^{\frac{N}{2}}}{\sqrt{\text{Det}(A)}} 
+\end{align}
+
+
+
+
+\subsection{Determinants}
+
+
+
+
+
+Although the exponential makes the largest contribution to the amplitude, we are interested in the pre-factor for high precision calculations. This involves calculating the determinant of the operator $\hat{O}$. The determinant is the product of the eigenvalues. However, obtaining the eigenvalues requires solving eigenvalue problems, which can be quite difficult. Instead we used a technique called {\bf Gel'fand-Yaglom} for calculating the determinant without knowing any of the eigenvalues explicitly. In brief, the technique replaces the act of solving an eigenvalue problem with solving an initial value problem.
+\\
+\\
+Consider the eigenvalue equation $\hat{O}\phi_n = \lambda_n\phi_n$. Define the corresponding zeta function as
+\begin{align*}
+\zeta(s) &= \Sigma_n\lambda_n^{-s}\\
+	&=\text{trace}\left(\frac{1}{\hat{O}^s}\right)\\
+\Rightarrow \zeta'(s) &= -\Sigma_n \frac{\text{ln}(\lambda_n)}{\lambda_n^s}\\
+	\zeta'(0) &= -\text{ln}\left(\Pi_n\lambda_n\right)\\
+	&= \text{ln}(\text{Det}(\hat{O}))
+\end{align*} Exponentiating both sides:
+\begin{align}\label{4}
+\text{Det}(\hat{O}) = e^{-\zeta'(0)}
+\end{align} At this point one must determine if $\zeta$ converges around $0$. If not it may be possible to analytically continue $\zeta$ to $s=0$.\\
+\\
+Supposing we don't know any of the eigenvalues of $\hat{O}$, but we do know that they are zeros of some function F:
+\begin{align*}
+F(\lambda_n) = 0 \ \forall\  n.
+\end{align*} Since $\lambda_n$ are the zeros of F, the function 
+\begin{align*}
+\frac{d\text{ln}\left(F(\lambda)\right)}{d\lambda} = \frac{F'(\lambda)}{F(\lambda)}
+\end{align*} has simple poles with residue 1 at each of the eigenvalues. Using the residue theorem, we know that for a meromorphic function $g(z)$
+\begin{align*}
+\frac{1}{2\pi i}\int_\gamma g(z)dz = \Sigma\text{Res}(g)
+\end{align*} where $\gamma$ is some contour surrounding all the poles. Applying this in our situation gives
+\begin{align*}
+\frac{1}{2\pi i}\int_\gamma \frac{1}{\lambda^s}\frac{d\text{ln}(F(\lambda))}{d\lambda} &= \Sigma_n\frac{1}{\lambda_n}\\
+	&= \zeta(s)
+\end{align*}Deforming the contour to include the negative axis adds a phase factor of $e^{i\pi s}$:
+\begin{align*}
+\zeta(s) &= \frac{1}{2\pi i}\left( e^{-i\pi s}\int_{\infty}^0\lambda^{-s}\frac{d\text{ln}(F(\lambda))}{d\lambda}d\lambda + e^{i\pi s}\int_0^{\infty}\lambda^{-s}\frac{d\text{ln}(F(\lambda))}{d\lambda}d\lambda  \right)\\
+	&= \frac{\sin(\pi s)}{\pi} \int_0^{-\infty} \lambda^{-s} \frac{d\text{ln}(F(\lambda))}{d\lambda}d\lambda
+\end{align*}Differentiating with respect to s:
+\begin{align}
+\zeta'(s) &= \cos(s\pi)\int_0^{-\infty}\lambda^{-s} \frac{d\text{ln}(F(\lambda))}{d\lambda}d\lambda + \frac{\sin(s\pi)}{\pi}\int_0^{-\infty}-\lambda^{-s} \text{ln}(\lambda)\frac{d\text{ln}(F(\lambda))}{d\lambda}d\lambda\\
+	\Rightarrow &= \zeta'(0) = \int_0^{-\infty}\frac{d\text{ln}(F(\lambda))}{d\lambda}d\lambda\\
+	&= -\text{ln}(F(-\infty)) + \text{ln}(F(0))\label{15}
+\end{align} But recalling equation \ref{4}
+\begin{align*}
+\text{Det}(\hat{O}) &= e^{-\zeta'(0)}\\
+	&= e^{\text{ln}(F(-\infty)) - \text{ln}(F(0))}
+\end{align*}Thus, to evaluate the determinant, we need only find the function F, which has zeros at all the eigenvalues. For one-dimensional operators, we will let $u_\lambda(t)$ play the role of $F(\lambda)$, defined as:
+\begin{align*}
+F(\lambda) = u_\lambda(1)
+\end{align*} with
+\begin{align}
+\hat{O}u_\lambda = \lambda u_\lambda,\ \ u_\lambda(0) = 0,\ \ u_\lambda'(0) = 1
+\end{align} This is the initial value problem we'd like to solve to avoid calculating the eigenvalues. Plugging this in to equation \ref{15} gives
+\begin{align}
+-\zeta'(0) = \text{ln}\left( \frac{u_{\lambda = 0}(1)}{u_{\lambda = -\infty}(1)}\right)
+\end{align} 
+
+
+
+
+
+\subsection{Normalization}
+
+
+
+
+Given that the determinants in question are infinite products, it is not surprising that many known determinants for given potentials will diverge. In order to get a meaningful, finite result, we normalize all the determinants with respect to the determinant of the {\bf free operator}: 
+\begin{align}\label{6}
+\hat{O}_{free} = -\frac{d^2}{dt^2} - \lim_{t \to \infty}\left( \frac{\partial^2 V(q(t))}{\partial q(t)^2}\bigg|_{q_{cl}(t)}\right)
+\end{align} This normalization ensures that determinants from different potentials can be compared in a meaningful way.
+
+Finally, using equation \ref{4}
+\begin{align}
+\frac{\text{Det}(\hat{O})}{\text{Det}(\hat{O}_{free})} = \frac{u_{\lambda = 0}(1)}{u_{\lambda = 0}^{free}(1)}
+\end{align}In conclusion, we must find a function $u$ such that $\hat{O}u = 0$, $u(0) = 0$ and $u'(0) = 1$, then 
+\begin{align}\label{5}
+\text{Det}(\hat{O}) = u(1)
+\end{align} Equation \ref{5} is what we will use to solve the determinant for the double-well potential.
+
+
+
+
+
+\subsection{Zero modes}
+
+
+
+
+
+Any continuous symmetry of the classical solution -for instance, translational invariance- will lead to a zero mode (zero eigenvalue) in the determinant. Any non-trivial solution to these equations of motion is invariant under translations (spatial and temporal)\citep[~p.2932]{c77}. Thus the translation of a solution is a new solution, and so if we are to integrate over all possible paths, we must integrate as well over the symmetry group of translations. Doing so gives us a volume term. However, we're working in 1 dimension for now. So this translation invariance is with respect to the instanton centre $\tau_0$. Each translated solution makes the same contribution to the Euclidean action, so a cumulative contribution requires a multiplication by $\int_{\frac{-\tau}{2}}^{\frac{\tau}{2}} d\tau _0 = \tau$. \\
+\\
+ This zero mode must be removed before calculating the determinant. To do this one can use a small parameter $k$ and take the limit as $k$ goes to zero:
+\begin{align}
+\frac{\text{Det}'(\hat{O})}{\text{Det}(\hat{O}_{free})} &\approx \frac{\text{Det}(\hat{O}+k^2)}{k^2\text{Det}(\hat{O}_{free}+k^2)}
+\end{align} \citep[equation 5.33]{d09} The determinants on the right with small parameter can now be solved using Gel'fand-Yaglom.\\
+\\
+It is important to note that the free operator does not contain any zero modes, so the above equation is well-defined and unproblematic.
+
+
+
+
+
+\subsection{Multi-instanton effects}
+
+
+
+
+
+Suppose there are $n_1$ instantons and $n_2$ anti-instantons. Formally, multiple instantons cannot be solutions to the equations of motion, but as long as they're ``widely separated'', the approximation is nearly a solution. To quantify a wide separation, we mean the distance between the peaks of two instantons is much greater than the spread of the instantons. This is called the {\bf Dilute gas approximation}. The validity of this approximation can be seen by noting that the first functional derivative of the action $\frac{\delta S[q]}{\delta q(\tau)}$ goes to zero as the instanton separation increases.\\
+\\
+Figure 6 shows the Euclidean actions of instantons which are too close to apply the dilute gas approximation. Figure 7 shows the paths of an instanton, and anti-instanton, and a final instanton. These are sufficiently separated to call apply the dilute gas approximation.\\
+\\
+For the double well potential, we need each instanton to be followed by an anti-instanton, or else the action would no longer be finite. An instanton can be thought of as a particle which begins at point $-a$ and ends at point $b$ in our original double well, figure 1. Likewise an anti-instanton goes from point $b$ to $-a$. In conclusion, figure 7 is a solution in which the particle begins at point $-a$, tunnels to point $b$ and back to $-a$, and finally ends at point $b$.  \\
+\\
+Each kink or anti-kink contributes additively to action. Let each have action $S_0$. Each contributes same factor of $\tau$ and $B(T)$ since we can translate any one of them as long as the dilute gas approximation holds. Therefore we have a factor of $(B(T)\tau)^{n_1 + n_2}$. But we must also divide by $n_1!n_2!$ since any 2 instantons are indistinguishable, as are any two anti-instantons.
+
+\begin{figure}
+\centerline{\includegraphics[scale=0.5,natwidth=640,natheight=400]{multiinsts}}
+\caption{Multiple instantons with overlapping actions, which are too close to apply the dilute gas approximation} 
+\end{figure}
+
+
+\begin{figure}
+\centerline{\includegraphics[scale=0.5,natwidth=640,natheight=400]{multikinks}}
+\caption{A kink, followed by an anti-kink, and another kink} 
+\end{figure}
+
+
+
+\section{Calculations: Double-well potential}
+
+
+
+
+
+We applied the above methods for simplifying the probability amplitude and calculating the determinant to a known potentials: the symmetric double-well. Both of these potentials have known solutions, found by calculating the determinant using the product of the eigenvalues. \\
+\\
+The double-well potential is given by
+\begin{align}
+V(q) = \frac{\lambda}{4}\left(q^2 - \frac{m^2}{\lambda}\right)^2
+\end{align} The classical solutions to the equation of motion are the {\bf kink} and {\bf anti-kink}:
+\begin{align}
+q_{cl}(t - t_0) = \pm \frac{m}{\sqrt{\lambda}} \text{tanh}\left( \frac{m(t - t_0)}{\sqrt{2}}\right)
+\end{align} The $t_0$ indicates the center of the instanton, as can be seen in figure 5. The negative solution is the anti-kink. 
+\begin{align*}
+V''(q) &= 3\lambda q^2 - m^2\\
+V''(q_{cl}(t)) &= m^2\left[3\text{tanh}\left(\frac{m(t - t_0)}{\sqrt{2}}\right)^2 - 1\right]\\
+	&= m^2\left[2-3\text{sech}\left(\frac{m(t-t_0)}{2}\right)^2\right]
+\end{align*}Now we know $\hat{O}$ for this problem:
+\begin{align}
+\hat{O} &= -\frac{\partial^2}{\partial t^2} - \frac{\partial^2V}{\partial q^2}\bigg|_{q_{cl}}\\
+	&= -\frac{\partial^2}{\partial t^2} - m^2\left[2-3\text{sech}\left(\frac{m(t-t_0)}{2}\right)^2\right]
+\end{align}
+
+
+
+
+
+	\subsection{Determinant}
+
+
+
+
+
+Let $\hat{O}_{free}$ be the operator defined in equation \ref{6}:
+\begin{align*}
+\hat{O}_{free} &= -\frac{\partial^2}{\partial t^2} - m^2\left[2-3\text{sech}\left(\frac{m(t-t_0)}{2}\right)^2\right]\bigg|_{t \to \infty}\\
+		&= -\frac{\partial^2}{\partial t^2} - 2m^2
+\end{align*} 
+\\Following the Gel'fand-Yaglom process, instead of solving the differential equations
+\begin{align*}
+\hat{O}u_n(t) = \lambda_nu_n(t)
+\end{align*} with Dirichlet boundary conditions at $0$ and $L$, we will solve this differential equation
+\begin{align}\label{7}
+\hat{O}u(t) = 0
+\end{align} with initial values $u(0) = 0; u'(0) = 1$.
+Equation \ref{7} becomes:
+\begin{align}
+\left(-\frac{d^2}{dt^2} + V''(q_{cl}) \right)u(t) &= -u''(t) + m^2\left[2-3\text{sech}\left(\frac{m(t-t_0)}{2}\right)^2\right]u(t)\\
+	&= 0 
+\end{align} This ODE is explored in \citep[~p.23]{d09}, for the P\"{o}schl-Teller potential. This potential is given by
+\begin{align}\label{8}
+V_{PT}(t) &= n^2 - j(j+1)\text{sech}^2(t)
+\end{align}Performing the change of variables $y(t) = \frac{m(t-t_0)}{2}$, the operator becomes
+\begin{align*}
+\hat{O} &=-\frac{d^2}{dy^2} + 4 - 6\text{sech}(y)^2
+\end{align*} In our case, $n = \pm2$ and $j \in \{2,-3\}$ in equation \ref{8}. Using the formula found in \citep[~p.23]{d09} for the determinant:
+\begin{align*}
+\text{Det}(\hat{O}) &= \frac{\Gamma(n)\Gamma(n+1)}{\Gamma(n-j)\Gamma(j+n+1)}
+\end{align*}Note the determinant is invariant under the transformation $j\to -(j+1)$. This means that the determinant is unchanged whether $j = 2$ or $j = -3$. This corresponds to the numerical case $n = 2, j = 2$\\
+\\
+Using formula \ref{8} the determinant of the free operator is just one, corresponding to the P\"{o}schl-Teller potential with $j=0$, so this operator is already suitably normalized.
+\begin{align}
+\text{Det}(\hat{O} + k^2) &= \frac{\Gamma(\sqrt{k^2 + 4})\Gamma(\sqrt{k^2 + 4} + 1)}{\Gamma(\sqrt{k^2 + 4} - 2)\Gamma(\sqrt{k^2 + 4} + 3)}
+\end{align}
+let $z=\sqrt{k^2 + 4}$. then 
+\begin{align}\label{9}
+\text{Det}(\hat{O} + k^2) &= \frac{\Gamma(z)\Gamma(z + 1)}{\Gamma(z - 2)\Gamma(z + 3)}
+\end{align} and $z \to 2 \text{ as } k^2 \to 0$. Using the identity 
+\begin{align}
+\Gamma(z+1) = \Gamma(z)z
+\end{align} to simplify \ref{9} gives:
+\begin{align}
+\text{Det}(\hat{O} + k^2) &= \frac{(z -1)(z-2)}{(z + 1)(z+2)}
+\end{align} Now plugging this in for the ratio of the determinants with zero mode removed:
+\begin{align*}
+\frac{\text{Det}'(\hat{O})}{\text{Det}(\hat{O}_{free})} &= \lim_{k \to 0}\frac{(z -1)(z-2)}{(z + 1)(z+2) k^2}
+\end{align*} Changing this to a limit in z:
+\begin{align*}
+	&= \lim_{z \to 2}\frac{(z -1)(z-2)}{(z + 1)(z+2)(z^2 - 4) }\\
+	&= \lim_{z \to 2}\frac{(z -1)\cancel{(z-2)}}{(z + 1)(z+2)^2\cancel{(z-2)}}\\
+	&= \lim_{z \to 2}\frac{(z -1)}{(z + 1)(z+2)^2 }\\
+	&= \frac{1}{48}
+\end{align*}
+
+
+This result can be compared to the solution in the book ``Methods of Contemporary Gauge Theory"\citep[~p.65]{m02}, which achieves the same result without using the Gel'fand-Yaglom technique. This assures us that we understand the technique and can now apply it to more complicated operators.
+
+
+
+
+
+	\subsection{Exponential factor}
+
+
+
+
+For the exponential factor, we need to evaluate the action at the classical path:
+\begin{align}
+S[q] &= \int_{-\infty}^{\infty} \left[\frac{\dot{q}(s)^2}{2} + V(q(s)) \right] ds\\
+	S[q_{cl}] &= \int_{-\infty}^{\infty} \frac{m^4}{2\lambda}\text{sech}\left(\frac{m(s - t_0)}{\sqrt{2}}\right)^4 ds
+\end{align} Let $y(s) = \frac{m(s - t_0)}{\sqrt{2}}$. Thus $dy = \frac{m}{\sqrt{2}}ds$.
+\begin{align}
+\Rightarrow S[q_{cl}] &= \frac{m^4\sqrt{2}}{2m\lambda} \int_{-\infty}^{\infty} \text{sech}(y)^4 dy\\
+	&= \frac{m^3}{\lambda \sqrt{2}}\frac{1}{3} \left[ \text{cosh}(2y) + 2\right]\text{tanh}(y)\text{sech}^2(y)\bigg|_{y = -\infty}^{y = \infty}\\
+	&= \frac{4m^3}{3\lambda\sqrt{2}}
+\end{align}
+
+
+
+
+
+	\subsection{Measure factor}
+
+
+
+
+
+Using the formulae in \citep[Appendix B]{r82}, the measure factor looks like $\sqrt{S[q_{cl}]} = \sqrt{\frac{4m^3}{3\lambda\sqrt{2}}}$, which comes from a Jacobian when integrating over $\tau_0$. \\
+\\
+There is also a factor of $\sqrt{\pi}$, which comes in part from using the {\bf Fadeev-Popov} method. It also comes from the integration by parts in equation \ref{12}. In brief, the Fadeev-Popov method prohibits the integral from going through the zero mode. This method makes all Gaussian fluctuations orthogonal to the zero mode by including a dirac $\delta$ distribution in the integration. Since the free operator has no zero modes, this causes the ratio of the integral (3), to that of the free operator to have a different number of integrals in the numerator than in the denominator, and so a factor of $\sqrt{\pi}$ comes from the measure of the removed integral.
+
+
+
+
+
+
+\subsection{Final answer}
+
+
+
+
+
+Using equation \ref{10}, we can now put the results of sections 4.1-4.3. together: 
+
+\begin{align}
+\left<b\bigg|e^{-\frac{iHT}{\hbar}}\bigg|-a\right> &\simeq \frac{B'(T)e^{-S[q_{cl}]}}{\sqrt{\text{Det}(\hat{O})}}\\
+	&= \sqrt{\frac{48}{\pi}}\sqrt{\frac{4m^3}{\lambda3\sqrt{2}}}e^{-\frac{4m^3}{\lambda3\sqrt{2}}}
+\end{align} 
+
+
+
+
+
+
+
+\section{Future work}
+
+
+
+
+Coleman and De Luccia, who pioneered the study of vacuum decay in the presence of gravity, found that gravitational effects can have a significant impact on the probability of tunneling \citep[~p.3314]{cd80}. They concluded that gravitational effects increase the likelihood of vacuum decay and can even stabilize the decay.\\
+\\
+It was recently shown \citep{bssw07} that string-theoretical effects can lead to even larger vacuum decay rates than those of just gravity. This work used the action of D-branes called {\bf Dirac-Born-Infeld} (DBI). They had calculated the exponential term in the tunneling amplitude, but not the pre-exponential factor. We would like to calculate this pre-factor including the determinant term, to determine exactly how much string-theoretical effects increase the likelihood of tunneling over gravity.\\
+\\
+We are specifically interested in the {\bf bounce} solution.\begin{quote}Coleman defines the bounce as the Euclidean solution to the equations of motion, which (a) asymptotically approaches the false vacuum at Euclidean infinity, (b) is not a constant, and (c) has smaller Euclidean action than any other solution that meets the previous two conditions. \citep{bssw07}\end{quote}
+The bounce solution is still a classical euclidean solution, though not an instanton.
+
+
+
+
+\section{Conclusions}
+
+
+
+
+
+This summer we have accomplished the following things: \\
+\begin{itemize}
+	\item background reading
+	\item understand the probability amplitude and its components
+	\item understand Gel'fand-Yaglom technique
+	\item learn how to deal with zero modes
+	\item two example calculations: Sine-Gordon and Double well potentials
+\end{itemize}
+
+
+Our future steps include:\\
+\begin{itemize}
+	\item consider gravitational effects
+	\item understand negative modes and multi-dimensional probs
+	\item begin calculating the probability amplitude for the Dirac-Born-Infeld action
+\end{itemize}
+
+
+
+
+Our goals remain the same as in our original proposal: we wish to apply these techniques to calculate the exponential pre-factor and decay width for the Dirac-Born-Infeld action. We are looking for the bounce solution, rather than the instanton contributions.  We would also like to examine the contributions of negative modes, which, as far as we know, has not been done before. 
+
+
+
+
+
+
+\bibliographystyle{plainnat}
+\bibliography{bibliography}
+
+
+
+\end{document}

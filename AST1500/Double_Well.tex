@@ -1,0 +1,92 @@
+\documentclass{article}
+\usepackage[left=2cm,top=2cm,right=2cm,bottom = 2cm, nohead,nofoot]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{setspace}
+\usepackage{mathrsfs}
+\usepackage[makeroom]{cancel}
+
+\begin{document}
+\title{Determinant of double-well potential}
+\author{Britta Hansen}
+\maketitle
+
+\begin{align*}
+V(q) = \frac{\lambda}{4}\left(q^2 - \frac{m^2}{\lambda}\right)^2
+\end{align*}
+
+Let $\hat{O}_{free}$ be the operator corresponding to the SHO:
+\begin{align*}
+\hat{O}_{free} = -\frac{d^2}{d\tau'^2} + V''(0)
+\end{align*} 
+\\Following the Gel'fand-Yaglom process, instead of solving the differential equations
+\begin{align*}
+\hat{O}u_n(x) = \lambda_nu_n(x)
+\end{align*} with Dirichlet boundary conditions at $0$ and $L$, we will solve this differential equation
+\begin{align}
+\hat{O}u(x) = 0
+\end{align} with initial values $u(0) = 0; u'(0) = 1$, and similarly with $\hat{O}_{free}$.
+\begin{align*}
+V''(q) &= 3\lambda q^2 - m^2\\
+V''(q_{cl}(x)) &= m^2\left[3\text{tanh}\left(\frac{m(x - x_0)}{\sqrt{2}}\right)^2 - 1\right]\\
+	&= m^2\left[2-3\text{sech}\left(\frac{m(x-x_0)}{2}\right)^2\right]
+\end{align*}Equation (1) becomes:
+\begin{align}
+\left(-\frac{d^2}{dx^2} + V''(q_{cl}) \right)u(x) &= -u''(x) + m^2\left[2-3\text{sech}\left(\frac{m(x-x_0)}{2}\right)^2\right]u(x)\\
+	&= 0 
+\end{align} This ODE is explored in Dunne p.23, for the P\"{o}schl-Teller potential. This potential is given by
+\begin{align}
+V_{PT}(x) &= n^2 - j(j+1)\text{sech}^2(x)
+\end{align}Performing the change of variables $y(x) = \frac{m(x-x_0)}{2}$, the operator becomes
+\begin{align*}
+M_{DW} &=-\frac{d^2}{dy^2} + 4 - 6\text{sech}(y)^2
+\end{align*} In our case, $n = \pm2$ and $j \in \{2,-3\}$ in equation (4). Using the formula found in Dunne p.23 for the determinant:
+\begin{align*}
+det(M_{DW}) &= \frac{\Gamma(n)\Gamma(n+1)}{\Gamma(n-j)\Gamma(j+n+1)}
+\end{align*}Note the determinant is invariant under the transformation $j\to -(j+1)$. This means that the determinant is unchanged whether $j = 2$ or $j = -3$. We thus have 2 numerical cases: 
+\begin{itemize}
+\item{Case 1: $n = 2, j = 2$} \\
+	\begin{align*}
+		Det(M_{DW}) &= \frac{\Gamma(\sqrt{k^2 + 4})\Gamma(\sqrt{k^2 + 4} + 1)}{\Gamma(\sqrt{k^2 + 4} - 2)\Gamma(\sqrt{k^2 + 4} + 3)}
+	\end{align*} where $z = \sqrt{k^2 + 4}$
+\item{Case 2: $n = -2, j = 2$} \\
+	$Det(M_{DW}) = \pm \hat{\infty}$\\
+	Where $\hat{\infty}$ is complex infinity. The two-sided limit does not exist in this case. From the right it's negative infinity.
+\end{itemize}For the free operator:
+\begin{align*}
+\left(-\frac{d^2}{d\tau'^2} + w^2 + k^2\right)u_{free}(x) &= 0\\
+	&= \left(-\frac{d^2}{d\tau'^2} + V''(0)+ k^2\right)u_{free}(x)\\
+	&= \left(-\frac{d^2}{d\tau'^2} - m^2+ k^2\right)u_{free}(x)
+\end{align*} With the initial conditions, the solution to this is 
+\begin{align}
+u_{free}(x) = \frac{1}{\sqrt{k^2 - m^2}}\text{sinh}(x\sqrt{k^2 - m^2})
+\end{align}
+
+\begin{align}
+Det(\hat{M} + k^2) &= \frac{\Gamma(\sqrt{k^2 + 4})\Gamma(\sqrt{k^2 + 4} + 1)}{\Gamma(\sqrt{k^2 + 4} - 2)\Gamma(\sqrt{k^2 + 4} + 3)}
+\end{align}
+let $z=\sqrt{k^2 + 4}$. then 
+\begin{align}
+Det(\hat{M} + k^2) &= \frac{\Gamma(z)\Gamma(z + 1)}{\Gamma(z - 2)\Gamma(z + 3)}
+\end{align} and $z \to 2 \text{ as } k^2 \to 0$. Using the identity 
+\begin{align}
+\Gamma(z+1) = \Gamma(z)z
+\end{align} to simplify (7) gives:
+\begin{align}
+Det(\hat{M} + k^2) &= \frac{(z -1)(z-2)}{(z + 1)(z+2)}
+\end{align} Now plugging this in for the ratio of the determinants with zero mode removed:
+\begin{align*}
+\frac{Det'(\hat{M})}{Det(\hat{M}_{free})} &= \lim_{k \to 0}\frac{\sqrt{k^2 - m^2}(z -1)(z-2)}{(z + 1)(z+2) k^2 \text{sinh}(L\sqrt{k^2 - m^2})}
+\end{align*} Changing this to a limit in z:
+\begin{align*}
+	&= \lim_{z \to 2}\frac{\sqrt{z^2 - m^2 - 4}(z -1)(z-2)}{(z + 1)(z+2)(z^2 - 4) \text{sinh}(L\sqrt{z^2 - m^2 - 4})}\\
+	&= \lim_{z \to 2}\frac{\sqrt{z^2 - m^2 - 4}(z -1)\cancel{(z-2)}}{(z + 1)(z+2)^2\cancel{(z-2)}\text{sinh}(L\sqrt{z^2 - m^2 - 4})}\\
+	&= \lim_{z \to 2}\frac{\sqrt{z^2 - m^2 - 4}(z -1)}{(z + 1)(z+2)^2 \text{sinh}(L\sqrt{z^2 - m^2 - 4})}\\
+	&= \frac{\sqrt{-m^2}}{(3)(4)^2 \text{sinh}(L\sqrt{- m^2})}\\
+	&= \frac{im}{(3)16 \text{sinh}(Lim)}\\
+	&= \frac{im}{48i\sin(Lm)}\\
+	&= \frac{m}{48\sin(Lm)}
+\end{align*}
+
+\end{document}
+

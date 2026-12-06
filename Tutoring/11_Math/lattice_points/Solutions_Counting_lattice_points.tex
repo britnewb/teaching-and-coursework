@@ -1,0 +1,16 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+
+\title{Solutions: Counting Lattice Points in Enclosed Regions}
+\maketitle
+
+\begin{enumerate}
+	\item{$36$ lattice points ($6$ integer values of $x$ from $-2$ to $3$, and $6$ integer values of $y$ from $0$ to $5$: $6 \times 6 = 36$).}
+	\item{$16$ lattice points (fixing $x = 0, 1, 2, 3$ gives $y \le 6, 4, 2, 0$, yielding $7 + 5 + 3 + 1 = 16$).}
+	\item{$45$ lattice points (slicing by $y \in [-3, 3]$: $7$ points for $y = 0$, $7$ each for $y = \pm 1$, $7$ each for $y = \pm 2$, and $5$ each for $y = \pm 3$: $7 + 2(7) + 2(7) + 2(5) = 45$).}
+\end{enumerate}
+
+\end{document}

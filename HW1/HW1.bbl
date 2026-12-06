@@ -1,0 +1,25 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bruzual and Charlot(2003)]{bc03}
+G.~Bruzual and S.~Charlot.
+\newblock Stellar population synthesis at the resolution of 2003.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society},
+  000:\penalty0 1--35, 2003.
+
+\bibitem[Carroll and Ostlie(2007)]{co07}
+B.~Carroll and D.~Ostlie.
+\newblock \emph{And Introduction to Modern Astrophysics}.
+\newblock Pearson publishing, second edition, 2007.
+
+\bibitem[Wright(2006)]{w06}
+E.~Wright.
+\newblock A cosmology calculator for the world wide web.
+\newblock \emph{The Publications of the Astronomical Society of the Pacific},
+  118:850:\penalty0 1711--1715, 2006.
+
+\end{thebibliography}

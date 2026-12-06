@@ -1,0 +1,36 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+
+\title{Solutions: Simple Harmonic Motion -- Pendula and Mass}
+\maketitle
+
+\section{Mass Added at Maximum Swing}
+
+\begin{enumerate}
+	\item{\textbf{New maximum angle:} It stays the same ($\theta_{\max}$). At the turning point, the bob is momentarily at rest with no horizontal velocity, and placing the second mass gently from directly above adds no horizontal impulse. The pendulum simply begins its return swing from the same angle $\theta_{\max}$ (and same height $h$).}
+	\item{\textbf{Total mechanical energy:} It doubles ($2\times$). Since the bob is momentarily at rest at $\theta_{\max}$ (height $h$), its total mechanical energy equals its gravitational potential energy, $E = U_{\max} = mgh$. With the mass doubled to $2m$ at the same height $h$, the new total mechanical energy is $E_{\text{new}} = (2m)gh = 2mgh$.}
+	\item{\textbf{Maximum kinetic energy and maximum speed:} At the lowest point, all mechanical energy converts into kinetic energy ($K_{\max} = E$). Because total energy doubled, the \textbf{maximum kinetic energy also doubles} ($2\times$). However, for maximum speed:
+	\[
+	K_{\max,\text{new}} = \frac{1}{2}(2m)v_{\max,\text{new}}^2 = 2\left(\frac{1}{2}mv_{\max,\text{old}}^2\right) \implies v_{\max,\text{new}} = v_{\max,\text{old}}
+	\]
+	The \textbf{maximum speed stays the same} because the doubled mass in the denominator cancels the doubled kinetic energy.}
+\end{enumerate}
+
+\newpage
+
+\section{Comparing Two Separate Pendula}
+
+\begin{enumerate}
+	\item{\textbf{Total mechanical energy:} The mass-$2m$ pendulum has \textbf{twice the total mechanical energy} ($2\times$) of the mass-$m$ pendulum. Released from rest at the same angle $\theta_{\max}$ and same height $h$, their total energies are $E_1 = mgh$ and $E_2 = (2m)gh = 2mgh$.}
+	\item{\textbf{Maximum kinetic energy:} At the lowest point, $K_{\max} = E$ for each pendulum (with zero air resistance). Therefore, the mass-$2m$ bob has \textbf{twice the maximum kinetic energy} ($2\times$) of the mass-$m$ bob.}
+	\item{\textbf{Maximum speed:} Both bobs have the \textbf{same maximum speed} at the lowest point:
+	\[
+	\frac{1}{2}(2m)v_2^2 = 2mgh \implies v_2 = \sqrt{2gh}
+	\]
+	and for the first pendulum, $\frac{1}{2}mv_1^2 = mgh \implies v_1 = \sqrt{2gh}$. Even though the mass-$2m$ bob has twice the kinetic energy, it also has twice the mass to accelerate, resulting in equal maximum speeds ($v_2 = v_1$).}
+\end{enumerate}
+
+\end{document}

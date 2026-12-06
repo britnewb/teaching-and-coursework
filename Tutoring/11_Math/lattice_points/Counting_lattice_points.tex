@@ -1,0 +1,48 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+
+\title{Counting Lattice Points in Enclosed Regions}
+\maketitle
+
+\noindent\textbf{Overview \& Walkthrough Example:} A \emph{lattice point} is a point $(x, y)$ in the coordinate plane where both $x$ and $y$ are integers. Finding the \emph{area} of a region measures continuous space, whereas counting lattice points counts individual integer grid intersections---and how many points sit inside or on a boundary depends on the shape and slope of the bounding lines. Whenever you split a region into pieces to count points, be careful not to \emph{double count} points that lie on a shared boundary or overlap.
+
+\medskip
+\noindent\textbf{Scaffolded Walkthrough: $|x| + |y| \le 4$}
+\begin{enumerate}
+	\item{\textbf{Find the range of $y$:} Since $|x| \ge 0$, we must have $|y| \le 4$, so the integer values of $y$ run from $-4$ to $4$.}
+	\item{\textbf{Slice into horizontal rows (no double counting):} Each horizontal line $y = c$ is a separate row with no points in common with any other row, so we can count each row cleanly and add them up without double counting.}
+	\item{\textbf{Count integer $x$ values in each row:} For a fixed integer $y$, the inequality becomes $|x| \le 4 - |y|$, which gives $x \in \{-(4 - |y|), \dots, 4 - |y|\}$, containing $2(4 - |y|) + 1$ lattice points:
+	\begin{align*}
+		y = \pm 4 &\implies |x| \le 0 \implies x = 0 && (1 \text{ point each}) \\
+		y = \pm 3 &\implies |x| \le 1 \implies x \in \{-1, 0, 1\} && (3 \text{ points each}) \\
+		y = \pm 2 &\implies |x| \le 2 \implies x \in \{-2, -1, 0, 1, 2\} && (5 \text{ points each}) \\
+		y = \pm 1 &\implies |x| \le 3 \implies x \in \{-3, \dots, 3\} && (7 \text{ points each}) \\
+		y = 0 &\implies |x| \le 4 \implies x \in \{-4, \dots, 4\} && (9 \text{ points})
+	\end{align*}}
+	\item{\textbf{Add the counts together:}
+	\[
+	2(1 + 3 + 5 + 7) + 9 = 2(16) + 9 = 41 \text{ lattice points.}
+	\]}
+\end{enumerate}
+
+\noindent For each problem below, find the total number of lattice points $(x, y)$ that satisfy the given conditions (including points on the boundary), and watch out for shared boundaries or double counting.
+
+\begin{enumerate}
+	\item{\textbf{Square Region:} Find the number of lattice points $(x, y)$ satisfying
+	\[
+	-2 \le x \le 3 \quad \text{and} \quad 0 \le y \le 5.
+	\]}
+	\item{\textbf{Triangular Region:} Find the number of lattice points $(x, y)$ bounded by
+	\[
+	x \ge 0, \qquad y \ge 0, \qquad \text{and} \qquad 2x + y \le 6.
+	\]}
+	\item{\textbf{Circular Region:} Find the number of lattice points $(x, y)$ inside or on the circle given by
+	\[
+	x^2 + y^2 \le 13.
+	\]}
+\end{enumerate}
+
+\end{document}

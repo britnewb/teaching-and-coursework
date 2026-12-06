@@ -1,0 +1,16 @@
+Things to add/figure out:
+
+ X Prove molecular diffusion isn't enough (timescale is too big - when?)
+ X Give different definitions of mixing and how they relate to each other.
+
+ - Note that the added vorticity of turbulent systems causes topological stretching and folding to occur on a much faster timescale - thm to prove this?
+ - Is there a theory relating the complexity of knots to the degree of mixing achieved?
+ - When are systems time-reversible? (chemical reactions)
+ - What does chaotic advection have to do with anything?
+ - How do the timescales of stratification, chemical reactions, and molecular diffusion compare with that of advection/mixing?
+ - How do dimensionless extrinsic numbers such as Reynolds and Strouhal affect mixing?
+ - How do intrinsic properties such as viscosity and Prandtl affect mixing?
+ - Do there exist real life scnearios in which turbulence won't accelerate homogenization?
+ - Examples including pictures
+ - Examples with different boundary conditions and dimless #s? ex: high R between thin plates... maybe more realistic though.
+ - Include assumptions made to get dimless numbers

@@ -1,0 +1,282 @@
+\documentclass{article}
+\usepackage[left=2cm,top=2cm,right=2cm,bottom = 2cm, nohead,nofoot]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{setspace}
+\usepackage{mathrsfs}
+
+\begin{document}
+\title{Solving Sine-Gordon system with instantons}
+\author{Britta Hansen}
+\maketitle
+
+
+
+
+
+
+
+
+
+\section{Sine-Gordon system}
+The Sine-Gordon system is given by the Lagrangian density
+\begin{align*}
+\mathscr{L}(x,t) = \frac{1}{2}(\partial_\mu q)^2  +  \frac{m^4}{\lambda}[\cos\left(\frac{\sqrt{\lambda}q}{m}\right) - 1]
+\end{align*} This system is known to exhibit true solitons, not merely solitary waves. The Lagrangian density is also invariant under 2 discrete symmetries:
+\begin{align*}
+\mathscr{L}(q) &= \mathscr{L}(-q)\\
+ &= \mathscr{L}(q + 2N\pi)
+\end{align*} for some $N \in \mathbb{Z}$.\\
+By expanding the cosine term, one can see that as $\lambda \rightarrow 0$ the Klein-Gordon equation is obtained. \\
+\\The equation of motion is
+\begin{align*}
+\square q + \frac{m^3}{\sqrt{\lambda}}\sin\left(\frac{q\sqrt{\lambda}}{m}\right) = 0.
+\end{align*} Performing the change of variables $\overline{x} = mx \qquad \overline{t} = mt \qquad \overline{q} = \frac{q\sqrt{\lambda}}{m}$, the equation of motion is simplified to
+\begin{align*}
+\overline{\square} \overline{q} = \sin(\overline{q})
+\end{align*}
+So for the Sine-Gordon system the potential $V(\overline{q}) = 1 - \cos(\overline{q})$. Also 
+\begin{align*}
+U &= \frac{\partial^2 V}{\partial q^2}\bigg|_{q_{cl}}\\
+	&= \cos(q)\bigg|_{q_{cl}}\\
+	&= \cos(4\text{arctan}(e^x))\\
+	&= 1 - 2\text{sech}(x)^2
+\end{align*}
+The finite action solutions of classical Euclidean equations of motion are the classical instantons.
+
+
+
+
+
+
+
+
+
+\section{Simplifying the probability amplitude for a periodic potential}
+Consider the probability amplitude for paths connecting $q(-\frac{\tau}{2}) = 0$ to $q(\frac{\tau}{2}) = 2\pi$. Let $\tau' \in [-\frac{\tau}{2},\frac{\tau}{2}]$. The amplitude is given by
+\begin{align}
+\left<2\pi\bigg|e^{-\frac{H\tau}{\hbar}}\bigg|0\right> &= \int e^{-\frac{S_E}{\hbar}} D_E(q(\tau'))\\
+		&= \Sigma_n \left<2\pi\bigg|\phi_n\right>\left<\phi_n\bigg|0\right>e^{\frac{-E_n\tau}{\hbar}}
+\end{align}
+We want to find the lowest energy band because in the large $\tau$ limit, the lowest band is the biggest contributor to the above sum. Expanding $S_E$ about its extrema:
+\begin{align*}
+\frac{\delta S_E}{\delta q(\tau')} &= - \frac{d^2q}{d\tau'^2} + \frac{dV}{dq} = 0
+\end{align*} This is the classical Euclidean equation of motion. Let $q_{cl}(\tau ')$ have action $S_E[q_{cl}(\tau ')] = S_0$. Let $\hat{O} = -\frac{d^2}{d\tau'^2} + V''(q_{cl})$. $\hat{O}$ will have a zero mode due to translational invariance of $\tau '$ in the action. The contribution of the single instanton solution $q_{cl}$ to the integral is $e^{-\frac{S_0}{\hbar}}B_E(\tau){Det[\hat{O}]}^{-\frac{1}{2}}$, where $B_E$ is a measure factor from the integral.
+\\
+
+As mentioned, there is a translational invariance in the action wrt $\tau'$, which causes a zero mode. However, there is also translational invariance wrt the instanton path: if $q_{cl}(\tau')$ is an instanton solution, then $q_{cl}(\tau' - \tau _0)$ is also an instanton solution for any $\tau_0$ which has the same action $S_0$. Each of these translated solutions makes the same contribution to equation (1), and thus the cumulative contribution requires a multiplication by $\int_{-\frac{\tau}{2}}^{\frac{\tau}{2}}d\tau_0 = \tau$.
+\\
+
+Now it is noted that $V''(0) = w^2 = 1 \ne 0$ so the instanton has `finite size'. This is apparent if we look at the classical solution to Sine-Gordon given in section 2.5 of Rajaraman ``Solitons of the Sine-Gordon system'':
+\begin{align*}
+q_{cl}(x-x_0) = 4\arctan(e^{x-x_0})
+\end{align*} Thus $q_{cl} \simeq 0 \text{ or } 2\pi$ except in an interval of finite size, centred on $x_0$. So we partition the interval $[-\frac{\tau}{2},\frac{\tau}{2}]$ into subintervals:
+\begin{align*}
+[-\frac{\tau}{2},\frac{\tau}{2}] = [-\frac{\tau}{2},\frac{\tau}{2} + 1] \cup [-\frac{\tau}{2},\frac{\tau}{2} + 2] \cup \dots \cup [\frac{\tau}{2} - 1,\frac{\tau}{2}]
+\end{align*} Now $\hat{O} \simeq -\frac{d^2}{d\tau'^2} + w^2$ except in a finite number of those intervals. But this is the operator from the SHO, which we know how to solve. The size of the finite interval is independent of $\tau$, and the path integral in (1) can be written as products of the integrals over the subintervals. So we can define a constant $K$ wrt $\tau$:
+\begin{align}
+K = \sqrt{\frac{Det(-\frac{d^2}{d\tau'^2} + w^2)}{Det'(-\frac{d^2}{d\tau'^2} + V''(q_{cl}))}} 
+\end{align} where $Det'$ indicates the zero mode has been removed. Let the subscript $(1,0)$ indicate that we are looking at one instanton contribution and no anti-instantons. Let $\hat{M} = -\frac{d^2}{d\tau'^2} + w^2$. Now equation (1) looks like 
+\begin{align}
+\left<2\pi\bigg|e^{-\frac{H\tau}{\hbar}}\bigg|0\right>_{(1,0)} &=  e^{-\frac{S_0}{\hbar}}  JK\tau B_E(\tau)Det(\hat{M})^{-\frac{1}{2}}
+\end{align} Where the $J$ is a Jacobian which comes from the zero mode, and it's attainment is outlined in appendix B.
+
+
+
+
+
+
+
+\section{Calculations}
+
+Here are the computed values term-by-term for equation (1).
+
+
+
+
+
+
+
+\subsection{Calculating $S_0$}
+We know that 
+\begin{align*}
+\frac{1}{2}\dot{q_{cl}}^2 = V(q_{cl})\\
+\rightarrow S_0 = \int_0^{2\pi} \sqrt{2V(q)}dq
+\end{align*} So for $V(q) = 1-\cos(q)$ we have 
+\begin{align*}
+S_0 &= \int_0^{2\pi} \sqrt{2(1 - \cos(q))}dq\\
+	&= \frac{\sqrt{\lambda}}{m}\int_0^{2\pi} \sqrt{2(1 - \cos(\overline{q}))}d\overline{q}\\
+	&= -2\frac{\sqrt{\lambda}}{m}\sqrt{(1-\cos(x))}\frac{1+\cos(\overline{q})}{\sin(\overline{q})}\bigg|_{\overline{q}=0}^{\overline{q}=2\pi}\\
+	&= 4\frac{\sqrt{2\lambda}}{m}
+\end{align*}
+
+
+
+
+
+
+\subsection{Calculating $B_E(\tau)Det(\hat{O})^{-\frac{1}{2}}$}
+
+This is computed for the SHO path integral in equations (6.21) and (6.24). Recalling that $\tau = iT$, and $L(T)$ is a function which will soon prove irrelevant:
+\begin{align*}
+Det(\hat{O})^{-\frac{1}{2}} &= L(T) \left(\frac{\sin(wT)}{wT}\right)^{-\frac{1}{2}}\\
+\text{and}\\
+B_E(T)L(T) &= (2\pi i \hbar T)^{-\frac{1}{2}}
+\end{align*} So the product $B_E(T)Det(\hat{O})^{-\frac{1}{2}}$ is
+\begin{align*}
+B_E(T)Det(\hat{O})^{-\frac{1}{2}} = \left(\frac{wT}{\sin(wT)2\pi i \hbar T}\right)^{\frac{1}{2}}
+\end{align*} Now we exchange $T$ with $-i\tau$:
+\begin{align*}
+B_E(\tau)Det(\hat{O})^{-\frac{1}{2}} &= \left(\frac{w}{\sinh(w\tau)2\pi \hbar}\right)^{\frac{1}{2}}\\
+	&\rightarrow _{\tau \to \infty} \left( \frac{we^{-w\tau}}{\pi\hbar} \right)^{\frac{1}{2}}
+\end{align*}
+
+
+
+
+
+
+
+\subsection{Calculating $K$}
+
+First we need the eigenvalues of the operator $\hat{O}$, which are the `squares of the stability frequencies' in section 7.1. Let $\hat{O}_{free}$ be the operator corresponding to the SHO:
+\begin{align*}
+\hat{O}_{free} = -\frac{d^2}{d\tau'^2} + w^2
+\end{align*} According to Dunne's paper on Functional Determinants in QFT, equation (5.33) indicates that to remove the zero mode we can solve a different determinant shifted by a parametre $k^2$:
+\begin{align}
+\frac{Det(\hat{O}_{free} + k^2)}{Det(\hat{O} + k^2)} = k^2\frac{Det(\hat{O}_{free})}{Det'(\hat{O})}
+\end{align} in the limit as $k^2 \to 0$.\\
+\\Following the Gel'fand-Yaglom process, instead of solving the differential equations
+\begin{align*}
+(\hat{O} + k^2)u_n(x) = \lambda_nu_n(x)
+\end{align*} with Dirichlet boundary conditions at $0$ and $L$, we will solve this differential equation
+\begin{align}
+(\hat{O} + k^2)u(x) = 0
+\end{align} with initial values $u(0) = 0; u'(0) = 1$, and similarly with $\hat{O}_{free}$. \\
+\\Equation (6) becomes:
+\begin{align*}
+\left(-\frac{d^2}{d\tau'^2} + V''(q_{cl}) + k^2\right)u(x) &= -u''(x) + (1 + k^2 - 2\text{sech}(x)^2)u(x)\\
+	&= 0 
+\end{align*}This ODE is explored in Dunne p.23, for the P\"{o}schl-Teller potential. This potential is given by
+\begin{align}
+V_{PT}(x) &= n^2 - j(j+1)\text{sech}^2(x)
+\end{align}In our case, $n = \pm \sqrt{k^2 + 1}$ and $j \in \{-2,1\}$ in equation (4). Using the formula found in Dunne p.23 for the determinant:
+\begin{align*}
+det(M) &= \frac{\Gamma(n)\Gamma(n+1)}{\Gamma(n-j)\Gamma(j+n+1)}
+\end{align*}Note the determinant is invariant under the transformation $j\to -(j+1)$. This means that the determinant is unchanged whether $j = -2$ or $j = 1$. We thus have 2 numerical cases: 
+\begin{itemize}
+\item{Case 1: $n = +\sqrt{k^2 + 1}, j = 1$} \\
+	\begin{align*}
+	Det(O_{DW}) &= \frac{\Gamma(\sqrt{k^2 + 1})\Gamma(\sqrt{k^2 + 1} + 1)}{\Gamma(\sqrt{k^2 + 1} + 2)\Gamma(\sqrt{k^2 + 1} - 1)}
+	\end{align*}
+\item{Case 2: $n = -\sqrt{k^2 + 1}, j = 1$} \\
+	$Det(O_{DW}) = \pm \hat{\infty}$\\
+	Where $\hat{\infty}$ is complex infinity. The two-sided limit does not exist in this case. From the right it's negative infinity.
+\end{itemize} Now for the free operator:
+\begin{align*}
+\left(-\frac{d^2}{d\tau'^2} + m^2 + k^2\right)u_{free}(x) &= 0
+\end{align*} With the initial conditions, the solution to this is 
+\begin{align}
+u_{free}(x) = \frac{1}{\sqrt{m^2 + k^2}}\text{sinh}(\sqrt{m^2 + k^2}x)
+\end{align}\\
+\\Now $K$ is the root of the ratio of these 2 solutions evaluated at the Dirichlet boundary:
+\begin{align*}
+K &= \sqrt{\frac{u_{free}(L)}{u(L)}}
+\end{align*}
+
+\begin{align}
+\frac{det'(O)}{det(O_{free})} &\approx \frac{det(O+k^2)}{k^2det(O_{free}+k^2)}
+\end{align} 
+\begin{align}
+Det(\hat{M} + k^2) &= \frac{\Gamma(\sqrt{k^2 + 1})\Gamma(\sqrt{k^2 + 1} + 1)}{\Gamma(\sqrt{k^2 + 1} + 2)\Gamma(\sqrt{k^2 + 1} - 1)}
+\end{align}
+let $z=\sqrt{k^2 + 1}$. then 
+\begin{align}
+Det(\hat{M} + k^2) &= \frac{\Gamma(z)\Gamma(z + 1)}{\Gamma(z + 2)\Gamma(z -1)}
+\end{align} and $z \to 1 \text{ as } k^2 \to 0$. Using the identity 
+\begin{align}
+\Gamma(z+1) = \Gamma(z)z
+\end{align} to simplify (11) gives:
+\begin{align}
+Det(\hat{M} + k^2) &= \frac{z -1}{z+1}
+\end{align} Using (8):
+\begin{align}
+u_{free}(x) = \frac{1}{\sqrt{m^2 + k^2}}\text{sinh}(\sqrt{m^2 + k^2}x)
+\end{align}
+Now plugging this in for the ratio of the determinants with zero mode removed:
+\begin{align*}
+\frac{Det'(\hat{M})}{Det(\hat{M}_{free})} &= \lim_{k \to 0}\frac{\sqrt{k^2 +m^2}(z -1)}{(z + 1)k^2 \text{sinh}(L\sqrt{k^2 +m^2})}
+\end{align*} Changing this to a limit in z:
+\begin{align*}
+	&= \lim_{z \to 1}\frac{z(z -1)}{(z + 1)(z^2 - 1) \text{sinh}(Lz)}\\
+	&= \lim_{z \to 1}\frac{z}{(z + 1)^2 \text{sinh}(Lz)}\\
+	&= \frac{1}{4\text{ sinh}(L)}
+\end{align*}
+
+
+
+\subsection{Calculating $J$}
+
+From equation (B.13) in Rajaraman, the Jacobian is found to be 
+\begin{align*}
+J = \sqrt{S_0}
+\end{align*} $S_0$ was calculated in subsection 3.1. Inserting it here:
+\begin{align*}
+J &= \sqrt{4\frac{\sqrt{2\lambda}}{m}}\\
+ &= \frac{2^{\frac{5}{4}}\lambda^{\frac{1}{4}}}{m^{\frac{1}{2}}}
+\end{align*}
+
+
+
+
+
+\subsection{Zero mode eigenfunction}
+
+From page 25 of Dunne's ``Functional Determinants in Quantum Field Theory'' we see that the eigenfunction corresponding to the zero mode is determined by
+\begin{align}
+\left(-\frac{d^2}{dx^2} + U(x)\right)\psi(x) = 0.
+\end{align}But recalling that $\phi ' = \sqrt{2V(\phi)}$:
+\begin{align*}
+-\phi'''_{cl} &= \left( \sqrt{2V(\phi)}\right)''\bigg|_{\phi_{cl}}\\
+	&= -\left(\frac{dV}{d\phi}\right)'\bigg|_{\phi_{cl}}\\
+	&= -\frac{d^2V}{d\phi^2}\phi'\bigg|_{\phi_{cl}}
+\end{align*} Now inserting $\psi(x) = \phi_{cl}'(x)$ into equation (5) gives
+\begin{align*}
+\phi_{cl}''' = U(\phi_{cl})\phi'_{cl}
+\end{align*} So $\phi_{cl}'$ is the eigenfunction corresponding to the zero mode. For the Sine-Gordon system, $\phi_{cl}'(x) = 2\text{sech(x)}$ is the zero-mode eigenfunction.
+
+
+
+
+
+
+\section{Multi-instanton effects}
+Suppose there are $n_1$ instantons, and $n_2$ anti-instantons. For any finite separation between instantons and anti-instantons, formally they won't be stationary points of the action, and thus not solutions to the equations of motion. However the first functional derivative of the action $\frac{\delta S[q]}{\delta q(\tau')}$ goes to zero as the separation increases. So for large separations multi-instanton and anti-instantons will contribute additively to the action (additive because of the wide separation). Let each contribution to the action be $S_0$. Now recalling the definition of $K$ in equation (3), $V''(q_{cl})$ differs from $w^2$ by the same amount for each instanton/anti-instanton. So each one will contribute the same factor of $K$ to the determinant. Similarly each one contributes a factor of $J\tau$ because we can translate any one of them along the $\tau$ axis, so long as they remain separated.
+
+Modifying equation (4) appropriately:
+
+\begin{align*}
+\lim_{\tau \to \infty} \left<2\pi\bigg|e^{-\frac{H\tau}{\hbar}}\bigg|0\right>_{(n_1,n_2)} &=  e^{-\frac{S_0(n_1 + n_2)}{\hbar}}  (JK\tau)^{n_1 + n_2} B_E(\tau)Det(\hat{O})^{-\frac{1}{2}}
+\end{align*}
+
+However, the instantons are each indistinguishable, as are the anti-instantons. So we must divide by $n_1!n_2!$, since we can exchange the position of any two instantons. We also need there to be one more instanton than there are anti-instantons, so we multiply by the Kronecker-delta:
+
+\begin{align*}
+\lim_{\tau \to \infty} \left<2\pi\bigg|e^{-\frac{H\tau}{\hbar}}\bigg|0\right>_{(n_1,n_2)} &=  e^{-\frac{S_0(n_1 + n_2)}{\hbar}}  (JK\tau)^{n_1 + n_2} B_E(\tau)Det(\hat{O})^{-\frac{1}{2}} \frac{\delta_{n_1 - n_2}^{1}}{n_1!n_2!}
+\end{align*} Substituting the result of section 3.2:
+
+\begin{align*}
+&=  e^{-\frac{S_0(n_1 + n_2)}{\hbar}}  (JK\tau)^{n_1 + n_2} \left( \frac{we^{-w\tau}}{\pi\hbar} \right)^{\frac{1}{2}} \frac{\delta_{n_1 - n_2}^{1}}{n_1!n_2!}
+\end{align*} Due to the periodicity of the potential, $q = 2N\pi$ is a zero of $V(q) \forall N \in \mathbb{Z}$, so the instantons don't need to alternate with the anti-instantons - they can come in any order as long as we have one more instanton than anti-instantons. Summing over $n_1 \text{and} n_2$ to get the total contribution:
+
+\begin{align*}
+\lim_{\tau \to \infty} \left<2\pi\bigg|e^{-\frac{H\tau}{\hbar}}\bigg|0\right> &= \int_{0}^{2\pi} e^{e^{-\frac{S_0}{\hbar}}  (2JK\tau \cos(\theta)) - \frac{w\tau}{2}} \left(\frac{w}{\pi\hbar} \right)^{\frac{1}{2}} \frac{1}{2\pi} e^{i\theta}d\theta
+\end{align*} Inserting the value of $J$ from section 3.4:
+
+\begin{align*}
+\lim_{\tau \to \infty} \left<2\pi\bigg|e^{-\frac{H\tau}{\hbar}}\bigg|0\right> &= \int_{0}^{2\pi} e^{e^{-\frac{S_0}{\hbar}}  (2\frac{2^{\frac{5}{4}}\lambda^{\frac{1}{4}}}{m^{\frac{1}{2}}}K\tau \cos(\theta)) - \frac{w\tau}{2}} \left(\frac{w}{\pi\hbar} \right)^{\frac{1}{2}} \frac{1}{2\pi} e^{i\theta}d\theta
+\end{align*}
+
+
+
+\end{document}

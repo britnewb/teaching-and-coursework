@@ -1,0 +1,45 @@
+This is BibTeX, Version 0.99c (Web2C 7.5.6)
+The top-level auxiliary file: project.aux
+The style file: plainnat.bst
+Database file #1: bibliography.bib
+You've used 18 entries,
+            2774 wiz_defined-function locations,
+            702 strings with 7084 characters,
+and the built_in function-call counts, 7430 in all, are:
+= -- 657
+> -- 385
+< -- 17
++ -- 131
+- -- 113
+* -- 500
+:= -- 1187
+add.period$ -- 58
+call.type$ -- 18
+change.case$ -- 65
+chr.to.int$ -- 18
+cite$ -- 36
+duplicate$ -- 379
+empty$ -- 654
+format.name$ -- 141
+if$ -- 1608
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 21
+newline$ -- 98
+num.names$ -- 80
+pop$ -- 192
+preamble$ -- 1
+purify$ -- 52
+quote$ -- 0
+skip$ -- 273
+stack$ -- 0
+substring$ -- 206
+swap$ -- 47
+text.length$ -- 4
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 173
+warning$ -- 0
+while$ -- 70
+width$ -- 0
+write$ -- 244
