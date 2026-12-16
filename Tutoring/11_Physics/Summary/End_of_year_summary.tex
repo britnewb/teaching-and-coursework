@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+
+\definecolor{accent}{RGB}{30,64,175}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE \bfseries Grade 11 Mechanics Cheat Sheet}\\[4pt]
+  {\large Choosing Your Approach on Unlabeled Physics Problems}
+\end{center}
+
+Before touching a calculator, answer two questions: \textbf{What is happening in the problem?} and \textbf{What is the system and time interval?} Do not start by grabbing a formula---scan for clues in the setup.
+
+\section*{1. The Big Three Approaches at a Glance}
+
+\begin{tabular}{@{}p{2.5cm}p{3.6cm}p{4.3cm}p{4.6cm}@{}}
+\toprule
+\textbf{Approach} & \textbf{Key Equation(s)} & \textbf{Best When You See...} & \textbf{When It Is Impossible or Misleading} \\
+\midrule
+\textbf{Newton's Laws + Kinematics}\newline(FBD \& $F_{\mathrm{net}} = ma$) &
+$\sum \vec{F} = m\vec{a}$\newline
+$v = v_0 + at$\newline
+$\Delta x = v_0 t + \frac{1}{2}at^2$ &
+Constant forces (gravity, tension, normal, kinetic friction), acceleration, time $t$, or individual forces on one object. &
+Forces change over time or position (such as a varying spring force or a brief collision) and you only care about before-and-after speeds. \\[6pt]
+\textbf{Work--Energy \& Mechanical Energy}\newline(incl.\ Springs) &
+$W_{\mathrm{nc}} = \Delta K + \Delta U_g + \Delta U_s$\newline
+$K = \frac{1}{2}mv^2$\newline
+$U_s = \frac{1}{2}kx^2$ &
+Heights or inclines, springs, speeds at two positions or instants, or friction/applied work over a distance---without needing time $t$. &
+Collisions where kinetic energy is lost to heat, sound, or deformation (inelastic collisions), or when time $t$ is asked for directly. \\[6pt]
+\textbf{Impulse \& Momentum}\newline(Collisions \& Explosions) &
+$\vec{J} = \vec{F}_{\mathrm{avg}}\Delta t = \Delta \vec{p}$\newline
+$\sum \vec{p}_i = \sum \vec{p}_f$ &
+Two or more objects colliding, sticking together, or pushing apart; forces acting over a brief time $\Delta t$; velocities before and after. &
+External net forces act on the system during the event (such as heavy friction or gravity along the line of momentum) and you do not know the impulse. \\
+\bottomrule
+\end{tabular}
+
+\section*{2. Step-by-Step Decision Guide}
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Circle the objects and pick your system.}
+  \begin{itemize}
+    \item If a question asks for \textbf{normal force, tension, or acceleration} of one block, isolate that one object and draw a \textbf{Free-Body Diagram (FBD)}.
+    \item If two objects \textbf{bump, stick, or push off each other}, make \textbf{both objects} your system and check \textbf{momentum}.
+  \end{itemize}
+
+  \item \textbf{Check if time ($t$) or force is central.}
+  \begin{itemize}
+    \item Needs \textbf{time $t$} or a specific \textbf{force} on one object? Look toward \textbf{FBDs + $F_{\mathrm{net}} = ma$ + kinematics} (or \textbf{impulse} $\vec{J} = \Delta \vec{p}$ for brief collision forces).
+    \item Connects \textbf{speed, height, and spring stretch/compression} across positions without time? Look toward \textbf{work and energy}.
+  \end{itemize}
+
+  \item \textbf{Check whether kinetic energy is conserved (especially in collisions).}
+  \begin{itemize}
+    \item \textbf{Conservation of momentum} applies to an isolated system in \emph{both} elastic and inelastic collisions (assuming negligible external net impulse).
+    \item \textbf{Conservation of kinetic energy} only holds in \textbf{elastic} collisions (or frictionless conservative energy transfer). If objects stick together (perfectly inelastic) or crumple/make noise, kinetic energy is \textbf{not} conserved---do not set $K_i = K_f$.
+  \end{itemize}
+
+  \item \textbf{Watch for multi-stage (``relay'') problems.}
+  \begin{itemize}
+    \item Many end-of-year questions combine two units in sequence---for example: a block compresses a \textbf{spring} (spring energy), releases and slides down a \textbf{ramp} (energy/work), and \textbf{collides} with another block (momentum). Split the problem into stages and switch tools at each boundary.
+  \end{itemize}
+\end{enumerate}
+
+\section*{3. Quick ``Red Flags'' (When an Approach Won't Work Alone)}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{``A block slides down a rough ramp and hits a stationary block, sticking to it.''} You cannot use mechanical energy conservation across the whole journey because friction does non-conservative work \emph{and} the collision is inelastic. Break it into stages (ramp via work--energy; collision via momentum).
+  \item \textbf{``Two skaters push off each other on frictionless ice.''} Net external horizontal force is zero, so momentum is conserved ($\vec{p}_i = \vec{p}_f = 0$). Kinetic energy increases from chemical/muscular work in their bodies, so mechanical energy is \textbf{not} conserved.
+  \item \textbf{``Find the time it takes a car to brake to a stop.''} Energy conservation gives stopping distance, not time. Use kinematics (with $F_{\mathrm{net}} = ma$) or impulse--momentum if braking force and time are linked.
+\end{itemize}
+
+\section*{4. One-Sentence Justification Habit}
+
+Before solving, write one sentence stating your choice and why:
+\begin{quote}
+\emph{``I am using conservation of momentum for the two-cart system during the brief collision because external horizontal forces are negligible, even though kinetic energy is not conserved.''}
+\end{quote}
+
+\end{document}

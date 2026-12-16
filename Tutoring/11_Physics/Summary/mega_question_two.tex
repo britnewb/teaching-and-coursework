@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+
+\definecolor{accent}{RGB}{30,64,175}
+\definecolor{notebox}{RGB}{241,245,249}
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+
+\newtcolorbox{solutionbox}{
+  colback=notebox,
+  colframe=accent,
+  arc=2pt,
+  boxrule=0.8pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE \bfseries Grade 11 Mechanics Mega Question \#2}\\[4pt]
+  {\large Inclined Ramp, Inelastic Collision, and Friction via Newton's Laws}
+\end{center}
+
+\section*{Problem Statement}
+
+A $4.0\text{ kg}$ crate starts from rest at the top of a smooth (frictionless) inclined ramp of vertical height $h = 3.2\text{ m}$ and slides down onto a smooth horizontal floor (use $g = 10\text{ m/s}^2$).
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Work--Energy (Ramp Descent):} Calculate the speed $v_1$ of the crate when it reaches the bottom of the frictionless ramp.
+  \item \textbf{Momentum \& Energy Check (Inelastic Collision):} At the bottom of the ramp, the crate slides along the smooth horizontal floor and collides with a stationary $6.0\text{ kg}$ cart, locking together upon impact.
+  \begin{enumerate}[label=\alph*)]
+    \item Find their shared velocity $v_f$ immediately after the collision.
+    \item Calculate the kinetic energy lost during the collision.
+  \end{enumerate}
+  \item \textbf{Kinematics + Newton's Laws (Rough Stopping Zone):} Immediately after the collision, the locked crate-and-cart system enters a rough horizontal section and slides to a complete stop in $t = 2.0\text{ s}$.
+  \begin{enumerate}[label=\alph*)]
+    \item Find the acceleration $a$ of the combined system while stopping.
+    \item Use a Free-Body Diagram and Newton's second law ($\sum \vec{F} = m\vec{a}$) to find the coefficient of kinetic friction $\mu_k$ between the combined system and the rough surface.
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Full Solution \& Approach Guide}
+
+\begin{solutionbox}
+\textbf{Part 1: Work--Energy (Gravitational potential energy to kinetic energy)}
+\[U_{g,i} = K_f \implies m_1 g h = \frac{1}{2}m_1 v_1^2 \implies v_1 = \sqrt{2gh} = \sqrt{2(10)(3.2)} = 8.0\text{ m/s}\]
+\emph{Why this approach?} Only vertical height $h$ and speed are involved; the ramp angle and time are unknown.
+\end{solutionbox}
+
+\begin{solutionbox}
+\textbf{Part 2: Momentum \& Kinetic Energy Check (Perfectly inelastic collision)}
+
+\textbf{a) Shared post-collision velocity} (with $m_1 = 4.0\text{ kg}$ and $m_2 = 6.0\text{ kg}$):
+\[m_1 v_1 + m_2 v_2 = (m_1 + m_2)v_f \implies (4.0)(8.0) + (6.0)(0) = (4.0 + 6.0)v_f \implies v_f = 3.2\text{ m/s}\]
+
+\textbf{b) Kinetic energy lost:}
+\begin{align*}
+  K_i &= \tfrac{1}{2}(4.0)(8.0)^2 = 128\text{ J} \\
+  K_f &= \tfrac{1}{2}(10.0)(3.2)^2 = 51.2\text{ J} \\
+  \Delta K_{\text{lost}} &= 128 - 51.2 = 76.8\text{ J}
+\end{align*}
+\emph{Why this approach?} Momentum is conserved during the collision on the smooth floor, while mechanical energy is not conserved because the objects lock together.
+\end{solutionbox}
+
+\begin{solutionbox}
+\textbf{Part 3: Kinematics + Newton's Second Law (Constant friction over time $t$)}
+
+\textbf{a) Acceleration} (from $v_0 = 3.2\text{ m/s}$ to $v = 0$ in $t = 2.0\text{ s}$):
+\[v = v_0 + at \implies 0 = 3.2 + a(2.0) \implies a = -1.6\text{ m/s}^2\]
+
+\textbf{b) Coefficient of kinetic friction $\mu_k$} (combined mass $m_{\text{total}} = 10.0\text{ kg}$):
+\begin{align*}
+  \sum F_y &= 0 \implies F_N = m_{\text{total}}g = (10.0)(10) = 100\text{ N} \\
+  \sum F_x &= m_{\text{total}}a \implies -\mu_k F_N = (10.0)(-1.6) \implies -\mu_k(100) = -16.0 \implies \mu_k = 0.16
+\end{align*}
+\emph{Why this approach?} Stopping time $t$ is given directly, linking kinematics ($a$) to net horizontal friction via $F_{\text{net}} = ma$.
+\end{solutionbox}
+
+\end{document}

@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+
+\definecolor{accent}{RGB}{30,64,175}
+\definecolor{notebox}{RGB}{241,245,249}
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+
+\newtcolorbox{solutionbox}{
+  colback=notebox,
+  colframe=accent,
+  arc=2pt,
+  boxrule=0.8pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE \bfseries Grade 11 Mechanics Mega Question}\\[4pt]
+  {\large Combining Work--Energy, Momentum \& Impulse, and Newton's Laws}
+\end{center}
+
+\section*{Problem Statement}
+
+A horizontal spring with spring constant $k = 800\text{ N/m}$ is compressed by $x = 0.25\text{ m}$ against a block resting on a frictionless horizontal track. When released, the spring accelerates the block to a speed of $v_1 = 5.0\text{ m/s}$ as it leaves the spring.
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Work--Energy (Spring to Mass):} Assuming all elastic potential energy converts into kinetic energy of the block, calculate the mass $m_1$ of the block.
+  \item \textbf{Momentum \& Impulse (Collision):} The block slides along the frictionless track and collides with a stationary cart of mass $m_2 = 3.0\text{ kg}$, locking together. Find their shared velocity immediately after the collision, and calculate the average net force acting on the block during the impact if the collision lasts $\Delta t = 0.040\text{ s}$.
+  \item \textbf{Newton's Laws + Kinematics (Stopping Phase):} Immediately after locking together, the combined system enters a rough patch with a constant kinetic friction force of $f_k = 10.0\text{ N}$. Use Newton's second law and kinematics to find how far the combined system slides before coming to rest.
+\end{enumerate}
+
+\section*{Full Solution \& Approach Guide}
+
+\begin{solutionbox}
+\textbf{Part 1: Work--Energy (Spring energy to kinetic energy; no time $t$ needed)}
+\[
+  U_s = K \implies \frac{1}{2}kx^2 = \frac{1}{2}m_1 v_1^2
+\]
+Substitute $k = 800\text{ N/m}$, $x = 0.25\text{ m}$, and $v_1 = 5.0\text{ m/s}$:
+\[
+  \frac{1}{2}(800)(0.25)^2 = \frac{1}{2}m_1(5.0)^2 \implies 25\text{ J} = 12.5\,m_1 \implies m_1 = 2.0\text{ kg}
+\]
+\emph{Why this approach?} The problem links spring compression and speed across positions without mentioning time or individual forces during compression.
+\end{solutionbox}
+
+\begin{solutionbox}
+\textbf{Part 2: Momentum \& Impulse (Two objects lock together; brief impact)}
+
+\textbf{Shared post-collision velocity} (conserving momentum for the two-object system on the frictionless track):
+\[
+  m_1 v_1 + m_2 v_2 = (m_1 + m_2)v_f
+\]
+\[
+  (2.0)(5.0) + (3.0)(0) = (2.0 + 3.0)v_f \implies 10.0 = 5.0\,v_f \implies v_f = 2.0\text{ m/s}
+\]
+
+\textbf{Average force on Block 1} (using impulse $\vec{J} = \Delta \vec{p}$ on Block 1 alone):
+\[
+  F_{\text{avg}}\Delta t = m_1(v_{1f} - v_{1i})
+\]
+\[
+  F_{\text{avg}}(0.040) = (2.0)(2.0 - 5.0) = -6.0\text{ N}\cdot\text{s} \implies F_{\text{avg}} = -150\text{ N}
+\]
+The magnitude of the average force on the block is $150\text{ N}$ in the direction opposite to its initial motion.
+
+\emph{Why this approach?} Two objects interact during a brief collision and stick together, so momentum is conserved for the system while kinetic energy is not. Impulse connects the velocity change and collision time $\Delta t$ to average force.
+\end{solutionbox}
+
+\begin{solutionbox}
+\textbf{Part 3: Newton's Second Law + Kinematics (Constant friction force to rest)}
+
+Total mass of the locked system is $m_{\text{total}} = 2.0 + 3.0 = 5.0\text{ kg}$. Taking the direction of motion as positive, the horizontal net force is $F_{\text{net}} = -f_k = -10.0\text{ N}$.
+
+From Newton's second law ($\sum F = ma$):
+\[
+  a = \frac{F_{\text{net}}}{m_{\text{total}}} = \frac{-10.0}{5.0} = -2.0\text{ m/s}^2
+\]
+
+Using kinematics ($v^2 = v_0^2 + 2a\Delta x$) with final speed $v = 0$ and initial speed $v_0 = 2.0\text{ m/s}$:
+\[
+  0^2 = (2.0)^2 + 2(-2.0)\Delta x \implies 0 = 4.0 - 4.0\,\Delta x \implies \Delta x = 1.0\text{ m}
+\]
+
+\emph{Why this approach?} A constant resistive force acts over a stopping distance, making $F_{\text{net}} = ma$ paired with kinematics straightforward (work--energy also works here since $W_f = -f_k\Delta x = \Delta K$).
+\end{solutionbox}
+
+\end{document}

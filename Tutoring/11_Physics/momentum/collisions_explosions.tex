@@ -1,0 +1,100 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+
+\definecolor{accent}{RGB}{30,64,175}
+\definecolor{notebox}{RGB}{241,245,249}
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+
+\newtcolorbox{solutionbox}{
+  colback=notebox,
+  colframe=accent,
+  arc=2pt,
+  boxrule=0.8pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE \bfseries Grade 11 Momentum Practice: 2D Problems}\\[4pt]
+  {\large Same Component Rules, Different Real-World Contexts}
+\end{center}
+
+\textbf{Core Rule:} Two-dimensional momentum conservation uses the exact same principle in both $x$ and $y$ directions:
+\[
+  \sum \vec{p}_{ix} = \sum \vec{p}_{fx} \qquad \text{and} \qquad \sum \vec{p}_{iy} = \sum \vec{p}_{fy}
+\]
+Always split velocities into horizontal and vertical components first, solve each axis separately, and combine at the end using Pythagoras and trigonometry.
+
+\section*{Question 1: Two-Dimensional Explosion}
+
+A $6.0\text{ kg}$ test pod floats motionless in deep space before an internal charge splits it into three pieces:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Piece A} ($2.0\text{ kg}$) flies off due east ($0^\circ$) at $6.0\text{ m/s}$.
+  \item \textbf{Piece B} ($1.5\text{ kg}$) flies off due north ($90^\circ$) at $8.0\text{ m/s}$.
+\end{itemize}
+Find the velocity (magnitude and direction) of \textbf{Piece C} ($2.5\text{ kg}$).
+
+\begin{solutionbox}
+\textbf{Solution:}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Initial momentum:} Because the pod starts at rest, $p_{ix} = 0$ and $p_{iy} = 0$.
+  \item \textbf{$x$-direction (east positive):}
+  \[
+    0 = (2.0)(6.0) + (1.5)(0) + (2.5)v_{Cx} \implies v_{Cx} = \frac{-12.0}{2.5} = -4.8\text{ m/s}
+  \]
+  \item \textbf{$y$-direction (north positive):}
+  \[
+    0 = (2.0)(0) + (1.5)(8.0) + (2.5)v_{Cy} \implies v_{Cy} = \frac{-12.0}{2.5} = -4.8\text{ m/s}
+  \]
+  \item \textbf{Magnitude and direction:}
+  \[
+    v_C = \sqrt{(-4.8)^2 + (-4.8)^2} \approx 6.8\text{ m/s}
+  \]
+  Since both $v_{Cx}$ and $v_{Cy}$ are negative, Piece C moves at $45^\circ$ south of west (or $225^\circ$ counter-clockwise from east).
+\end{enumerate}
+\end{solutionbox}
+
+\section*{Question 2: Two-Dimensional Inelastic Collision}
+
+A $1200\text{ kg}$ sedan traveling due east at $15.0\text{ m/s}$ collides at a flat intersection with an $1800\text{ kg}$ SUV traveling due north at $10.0\text{ m/s}$. The two vehicles lock bumpers and slide together immediately after impact.
+\begin{enumerate}[leftmargin=1.5em]
+  \item Find the velocity (magnitude and direction) of the tangled wreck right after the collision.
+  \item Show numerically why kinetic energy is \textbf{not} conserved.
+\end{enumerate}
+
+\begin{solutionbox}
+\textbf{Solution:}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Momentum conservation:} Combined mass is $m_{\text{total}} = 1200 + 1800 = 3000\text{ kg}$.
+  \begin{align*}
+    \text{$x$-direction:} \quad (1200)(15.0) + (1800)(0) &= 3000 v_{fx} \implies v_{fx} = 6.0\text{ m/s} \\
+    \text{$y$-direction:} \quad (1200)(0) + (1800)(10.0) &= 3000 v_{fy} \implies v_{fy} = 6.0\text{ m/s}
+  \end{align*}
+  \[
+    v_f = \sqrt{(6.0)^2 + (6.0)^2} \approx 8.5\text{ m/s}, \qquad
+    \theta = \tan^{-1}\!\left(\frac{6.0}{6.0}\right) = 45^\circ \text{ north of east}
+  \]
+  \item \textbf{Kinetic energy check:}
+  \begin{align*}
+    K_i &= \tfrac{1}{2}(1200)(15.0)^2 + \tfrac{1}{2}(1800)(10.0)^2 = 135{,}000 + 90{,}000 = 225{,}000\text{ J} \\
+    K_f &= \tfrac{1}{2}(3000)(8.485)^2 \approx 108{,}000\text{ J}
+  \end{align*}
+  Since $K_f \neq K_i$ (about $117\text{ kJ}$ is lost to deformation, heat, and sound), kinetic energy is not conserved.
+\end{enumerate}
+\end{solutionbox}
+
+\end{document}
